@@ -1,0 +1,96 @@
+# Vault
+
+Timeline maps of a field: what came first, what branched from what, and where to start.
+Each map is one JSON file with its own look. Plain HTML, CSS and JavaScript: no build step, no
+external requests, no tracking. Readers' ticks are kept in their own browser (`localStorage`).
+
+Two sample maps ship with it: **Programming languages** (gold star chart) and **Electronic music**
+(neon, condensed type, scanlines).
+
+## Run it
+
+```bash
+npm ci
+npm start          # http://127.0.0.1:4173/
+npm run check      # format, lint, unit tests (incl. every map's data)
+npm run test:e2e   # browser tests, phone + desktop
+```
+
+`BASE_URL=https://… npm run test:e2e` runs the browser tests against a deployed copy.
+
+## Add a map
+
+1. Copy `site/maps/languages.json` to `site/maps/<id>.json` and set `"id": "<id>"`.
+2. Add an entry to `site/maps/index.json` (`kicker` must say the right item and trail counts).
+3. `npm test` tells you exactly what is wrong with the data.
+
+### Map format
+
+| Key                                     | What it is                                                                                                                                                                                      |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `title`, `badge`                  | Slug, heading, optional small tag (e.g. "Beta").                                                                                                                                                |
+| `noun`                                  | `{ "one": "book", "many": "books" }`, used in counts.                                                                                                                                           |
+| `readWord`, `tickLabel`                 | "read" / "Mark as read": wording of the tick.                                                                                                                                                   |
+| `intro`, `howTo`, `about[]`, `offMap[]` | Text above the map, in the empty card, and below the map.                                                                                                                                       |
+| `branches[]`                            | `{ id, name, color: "#rrggbb", description }`: a star's colour.                                                                                                                                 |
+| `bands[]`                               | `{ id, name, from, to }`: eras down the page. Contiguous; the last `to` may be `null`.                                                                                                          |
+| `items[]`                               | `{ id, title, creator, year, branch, blurb, note, influences: [ids], parts: [{title, year}], links: [{label, url}] }`. A `note` marks a placement readers argue about (✦). Links must be https. |
+| `partsLabel`                            | Heading for an item's `parts` ("First 3 books", "Milestones").                                                                                                                                  |
+| `trails[]`                              | `{ id, name, description, items: [ids], start }`. The trail with `start: true` is "Start here".                                                                                                 |
+| `theme`                                 | Per-map look, below.                                                                                                                                                                            |
+
+### Theme
+
+Colours must be `#rrggbb` or `#rrggbbaa`; anything else is ignored (and flagged by `npm test`).
+
+| Key                          | Default              |                                                           |
+| ---------------------------- | -------------------- | --------------------------------------------------------- |
+| `accent`, `accentInk`        | `#e8c37a`, `#1a1408` | Buttons, trails, highlights; text on accent.              |
+| `bg`, `bg2`, `line`, `line2` | near-black           | Page, cards, rules.                                       |
+| `text`, `muted`, `faint`     | warm greys           | Text levels.                                              |
+| `glowA`, `glowB`             | soft gold / blue     | The two background glows.                                 |
+| `display`                    | `serif`              | `serif`, `sans`, `mono`, `condensed` (system fonts only). |
+| `texture`                    | `none`               | `none`, `stars`, `grid`, `scanlines`.                     |
+
+## Deploys
+
+CI (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`: format, lint,
+unit tests, browser tests at phone and desktop sizes, gitleaks and zizmor. Only a push to `main` where
+all of them pass deploys `site/` to GitHub Pages.
+
+## Repository settings this relies on
+
+These live in GitHub, not in the repo, and must be set once:
+
+- **Pages**: Settings → Pages → Source: _GitHub Actions_.
+- **Branch ruleset on `main`**: require a pull request, and require the status checks
+  _Format, lint, unit tests_, _Browser tests (phone + desktop)_, _Secret scan (gitleaks)_ and
+  _Workflow audit (zizmor)_. Without required checks, Dependabot auto-merge would merge at once.
+- **Allow auto-merge**: Settings → General. Needed by `dependabot-automerge.yml`.
+- **Tag ruleset on `v*`**: block updates and deletions, so a version tag can't be moved.
+
+## Versions
+
+Tag a release by hand after a deploy you are happy with:
+
+```bash
+git switch main && git pull
+git tag -a v2026.12.17 -m "Release 2026.12.17"
+git push origin v2026.12.17
+```
+
+## Go back to yesterday's version
+
+1. Find the version: `git tag --sort=-creatordate | head`.
+2. Make a revert PR that puts `main` back to it:
+   ```bash
+   git switch -c rollback main
+   git revert --no-edit <tag>..main
+   git push -u origin rollback
+   gh pr create --fill
+   ```
+3. Merge it once CI is green; the deploy job publishes the old version.
+
+In an emergency, open Actions → CI, find the last green run on `main` for the commit the tag points
+to, and re-run its **Deploy to GitHub Pages** job. That publishes the old version at once, without a
+PR; follow up with step 2 so `main` matches what is live.
