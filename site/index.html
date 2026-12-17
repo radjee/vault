@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <title>Vault</title>
+    <meta
+      name="description"
+      content="Timeline maps of a field: what came first, what branched from what, and where to start."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23e8c37a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="#/"><span class="brand-star" aria-hidden="true"></span>Vault</a>
+      <label class="search">
+        <span class="visually-hidden">Filter this map</span>
+        <input id="search" type="search" placeholder="Filter by title or name…  ( / )" autocomplete="off" hidden />
+      </label>
+    </header>
+    <main id="main" tabindex="-1">
+      <p class="loading">Loading…</p>
+    </main>
+    <footer class="foot">
+      <p>Vault · a map engine. Your ticks stay in this browser only; nothing is sent anywhere.</p>
+    </footer>
+  </body>
+</html>

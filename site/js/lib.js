@@ -1,0 +1,171 @@
+// Pure helpers shared by the page and the tests. No DOM access here.
+
+/** Parse a location hash like "#/languages?t=start-here&s=c" into a route. */
+export function parseRoute(hash) {
+  // Only "#/..." hashes are routes; anything else (e.g. "#main") is not ours.
+  if (hash && !hash.startsWith("#/")) return null;
+  const raw = (hash || "").replace(/^#\/?/, "");
+  const [path, query = ""] = raw.split("?");
+  const params = new URLSearchParams(query);
+  const mapId = path.split("/").filter(Boolean)[0] || null;
+  return {
+    mapId,
+    trail: params.get("t") || null,
+    star: params.get("s") || null,
+  };
+}
+
+/** Build a hash from a route; the inverse of parseRoute. */
+export function routeToHash({ mapId, trail, star }) {
+  if (!mapId) return "#/";
+  const params = new URLSearchParams();
+  if (trail) params.set("t", trail);
+  if (star) params.set("s", star);
+  const q = params.toString();
+  return `#/${encodeURIComponent(mapId)}${q ? `?${q}` : ""}`;
+}
+
+/** Which band a year belongs to; bands have `from` and optional `to` (open-ended). */
+export function bandForYear(bands, year) {
+  return bands.find((b) => year >= b.from && (b.to == null || year <= b.to)) || null;
+}
+
+/** Group a map's items by band, each band's items sorted by year then title. */
+export function groupByBand(map) {
+  return map.bands.map((band) => ({
+    band,
+    items: map.items
+      .filter((item) => bandForYear(map.bands, item.year) === band)
+      .sort((a, b) => a.year - b.year || a.title.localeCompare(b.title)),
+  }));
+}
+
+/** Count of read items among `items`, given a Set of read ids. */
+export function countRead(items, readSet) {
+  return items.reduce((n, item) => n + (readSet.has(item.id) ? 1 : 0), 0);
+}
+
+/** Case- and accent-insensitive search over title and creator. */
+export function matchesQuery(item, query) {
+  const q = normalise(query).trim();
+  if (!q) return true;
+  return normalise(`${item.title} ${item.creator || ""}`).includes(q);
+}
+
+function normalise(s) {
+  return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+/** Branch colours go into CSS variables, so only well-formed hex is allowed through. */
+export function safeColor(c) {
+  return typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c) ? c : "#888888";
+}
+
+/** Theme colour keys a map may set, and the CSS variable each one drives. */
+export const THEME_COLORS = {
+  accent: "--accent",
+  accentInk: "--accent-ink",
+  bg: "--bg",
+  bg2: "--bg-2",
+  line: "--line",
+  line2: "--line-2",
+  text: "--text",
+  muted: "--muted",
+  faint: "--faint",
+  glowA: "--glow-a",
+  glowB: "--glow-b",
+};
+export const THEME_DISPLAY = ["serif", "sans", "mono", "condensed"];
+export const THEME_TEXTURE = ["none", "stars", "grid", "scanlines"];
+const HEX = /^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+
+/**
+ * Turn a map's theme into CSS variables and data attributes. Unknown keys and
+ * malformed values are dropped, so a theme can never inject arbitrary CSS.
+ */
+export function themeToStyle(theme) {
+  theme = theme && typeof theme === "object" ? theme : {};
+  const vars = {};
+  for (const [key, cssVar] of Object.entries(THEME_COLORS)) {
+    if (Object.hasOwn(theme, key) && HEX.test(theme[key])) vars[cssVar] = theme[key];
+  }
+  return {
+    vars,
+    display: THEME_DISPLAY.includes(theme.display) ? theme.display : "serif",
+    texture: THEME_TEXTURE.includes(theme.texture) ? theme.texture : "none",
+  };
+}
+
+/**
+ * Check a map's data. Returns a list of human-readable problems; empty means valid.
+ * Used by the test suite and by the page (problems are logged, never thrown).
+ */
+export function validateMap(map) {
+  const problems = [];
+  const need = (cond, msg) => {
+    if (!cond) problems.push(msg);
+  };
+  need(typeof map.id === "string" && /^[a-z0-9-]+$/.test(map.id), "map.id must be a lowercase slug");
+  need(typeof map.title === "string" && map.title, "map.title is required");
+  for (const key of ["branches", "bands", "items"]) {
+    need(Array.isArray(map[key]) && map[key].length > 0, `map.${key} must be a non-empty array`);
+  }
+  if (problems.length) return problems;
+
+  const ids = (list, what) => {
+    const seen = new Set();
+    for (const x of list) {
+      need(typeof x.id === "string" && /^[a-z0-9-]+$/.test(x.id), `${what} id "${x.id}" must be a lowercase slug`);
+      need(!seen.has(x.id), `duplicate ${what} id "${x.id}"`);
+      seen.add(x.id);
+    }
+    return seen;
+  };
+  const branchIds = ids(map.branches, "branch");
+  const itemIds = ids(map.items, "item");
+  ids(map.trails || [], "trail");
+  ids(map.bands, "band");
+
+  need(map.theme == null || (typeof map.theme === "object" && !Array.isArray(map.theme)), "theme must be an object");
+  const theme = map.theme && typeof map.theme === "object" ? map.theme : {};
+  for (const key of Object.keys(theme)) {
+    if (Object.hasOwn(THEME_COLORS, key)) need(HEX.test(theme[key]), `theme.${key} must be #rrggbb or #rrggbbaa`);
+    else if (key === "display")
+      need(THEME_DISPLAY.includes(theme.display), `theme.display must be one of ${THEME_DISPLAY.join(", ")}`);
+    else if (key === "texture")
+      need(THEME_TEXTURE.includes(theme.texture), `theme.texture must be one of ${THEME_TEXTURE.join(", ")}`);
+    else problems.push(`unknown theme key "${key}"`);
+  }
+  for (const b of map.branches) {
+    need(/^#[0-9a-fA-F]{6}$/.test(b.color || ""), `branch "${b.id}" needs a #rrggbb color`);
+  }
+  map.bands.forEach((band, i) => {
+    need(Number.isInteger(band.from), `band "${band.name}" needs an integer "from"`);
+    need(band.to == null || band.to >= band.from, `band "${band.name}" ends before it starts`);
+    const next = map.bands[i + 1];
+    if (next)
+      need(
+        band.to != null && next.from === band.to + 1,
+        `band "${band.name}" must end the year before "${next.name}" starts`,
+      );
+  });
+  for (const item of map.items) {
+    need(item.title, `item "${item.id}" needs a title`);
+    need(Number.isInteger(item.year), `item "${item.id}" needs an integer year`);
+    need(branchIds.has(item.branch), `item "${item.id}" has unknown branch "${item.branch}"`);
+    need(bandForYear(map.bands, item.year), `item "${item.id}" (${item.year}) falls outside every band`);
+    for (const ref of item.influences || []) {
+      need(itemIds.has(ref), `item "${item.id}" is influenced by unknown item "${ref}"`);
+    }
+    for (const link of item.links || []) {
+      need(/^https:\/\//.test(link.url || ""), `item "${item.id}" link must be https`);
+    }
+  }
+  for (const trail of map.trails || []) {
+    need(Array.isArray(trail.items) && trail.items.length > 0, `trail "${trail.id}" needs items`);
+    for (const ref of trail.items || []) {
+      need(itemIds.has(ref), `trail "${trail.id}" has unknown item "${ref}"`);
+    }
+  }
+  return problems;
+}

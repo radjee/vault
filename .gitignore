@@ -5,3 +5,4 @@ playwright-report/
 .env.*
 *.pem
 *.key
+.claude/settings.local.json

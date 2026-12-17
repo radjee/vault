@@ -1,0 +1,20 @@
+{
+  "title": "The Vault",
+  "intro": "Timeline maps of a field: what came first, what branched from what, and where to start. Each map is one data file with its own look.",
+  "maps": [
+    {
+      "id": "languages",
+      "kicker": "40 languages · 6 trails",
+      "title": "Programming languages",
+      "subtitle": "From Fortran to Zig: the languages that shaped the rest.",
+      "accent": "#e8c37a"
+    },
+    {
+      "id": "electronic",
+      "kicker": "22 genres · 3 trails",
+      "title": "Electronic music",
+      "subtitle": "From kosmische and dub to hyperpop.",
+      "accent": "#ff3d8b"
+    }
+  ]
+}
