@@ -1,0 +1,617 @@
+// Vault page: renders the map list and one map from JSON data files.
+// All data is written with textContent, never as HTML.
+import {
+  parseRoute,
+  routeToHash,
+  groupByBand,
+  countRead,
+  matchesQuery,
+  validateMap,
+  themeToStyle,
+  safeColor,
+} from "./lib.js";
+
+const main = document.getElementById("main");
+const search = document.getElementById("search");
+const cache = new Map();
+let current = null; // { map, readSet, hiddenBranches, query, route }
+let redrawLinks = () => {};
+
+/* ---------- tiny DOM helper ---------- */
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k.startsWith("--")) el.style.setProperty(k, v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+const svg = (tag, attrs = {}) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+/* ---------- data ---------- */
+async function load(path) {
+  if (!cache.has(path)) {
+    cache.set(
+      path,
+      fetch(path).then((r) => {
+        if (!r.ok) throw new Error(`${path}: ${r.status}`);
+        return r.json();
+      }),
+    );
+  }
+  return cache.get(path);
+}
+
+const storeKey = (mapId) => `vault:v1:${mapId}:read`;
+function loadRead(mapId) {
+  try {
+    const list = JSON.parse(localStorage.getItem(storeKey(mapId)) || "[]");
+    return new Set(Array.isArray(list) ? list.filter((x) => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+function saveRead(mapId, set) {
+  try {
+    localStorage.setItem(storeKey(mapId), JSON.stringify([...set]));
+  } catch {
+    /* storage full or blocked: ticks just won't persist */
+  }
+}
+
+/* ---------- theme ---------- */
+function applyTheme(theme) {
+  const root = document.documentElement;
+  for (const prop of [...root.style]) if (prop.startsWith("--")) root.style.removeProperty(prop);
+  const { vars, display, texture } = themeToStyle(theme);
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  root.dataset.display = display;
+  root.dataset.texture = texture;
+}
+
+/* ---------- routing ---------- */
+function go(patch) {
+  const next = { ...current.route, ...patch };
+  const hash = routeToHash(next);
+  if (hash !== location.hash) history.pushState(null, "", hash);
+  render();
+}
+
+let renderGen = 0;
+async function render() {
+  const route = parseRoute(location.hash);
+  if (!route) return; // not a route (e.g. an in-page anchor): keep the current view
+  const gen = ++renderGen;
+  const isCurrent = () => gen === renderGen;
+  try {
+    if (!route.mapId) await renderIndex(isCurrent);
+    else await renderMap(route, isCurrent);
+  } catch (err) {
+    if (!isCurrent()) return;
+    console.error(err);
+    current = null;
+    search.hidden = true;
+    applyTheme({});
+    main.replaceChildren(
+      h(
+        "div",
+        { class: "wrap empty" },
+        h("p", { text: "This map could not be loaded." }),
+        h("a", { href: "#/", text: "← All maps" }),
+      ),
+    );
+  }
+}
+
+/* ---------- index ---------- */
+async function renderIndex(isCurrent) {
+  const index = await load("maps/index.json");
+  if (!isCurrent()) return; // a newer navigation started while this one loaded
+  current = null;
+  search.hidden = true;
+  applyTheme({});
+  document.title = index.title || "Vault";
+  main.replaceChildren(
+    h(
+      "div",
+      { class: "wrap" },
+      h(
+        "section",
+        { class: "index-hero" },
+        h("span", { class: "label", text: "The Vault" }),
+        h("h1", { text: index.title || "Vault" }),
+        h("p", { text: index.intro || "" }),
+      ),
+      h(
+        "div",
+        { class: "cards" },
+        index.maps.map((m) =>
+          h(
+            "a",
+            {
+              class: "card",
+              href: routeToHash({ mapId: m.id }),
+              "--accent": /^#[0-9a-f]{6}$/i.test(m.accent || "") ? m.accent : null,
+            },
+            h("span", { class: "label", text: m.kicker || "Map" }),
+            h("h2", { text: m.title }),
+            h("p", { text: m.subtitle || "" }),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/* ---------- map ---------- */
+async function renderMap(route, isCurrent) {
+  const map = await load(`maps/${encodeURIComponent(route.mapId)}.json`);
+  if (!isCurrent()) return; // a newer navigation started while this one loaded
+  const problems = validateMap(map);
+  if (problems.length) console.warn(`Map "${map.id}" has data problems:\n- ${problems.join("\n- ")}`);
+
+  const sameMap = current && current.map === map;
+  const prevStar = current && current.route.star;
+  if (!sameMap) {
+    current = { map, readSet: loadRead(map.id), hiddenBranches: new Set(), query: "" };
+    search.value = "";
+    applyTheme(map.theme);
+  }
+  current.route = route;
+  search.hidden = false;
+  document.title = `${map.title} · Vault`;
+
+  // Re-rendering replaces every node, so remember what had focus and put it back.
+  const active = document.activeElement;
+  let focusKey = active && main.contains(active) ? active.dataset.focus : null;
+  if (active && active.closest && active.closest(".panel") && !route.star && prevStar) focusKey = `star:${prevStar}`;
+  const scrollY = window.scrollY;
+  main.replaceChildren(buildMapView());
+  if (focusKey) main.querySelector(`[data-focus="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
+  if (sameMap) window.scrollTo(0, scrollY);
+  else window.scrollTo(0, 0);
+  if (route.star && route.star !== prevStar) {
+    const el = main.querySelector(`[data-id="${CSS.escape(route.star)}"]`);
+    if (el && !sameMap) el.scrollIntoView({ block: "center" });
+  }
+  requestAnimationFrame(() => redrawLinks());
+}
+
+function buildMapView() {
+  const { map, readSet, route } = current;
+  const byId = new Map(map.items.map((i) => [i.id, i]));
+  const branchById = new Map(map.branches.map((b) => [b.id, b]));
+  const trails = map.trails || [];
+  const trail = trails.find((t) => t.id === route.trail) || null;
+  const trailOrder = new Map((trail ? trail.items : []).map((id, n) => [id, n + 1]));
+  const startTrail = trails.find((t) => t.start) || null;
+  const selected = byId.get(route.star) || null;
+  const noun = map.noun || { one: "item", many: "items" };
+  const readWord = map.readWord || "read";
+  const total = map.items.length;
+  const done = countRead(map.items, readSet);
+
+  /* hero */
+  const trailPill = (t, label) =>
+    h(
+      "a",
+      { class: "pill", href: routeToHash({ mapId: map.id, trail: t.id }), "aria-pressed": String(trail === t) },
+      label || t.name,
+      h("span", { class: "count", text: `${t.items.length} ${t.items.length === 1 ? noun.one : noun.many}` }),
+    );
+  const hero = h(
+    "section",
+    { class: "hero" },
+    h(
+      "div",
+      { class: "crumbs" },
+      h("a", { class: "label", href: "#/", text: "Vault /" }),
+      h("h1", { text: map.title }),
+      map.badge && h("span", { class: "badge", text: map.badge }),
+      h(
+        "span",
+        { class: "progress" },
+        h("span", { class: "bar" }, h("span")),
+        `${done} of ${total} ${noun.many} ${readWord}`,
+      ),
+    ),
+    h(
+      "div",
+      { class: "trail-row", role: "group", "aria-label": "Trail" },
+      h("a", { class: "pill", href: routeToHash({ mapId: map.id }), "aria-pressed": String(!trail) }, "Whole map"),
+      startTrail && trailPill(startTrail),
+      trails.length > 0 &&
+        h(
+          "details",
+          { class: "trail-menu" },
+          h("summary", { class: "pill" }, "Trails", h("span", { class: "count", text: String(trails.length) }), " ▾"),
+          h(
+            "div",
+            { class: "trail-list" },
+            trails.map((t) =>
+              h(
+                "a",
+                { href: routeToHash({ mapId: map.id, trail: t.id }), "aria-current": String(trail === t) },
+                h("span", { text: t.name }),
+                h("span", { class: "count", text: String(t.items.length) }),
+              ),
+            ),
+          ),
+        ),
+    ),
+    trail
+      ? h(
+          "div",
+          { class: "trail-note" },
+          h("strong", { text: trail.name }),
+          trail.description && h("p", { text: trail.description }),
+        )
+      : h("p", { class: "intro", text: map.intro || "" }),
+    !trail &&
+      startTrail &&
+      h("a", { class: "pill primary", href: routeToHash({ mapId: map.id, trail: startTrail.id }) }, "Start here →"),
+  );
+  hero.querySelector(".bar > span").style.width = `${total ? (100 * done) / total : 0}%`;
+
+  /* toolbar: key toggle, band jump */
+  const groups = groupByBand(map);
+  const key = h(
+    "div",
+    { class: "key", hidden: true, role: "group", "aria-label": "Branches" },
+    map.branches.map((b) =>
+      h(
+        "button",
+        {
+          class: "chip",
+          type: "button",
+          "data-focus": `branch:${b.id}`,
+          "--c": safeColor(b.color),
+          "aria-pressed": String(!current.hiddenBranches.has(b.id)),
+          title: b.description || null,
+          onclick: () => {
+            if (current.hiddenBranches.has(b.id)) current.hiddenBranches.delete(b.id);
+            else current.hiddenBranches.add(b.id);
+            render();
+          },
+        },
+        h("span", { class: "dot" }),
+        b.name,
+      ),
+    ),
+  );
+  if (current.keyOpen) key.hidden = false;
+  const toolbar = h(
+    "div",
+    { class: "toolbar" },
+    h(
+      "button",
+      {
+        class: "pill",
+        type: "button",
+        "aria-expanded": String(!key.hidden),
+        onclick: (e) => {
+          key.hidden = !key.hidden;
+          current.keyOpen = !key.hidden;
+          e.currentTarget.setAttribute("aria-expanded", String(!key.hidden));
+          requestAnimationFrame(() => redrawLinks());
+        },
+      },
+      "Key",
+    ),
+    h("span", { class: "spacer" }),
+    h(
+      "select",
+      {
+        "aria-label": "Jump to a band",
+        onchange: (e) => {
+          const target = document.getElementById(`band-${e.target.value}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          e.target.value = "";
+        },
+      },
+      h("option", { value: "", text: "Jump to…" }),
+      groups.map(({ band, items }) =>
+        h("option", {
+          value: band.id || band.from,
+          text: `${band.name} · ${countRead(items, readSet)}/${items.length}`,
+        }),
+      ),
+    ),
+  );
+
+  /* field */
+  const linkLayer = svg("svg", { class: "links", "aria-hidden": "true" });
+  const field = h(
+    "div",
+    { class: "field" },
+    linkLayer,
+    groups.map(({ band, items }) =>
+      h(
+        "section",
+        { class: "band", id: `band-${band.id || band.from}`, "aria-label": band.name },
+        h(
+          "div",
+          { class: "band-head" },
+          h("h2", { class: "label", text: band.name }),
+          h("span", { class: "years", text: `${band.from}–${band.to ?? "now"}` }),
+          h("span", { class: "tally", text: `${countRead(items, readSet)}/${items.length}` }),
+        ),
+        h(
+          "div",
+          { class: "stars" },
+          items.map((item) => {
+            const branch = branchById.get(item.branch);
+            const hidden = current.hiddenBranches.has(item.branch) || !matchesQuery(item, current.query);
+            const order = trailOrder.get(item.id);
+            const isRead = readSet.has(item.id);
+            return h(
+              "button",
+              {
+                class: ["star", isRead && "read", hidden && "hidden", trail && !order && "dimmed"]
+                  .filter(Boolean)
+                  .join(" "),
+                type: "button",
+                "data-id": item.id,
+                "data-focus": `star:${item.id}`,
+                "--c": safeColor(branch?.color),
+                "aria-current": String(selected === item),
+                "aria-label": `${item.title}, ${item.creator ? item.creator + ", " : ""}${item.year}, ${branch ? branch.name : ""}${isRead ? `, ${readWord}` : ""}`,
+                onclick: () => go({ star: selected === item ? null : item.id }),
+              },
+              h("span", { class: "glyph" }),
+              order && h("span", { class: "order", text: String(order) }),
+              h(
+                "span",
+                { class: "title" },
+                item.title,
+                item.note && h("span", { class: "contested", title: "Placement is argued; see why", text: " ✦" }),
+              ),
+              h("span", { class: "meta", text: [item.creator, item.year].filter(Boolean).join(" · ") }),
+            );
+          }),
+        ),
+      ),
+    ),
+  );
+
+  /* panel */
+  const panel = buildPanel(selected, { byId, branchById, groups, noun, readWord });
+
+  /* about */
+  const about =
+    (map.about || map.offMap) &&
+    h(
+      "section",
+      { class: "about" },
+      h("h2", { text: "About this map" }),
+      (map.about || []).map((p) => h("p", { text: p })),
+      map.offMap &&
+        map.offMap.length > 0 && [
+          h("h3", { class: "label", text: "Off the map, on purpose" }),
+          h(
+            "ul",
+            {},
+            map.offMap.map((o) => h("li", {}, h("strong", { text: o.title }), o.note ? ` — ${o.note}` : "")),
+          ),
+        ],
+      h("p", {}, h("a", { href: "#/", text: "← All maps in the Vault" })),
+    );
+
+  /* links between stars, drawn after layout */
+  redrawLinks = () => drawLinks(linkLayer, field, { byId, selected, trail, branchById });
+
+  return h("div", { class: "wrap" }, hero, toolbar, key, h("div", { class: "layout" }, field, panel), about);
+}
+
+function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
+  const { map, readSet } = current;
+  if (!item) {
+    return h(
+      "aside",
+      { class: "panel idle", "aria-label": "Details" },
+      h(
+        "div",
+        { class: "panel-head" },
+        h("span", { class: "label", text: "How to read this map" }),
+        h("h2", { text: "Pick a star" }),
+      ),
+      h(
+        "div",
+        { class: "panel-body" },
+        h("p", {
+          text: map.howTo || "Time runs down the page. A star's colour is its branch; lines show what influenced what.",
+        }),
+        h("p", {
+          class: "small",
+          text: `A ✦ marks a ${noun.one} whose place on the map is argued; its card says why.`,
+        }),
+        h("p", { class: "small", text: `Your ticks are kept in this browser only.` }),
+      ),
+    );
+  }
+  const branch = branchById.get(item.branch);
+  const band = groups.find((g) => g.items.includes(item))?.band;
+  const isRead = readSet.has(item.id);
+  const ledTo = map.items.filter((other) => (other.influences || []).includes(item.id));
+  const rel = (list) =>
+    h(
+      "div",
+      { class: "rels" },
+      list.map((other) =>
+        h(
+          "a",
+          {
+            class: "chip",
+            href: routeToHash({ ...current.route, star: other.id }),
+            "--c": safeColor(branchById.get(other.branch)?.color),
+          },
+          h("span", { class: "dot" }),
+          other.title,
+        ),
+      ),
+    );
+  const influences = (item.influences || []).map((id) => byId.get(id)).filter(Boolean);
+
+  const panel = h(
+    "aside",
+    { class: "panel open", "aria-label": `${item.title} details`, "--c": safeColor(branch?.color) },
+    h(
+      "div",
+      { class: "panel-head" },
+      h(
+        "div",
+        { class: "where" },
+        h("span", { class: "dot" }),
+        h("span", { class: "label", text: [band?.name, branch?.name].filter(Boolean).join(" · ") }),
+      ),
+      h("span", { class: "label", text: [item.creator, item.year].filter(Boolean).join(" · ") }),
+      h("h2", { text: item.title }),
+      h(
+        "button",
+        { class: "pill close", type: "button", "aria-label": "Close", onclick: () => go({ star: null }) },
+        "✕",
+      ),
+    ),
+    h(
+      "div",
+      { class: "panel-body" },
+      item.blurb && h("p", { text: item.blurb }),
+      item.note && h("p", { class: "why" }, h("strong", { text: "Why it's here: " }), item.note),
+      h(
+        "button",
+        {
+          class: "tick",
+          type: "button",
+          "data-focus": "tick",
+          "aria-pressed": String(isRead),
+          onclick: () => {
+            if (readSet.has(item.id)) readSet.delete(item.id);
+            else readSet.add(item.id);
+            saveRead(map.id, readSet);
+            render();
+          },
+        },
+        h("span", { class: "box", text: isRead ? "✓" : "" }),
+        isRead ? `Marked as ${readWord}` : map.tickLabel || `Mark as ${readWord}`,
+      ),
+      item.parts &&
+        item.parts.length > 0 && [
+          h("h3", { class: "label", text: map.partsLabel || "Where to begin" }),
+          h(
+            "ul",
+            { class: "parts" },
+            item.parts.map((p) =>
+              h("li", {}, h("span", { text: p.title }), p.year && h("span", { class: "yr", text: String(p.year) })),
+            ),
+          ),
+        ],
+      influences.length > 0 && [h("h3", { class: "label", text: "Came from" }), rel(influences)],
+      ledTo.length > 0 && [h("h3", { class: "label", text: "Led to" }), rel(ledTo)],
+      item.links &&
+        item.links.length > 0 &&
+        h(
+          "div",
+          { class: "extlinks" },
+          item.links
+            .filter((l) => /^https:\/\//.test(l.url))
+            .map((l) =>
+              h(
+                "a",
+                { href: l.url, target: "_blank", rel: "noopener noreferrer" },
+                h("span", { text: l.label || l.url }),
+                "↗",
+              ),
+            ),
+        ),
+    ),
+  );
+  return panel;
+}
+
+/* ---------- constellation lines ---------- */
+function drawLinks(layer, field, { byId, selected, trail, branchById }) {
+  if (!layer.isConnected) return;
+  const box = field.getBoundingClientRect();
+  layer.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+  layer.replaceChildren();
+  const centre = (id) => {
+    const glyph = field.querySelector(`.star[data-id="${CSS.escape(id)}"]:not(.hidden) .glyph`);
+    if (!glyph) return null;
+    const r = glyph.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+  };
+  const curve = (a, b) => {
+    const dy = Math.max(40, Math.abs(b.y - a.y) * 0.5);
+    return `M${a.x},${a.y} C${a.x},${a.y + dy} ${b.x},${b.y - dy} ${b.x},${b.y}`;
+  };
+  layer.classList.toggle("dim", Boolean(selected));
+  for (const item of current.map.items) {
+    const to = centre(item.id);
+    if (!to) continue;
+    for (const fromId of item.influences || []) {
+      const from = centre(fromId);
+      if (!from) continue;
+      const hot = selected && (selected.id === item.id || selected.id === fromId);
+      const colour = branchById.get(
+        hot && selected.id === fromId ? item.branch : (byId.get(fromId) || item).branch,
+      )?.color;
+      const path = svg("path", { d: curve(from, to), class: hot ? "hot" : "" });
+      if (colour) path.style.setProperty("--c", safeColor(colour));
+      layer.append(path);
+    }
+  }
+  if (trail) {
+    for (let i = 1; i < trail.items.length; i++) {
+      const a = centre(trail.items[i - 1]);
+      const b = centre(trail.items[i]);
+      if (a && b) layer.append(svg("path", { d: curve(a, b), class: "trail" }));
+    }
+  }
+}
+
+/* ---------- global wiring ---------- */
+// The skip link moves focus without touching the hash, which is the router's.
+document.querySelector(".skip").addEventListener("click", (e) => {
+  e.preventDefault();
+  main.focus();
+});
+search.addEventListener("input", () => {
+  if (!current) return;
+  current.query = search.value;
+  for (const el of main.querySelectorAll(".star")) {
+    const item = current.map.items.find((i) => i.id === el.dataset.id);
+    const hidden = current.hiddenBranches.has(item.branch) || !matchesQuery(item, current.query);
+    el.classList.toggle("hidden", hidden);
+  }
+  redrawLinks();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== search && !search.hidden) {
+    e.preventDefault();
+    search.focus();
+  } else if (e.key === "Escape" && current && current.route.star) {
+    const star = current.route.star;
+    go({ star: null });
+    main.querySelector(`[data-focus="${CSS.escape(`star:${star}`)}"]`)?.focus({ preventScroll: true });
+  }
+});
+document.addEventListener("click", (e) => {
+  for (const menu of document.querySelectorAll("details.trail-menu[open]")) {
+    if (!menu.contains(e.target)) menu.open = false;
+  }
+});
+new ResizeObserver(() => redrawLinks()).observe(main);
+window.addEventListener("hashchange", render);
+render();

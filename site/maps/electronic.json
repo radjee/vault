@@ -1,0 +1,294 @@
+{
+  "id": "electronic",
+  "title": "Electronic music",
+  "badge": "Sample",
+  "noun": { "one": "genre", "many": "genres" },
+  "readWord": "heard",
+  "tickLabel": "I know this sound",
+  "partsLabel": "Records to start with",
+  "intro": "Fifty years of electronic music, from German studios and Jamaican sound systems to bedroom producers. Time runs down the page; a star's colour is its scene; a line runs from a sound to one it fed. Pick a trail, or open any star.",
+  "howTo": "Time runs down the page. Colour is the scene a sound belongs to; lines run from a sound to what it fed.",
+  "theme": {
+    "accent": "#ff3d8b",
+    "accentInk": "#16020b",
+    "bg": "#07060d",
+    "bg2": "#110f1c",
+    "line": "#221d35",
+    "line2": "#332b4d",
+    "text": "#efeaff",
+    "muted": "#a49cc4",
+    "faint": "#6f6890",
+    "glowA": "#ff3d8b18",
+    "glowB": "#38f2d014",
+    "display": "condensed",
+    "texture": "scanlines"
+  },
+  "branches": [
+    {
+      "id": "cosmic",
+      "name": "Cosmic & ambient",
+      "color": "#a78bfa",
+      "description": "Music for listening, not dancing."
+    },
+    {
+      "id": "house",
+      "name": "Disco & house",
+      "color": "#ff3d8b",
+      "description": "Four-to-the-floor, soul and the club."
+    },
+    {
+      "id": "techno",
+      "name": "Techno & trance",
+      "color": "#38f2d0",
+      "description": "Machine rhythm, futurism, repetition."
+    },
+    {
+      "id": "bass",
+      "name": "Bass & breaks",
+      "color": "#facc15",
+      "description": "Sound systems, breakbeats and sub-bass."
+    },
+    { "id": "pop", "name": "Synth & pop", "color": "#60a5fa", "description": "Electronics in the charts." }
+  ],
+  "bands": [
+    { "id": "roots", "name": "Studios and sound systems", "from": 1970, "to": 1984 },
+    { "id": "clubs", "name": "The clubs", "from": 1985, "to": 1994 },
+    { "id": "splinters", "name": "Splinters", "from": 1995, "to": 2006 },
+    { "id": "now", "name": "Online", "from": 2007, "to": null }
+  ],
+  "items": [
+    {
+      "id": "kosmische",
+      "title": "Kosmische",
+      "creator": "Tangerine Dream, Klaus Schulze, Neu!",
+      "year": 1970,
+      "branch": "cosmic",
+      "blurb": "West German bands trading rock for long, hypnotic pieces and early synthesizers."
+    },
+    {
+      "id": "dub",
+      "title": "Dub",
+      "creator": "King Tubby, Lee \"Scratch\" Perry",
+      "year": 1973,
+      "branch": "bass",
+      "blurb": "Jamaican engineers stripping reggae down to drums and bass and using the mixing desk as an instrument.",
+      "note": "Not electronic in its instruments, but its studio methods and bass weight run through almost everything here."
+    },
+    {
+      "id": "disco",
+      "title": "Disco",
+      "creator": "Giorgio Moroder, Donna Summer, Larry Levan",
+      "year": 1974,
+      "branch": "house",
+      "blurb": "The club, the DJ and the extended mix. \"I Feel Love\" (1977) put a sequencer at its heart.",
+      "parts": [{ "title": "Donna Summer, \"I Feel Love\"", "year": 1977 }]
+    },
+    {
+      "id": "ambient",
+      "title": "Ambient",
+      "creator": "Brian Eno",
+      "year": 1978,
+      "branch": "cosmic",
+      "influences": ["kosmische"],
+      "blurb": "Music \"as ignorable as it is interesting\", in Eno's words: sound as a place.",
+      "parts": [{ "title": "Brian Eno, Ambient 1: Music for Airports", "year": 1978 }]
+    },
+    {
+      "id": "synthpop",
+      "title": "Synth-pop",
+      "creator": "Kraftwerk, Yellow Magic Orchestra, Gary Numan",
+      "year": 1979,
+      "branch": "pop",
+      "influences": ["kosmische", "disco"],
+      "blurb": "Pop songs built from synthesizers and drum machines.",
+      "note": "Kraftwerk's records from 1974 on are the root; the year marks synth-pop reaching the charts."
+    },
+    {
+      "id": "electro",
+      "title": "Electro",
+      "creator": "Afrika Bambaataa, Mantronix",
+      "year": 1982,
+      "branch": "bass",
+      "influences": ["synthpop"],
+      "blurb": "Roland TR-808 drum machine, robotic voices, and hip hop in the Bronx.",
+      "parts": [{ "title": "Afrika Bambaataa & the Soulsonic Force, \"Planet Rock\"", "year": 1982 }]
+    },
+    {
+      "id": "house",
+      "title": "Chicago house",
+      "creator": "Frankie Knuckles, Jesse Saunders, Marshall Jefferson",
+      "year": 1984,
+      "branch": "house",
+      "influences": ["disco", "synthpop"],
+      "blurb": "Disco's afterlife on cheap drum machines in Chicago's clubs, named after the Warehouse."
+    },
+    {
+      "id": "techno",
+      "title": "Detroit techno",
+      "creator": "Juan Atkins, Derrick May, Kevin Saunderson",
+      "year": 1985,
+      "branch": "techno",
+      "influences": ["electro", "synthpop", "house"],
+      "blurb": "Three friends from Belleville imagining the future in a declining car city."
+    },
+    {
+      "id": "acid",
+      "title": "Acid house",
+      "creator": "Phuture, DJ Pierre",
+      "year": 1987,
+      "branch": "house",
+      "influences": ["house"],
+      "blurb": "A misused Roland TB-303 bass machine squelching over house beats. It lit up Britain's rave summers.",
+      "parts": [{ "title": "Phuture, \"Acid Tracks\"", "year": 1987 }]
+    },
+    {
+      "id": "hardcore",
+      "title": "Breakbeat hardcore",
+      "creator": "UK rave producers",
+      "year": 1990,
+      "branch": "bass",
+      "influences": ["acid", "electro", "techno"],
+      "blurb": "British rave speeding up and swapping house drums for sampled breakbeats."
+    },
+    {
+      "id": "triphop",
+      "title": "Trip hop",
+      "creator": "Massive Attack, Portishead, Tricky",
+      "year": 1991,
+      "branch": "bass",
+      "influences": ["dub"],
+      "blurb": "Bristol's slow, smoky mix of hip hop beats, dub space and soul.",
+      "note": "Year is Massive Attack's Blue Lines; the name \"trip hop\" came a few years later."
+    },
+    {
+      "id": "idm",
+      "title": "IDM",
+      "creator": "Aphex Twin, Autechre, Boards of Canada",
+      "year": 1992,
+      "branch": "cosmic",
+      "influences": ["techno", "ambient"],
+      "blurb": "Electronic music for the head more than the floor, after Warp's Artificial Intelligence series.",
+      "note": "Many of its artists dislike the name; it is used here because nothing else stuck."
+    },
+    {
+      "id": "trance",
+      "title": "Trance",
+      "creator": "Frankfurt and Berlin producers",
+      "year": 1992,
+      "branch": "techno",
+      "influences": ["techno", "acid"],
+      "blurb": "Long builds, euphoric melodies and the breakdown: techno's emotional cousin."
+    },
+    {
+      "id": "jungle",
+      "title": "Jungle / drum and bass",
+      "creator": "Goldie, LTJ Bukem, Roni Size",
+      "year": 1992,
+      "branch": "bass",
+      "influences": ["hardcore", "dub"],
+      "blurb": "Chopped breakbeats at 160+ BPM over reggae sub-bass, from London's pirate radio."
+    },
+    {
+      "id": "minimal",
+      "title": "Minimal techno",
+      "creator": "Robert Hood, Richie Hawtin",
+      "year": 1994,
+      "branch": "techno",
+      "influences": ["techno"],
+      "blurb": "Techno reduced to the smallest change that still moves a room.",
+      "parts": [{ "title": "Robert Hood, Minimal Nation", "year": 1994 }]
+    },
+    {
+      "id": "ukg",
+      "title": "UK garage",
+      "creator": "MJ Cole, Artful Dodger, Todd Edwards",
+      "year": 1997,
+      "branch": "house",
+      "influences": ["house", "jungle"],
+      "blurb": "American garage house pitched up, then 2-step's skipping rhythms."
+    },
+    {
+      "id": "dubstep",
+      "title": "Dubstep",
+      "creator": "Skream, Benga, Digital Mystikz",
+      "year": 2002,
+      "branch": "bass",
+      "influences": ["ukg", "dub", "jungle"],
+      "blurb": "South London's dark, half-time take on garage: space and sub-bass."
+    },
+    {
+      "id": "grime",
+      "title": "Grime",
+      "creator": "Wiley, Dizzee Rascal",
+      "year": 2002,
+      "branch": "bass",
+      "influences": ["ukg", "jungle"],
+      "blurb": "MCs over cold 140 BPM beats from East London.",
+      "parts": [{ "title": "Dizzee Rascal, Boy in da Corner", "year": 2003 }]
+    },
+    {
+      "id": "edm",
+      "title": "EDM",
+      "creator": "Festival-era producers",
+      "year": 2010,
+      "branch": "house",
+      "influences": ["house", "trance", "dubstep"],
+      "blurb": "The American festival boom: big drops, big stages, big business.",
+      "note": "A marketing name more than a genre, kept because it marks a real shift in who heard this music."
+    },
+    {
+      "id": "footwork",
+      "title": "Footwork",
+      "creator": "RP Boo, DJ Rashad",
+      "year": 2010,
+      "branch": "house",
+      "influences": ["house"],
+      "blurb": "Chicago's 160 BPM dance-battle music, built from ghetto house.",
+      "parts": [{ "title": "Bangs & Works Vol. 1 (Planet Mu)", "year": 2010 }]
+    },
+    {
+      "id": "vaporwave",
+      "title": "Vaporwave",
+      "creator": "Macintosh Plus, James Ferraro",
+      "year": 2011,
+      "branch": "cosmic",
+      "influences": ["ambient", "synthpop"],
+      "blurb": "Slowed-down mall music and 80s adverts, made and spread online."
+    },
+    {
+      "id": "hyperpop",
+      "title": "Hyperpop",
+      "creator": "PC Music, SOPHIE, 100 gecs",
+      "year": 2013,
+      "branch": "pop",
+      "influences": ["synthpop", "edm"],
+      "blurb": "Pop pushed to cartoonish extremes: pitched-up voices, glossy and abrasive at once."
+    }
+  ],
+  "trails": [
+    {
+      "id": "start-here",
+      "name": "Start here",
+      "start": true,
+      "description": "Five sounds that the rest of the map grows from.",
+      "items": ["disco", "synthpop", "house", "techno", "jungle"]
+    },
+    {
+      "id": "bass-line",
+      "name": "Follow the bass",
+      "description": "From Kingston's sound systems to South London.",
+      "items": ["dub", "jungle", "ukg", "dubstep", "grime"]
+    },
+    {
+      "id": "headphones",
+      "name": "Headphones, not dancefloors",
+      "description": "The listening line.",
+      "items": ["kosmische", "ambient", "idm", "vaporwave"]
+    }
+  ],
+  "about": [
+    "A sample map for the Vault engine, deliberately themed differently from the others: each map can carry its own colours, display font and backdrop.",
+    "Years are approximate starting points for each sound, not exact births."
+  ],
+  "offMap": [{ "title": "Hip hop", "note": "a neighbour with its own map to come" }]
+}

@@ -1,0 +1,500 @@
+{
+  "id": "languages",
+  "title": "Programming languages",
+  "badge": "Sample",
+  "noun": { "one": "language", "many": "languages" },
+  "readWord": "tried",
+  "tickLabel": "I have written something in this",
+  "partsLabel": "Milestones",
+  "intro": "Seventy years of programming languages, cut down to the ones that changed how the rest were made. Time runs down the page; a star's colour is its family; a line runs from a language to one it shaped. Pick a trail for a short run through one idea, or open any star.",
+  "howTo": "Time runs down the page. A star's colour is its family; a line runs from a language to one it shaped. Open a star to see where it came from and what it led to.",
+  "theme": {
+    "accent": "#e8c37a",
+    "texture": "stars",
+    "display": "serif"
+  },
+  "branches": [
+    {
+      "id": "science",
+      "name": "Numbers & science",
+      "color": "#7fb3ff",
+      "description": "Built to compute: arrays, maths, data."
+    },
+    {
+      "id": "algol",
+      "name": "ALGOL family",
+      "color": "#c9a6ff",
+      "description": "Block structure, structured control flow, teaching."
+    },
+    {
+      "id": "systems",
+      "name": "Systems",
+      "color": "#ff8a65",
+      "description": "Close to the machine: operating systems and tools."
+    },
+    { "id": "objects", "name": "Objects", "color": "#ffd166", "description": "Programs as objects sending messages." },
+    {
+      "id": "functional",
+      "name": "Functional",
+      "color": "#6ee7b7",
+      "description": "Programs as functions and values."
+    },
+    {
+      "id": "declarative",
+      "name": "Logic & data",
+      "color": "#f472b6",
+      "description": "Say what you want, not how to get it."
+    },
+    {
+      "id": "scripting",
+      "name": "Scripting & the web",
+      "color": "#5eead4",
+      "description": "Glue, text, and the browser."
+    }
+  ],
+  "bands": [
+    { "id": "origins", "name": "First words", "from": 1950, "to": 1969 },
+    { "id": "structured", "name": "Structure and Unix", "from": 1970, "to": 1984 },
+    { "id": "objects", "name": "Objects and the PC", "from": 1985, "to": 1994 },
+    { "id": "web", "name": "The web arrives", "from": 1995, "to": 2006 },
+    { "id": "now", "name": "Safety and speed", "from": 2007, "to": null }
+  ],
+  "items": [
+    {
+      "id": "fortran",
+      "title": "Fortran",
+      "creator": "John Backus, IBM",
+      "year": 1957,
+      "branch": "science",
+      "blurb": "The first widely used high-level language: proof that a compiler could produce code fast enough for scientists to trust it.",
+      "parts": [
+        { "title": "FORTRAN II", "year": 1958 },
+        { "title": "FORTRAN 77", "year": 1978 },
+        { "title": "Fortran 90", "year": 1991 }
+      ]
+    },
+    {
+      "id": "lisp",
+      "title": "Lisp",
+      "creator": "John McCarthy",
+      "year": 1958,
+      "branch": "functional",
+      "blurb": "Code written as lists that programs can build and change. It gave us garbage collection, the REPL and macros.",
+      "parts": [
+        { "title": "LISP 1.5", "year": 1962 },
+        { "title": "Common Lisp", "year": 1984 }
+      ]
+    },
+    {
+      "id": "cobol",
+      "title": "COBOL",
+      "creator": "CODASYL committee",
+      "year": 1959,
+      "branch": "declarative",
+      "influences": ["fortran"],
+      "blurb": "English-like business language, shaped by Grace Hopper's FLOW-MATIC. Still runs a large share of the world's banking.",
+      "note": "Placed with logic & data because it is about records and reports, though it is a plain imperative language."
+    },
+    {
+      "id": "algol60",
+      "title": "ALGOL 60",
+      "creator": "International committee",
+      "year": 1960,
+      "branch": "algol",
+      "influences": ["fortran"],
+      "blurb": "Few used it, but nearly every later language borrowed from it: nested blocks, lexical scope, and a grammar written in BNF."
+    },
+    {
+      "id": "basic",
+      "title": "BASIC",
+      "creator": "John Kemeny & Thomas Kurtz",
+      "year": 1964,
+      "branch": "algol",
+      "influences": ["fortran", "algol60"],
+      "blurb": "Made for students at Dartmouth on a time-sharing system, then the first language of a generation of home computers."
+    },
+    {
+      "id": "apl",
+      "title": "APL",
+      "creator": "Kenneth Iverson",
+      "year": 1966,
+      "branch": "science",
+      "blurb": "A mathematical notation turned into a language: whole arrays at once, written in its own symbols."
+    },
+    {
+      "id": "simula",
+      "title": "Simula 67",
+      "creator": "Ole-Johan Dahl & Kristen Nygaard",
+      "year": 1967,
+      "branch": "objects",
+      "influences": ["algol60"],
+      "blurb": "Written for simulations; it introduced classes, objects and inheritance."
+    },
+    {
+      "id": "pascal",
+      "title": "Pascal",
+      "creator": "Niklaus Wirth",
+      "year": 1970,
+      "branch": "algol",
+      "influences": ["algol60"],
+      "blurb": "Small, strict and clear, designed to teach structured programming. Turbo Pascal made it fast and cheap on the PC."
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "creator": "Dennis Ritchie, Bell Labs",
+      "year": 1972,
+      "branch": "systems",
+      "influences": ["algol60"],
+      "blurb": "Written to rewrite Unix. Close enough to the machine for an operating system, portable enough to move it.",
+      "parts": [
+        { "title": "The C Programming Language (K&R)", "year": 1978 },
+        { "title": "ANSI C (C89)", "year": 1989 },
+        { "title": "C99", "year": 1999 }
+      ]
+    },
+    {
+      "id": "smalltalk",
+      "title": "Smalltalk",
+      "creator": "Alan Kay, Dan Ingalls, Adele Goldberg",
+      "year": 1972,
+      "branch": "objects",
+      "influences": ["simula", "lisp"],
+      "blurb": "Everything is an object, and objects talk by messages. Came with a whole live, graphical environment.",
+      "parts": [
+        { "title": "Smalltalk-72", "year": 1972 },
+        { "title": "Smalltalk-80", "year": 1980 }
+      ]
+    },
+    {
+      "id": "prolog",
+      "title": "Prolog",
+      "creator": "Alain Colmerauer & Philippe Roussel",
+      "year": 1972,
+      "branch": "declarative",
+      "blurb": "You state facts and rules; the language searches for answers. The core of logic programming."
+    },
+    {
+      "id": "ml",
+      "title": "ML",
+      "creator": "Robin Milner",
+      "year": 1973,
+      "branch": "functional",
+      "influences": ["lisp"],
+      "blurb": "Built for a theorem prover. Brought type inference: strong static types without writing them down."
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "creator": "Donald Chamberlin & Raymond Boyce, IBM",
+      "year": 1974,
+      "branch": "declarative",
+      "blurb": "Ask a relational database for what you want and let it work out how. Fifty years on, still the way most data is queried."
+    },
+    {
+      "id": "scheme",
+      "title": "Scheme",
+      "creator": "Gerald Sussman & Guy Steele",
+      "year": 1975,
+      "branch": "functional",
+      "influences": ["lisp", "algol60"],
+      "blurb": "A small, clean Lisp with lexical scope and first-class continuations; taught for decades through SICP."
+    },
+    {
+      "id": "ada",
+      "title": "Ada",
+      "creator": "Jean Ichbiah",
+      "year": 1980,
+      "branch": "algol",
+      "influences": ["pascal"],
+      "blurb": "Commissioned by the US Department of Defense for large, safety-critical systems. Still flies in aircraft and rail."
+    },
+    {
+      "id": "objc",
+      "title": "Objective-C",
+      "creator": "Brad Cox & Tom Love",
+      "year": 1984,
+      "branch": "objects",
+      "influences": ["c", "smalltalk"],
+      "blurb": "Smalltalk's messages bolted onto C. NeXT, then Apple, built their platforms on it."
+    },
+    {
+      "id": "matlab",
+      "title": "MATLAB",
+      "creator": "Cleve Moler",
+      "year": 1984,
+      "branch": "science",
+      "influences": ["fortran", "apl"],
+      "blurb": "Began as a teaching front-end to Fortran matrix libraries; became the default tool of engineering labs.",
+      "note": "Year is the first commercial release; Moler's original MATLAB dates from the late 1970s."
+    },
+    {
+      "id": "cpp",
+      "title": "C++",
+      "creator": "Bjarne Stroustrup",
+      "year": 1985,
+      "branch": "systems",
+      "influences": ["c", "simula"],
+      "blurb": "C with Simula's classes, then templates and much more. Games, browsers and trading systems run on it.",
+      "parts": [
+        { "title": "C++98", "year": 1998 },
+        { "title": "C++11", "year": 2011 },
+        { "title": "C++20", "year": 2020 }
+      ]
+    },
+    {
+      "id": "erlang",
+      "title": "Erlang",
+      "creator": "Joe Armstrong, Robert Virding, Mike Williams",
+      "year": 1986,
+      "branch": "functional",
+      "influences": ["prolog"],
+      "blurb": "Made at Ericsson for telephone switches: many tiny processes, messages between them, and let-it-crash recovery."
+    },
+    {
+      "id": "perl",
+      "title": "Perl",
+      "creator": "Larry Wall",
+      "year": 1987,
+      "branch": "scripting",
+      "influences": ["c"],
+      "blurb": "The duct tape of Unix and the early web: regular expressions built in, and more than one way to do it."
+    },
+    {
+      "id": "haskell",
+      "title": "Haskell",
+      "creator": "Committee (Hudak, Wadler, Peyton Jones and others)",
+      "year": 1990,
+      "branch": "functional",
+      "influences": ["ml"],
+      "blurb": "Pure and lazy by default. A research language whose ideas (type classes, monads) spread everywhere."
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "creator": "Guido van Rossum",
+      "year": 1991,
+      "branch": "scripting",
+      "influences": ["c", "lisp"],
+      "blurb": "Readable on purpose. Grew from scripting into the main language of data science and machine learning.",
+      "note": "Its direct ancestor is ABC, a teaching language from the same institute, not shown on this map.",
+      "parts": [
+        { "title": "Python 2.0", "year": 2000 },
+        { "title": "Python 3.0", "year": 2008 }
+      ]
+    },
+    {
+      "id": "lua",
+      "title": "Lua",
+      "creator": "Roberto Ierusalimschy, Luiz Henrique de Figueiredo, Waldemar Celes",
+      "year": 1993,
+      "branch": "scripting",
+      "influences": ["scheme"],
+      "blurb": "A tiny language made to be embedded. Common inside games and editors."
+    },
+    {
+      "id": "r",
+      "title": "R",
+      "creator": "Ross Ihaka & Robert Gentleman",
+      "year": 1993,
+      "branch": "science",
+      "influences": ["scheme"],
+      "blurb": "An open version of the S statistics language, with Scheme underneath. The lingua franca of statisticians."
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "creator": "James Gosling, Sun",
+      "year": 1995,
+      "branch": "objects",
+      "influences": ["cpp", "smalltalk", "objc"],
+      "blurb": "Write once, run anywhere on a virtual machine, with garbage collection. Took over enterprise software and Android."
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "creator": "Brendan Eich, Netscape",
+      "year": 1995,
+      "branch": "scripting",
+      "influences": ["scheme", "java"],
+      "blurb": "Written in ten days to script web pages; now the only language every browser runs.",
+      "note": "Placed with scripting, though its core is Scheme-like functions with prototypes from the Self language; the Java-like syntax was a marketing choice."
+    },
+    {
+      "id": "ruby",
+      "title": "Ruby",
+      "creator": "Yukihiro Matsumoto",
+      "year": 1995,
+      "branch": "scripting",
+      "influences": ["perl", "smalltalk", "lisp"],
+      "blurb": "Made for programmer happiness. Ruby on Rails (2004) set the pattern for a decade of web frameworks."
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "creator": "Rasmus Lerdorf",
+      "year": 1995,
+      "branch": "scripting",
+      "influences": ["perl", "c"],
+      "blurb": "Started as personal home-page tools; ended up running a large share of the web."
+    },
+    {
+      "id": "ocaml",
+      "title": "OCaml",
+      "creator": "Xavier Leroy and others, INRIA",
+      "year": 1996,
+      "branch": "functional",
+      "influences": ["ml"],
+      "blurb": "A practical ML with objects and a fast native compiler. Used for compilers, proof tools and trading."
+    },
+    {
+      "id": "csharp",
+      "title": "C#",
+      "creator": "Anders Hejlsberg, Microsoft",
+      "year": 2000,
+      "branch": "objects",
+      "influences": ["java", "cpp"],
+      "blurb": "Microsoft's answer to Java for .NET, which then kept borrowing good ideas from functional languages."
+    },
+    {
+      "id": "scala",
+      "title": "Scala",
+      "creator": "Martin Odersky",
+      "year": 2004,
+      "branch": "functional",
+      "influences": ["java", "ml", "haskell"],
+      "blurb": "Objects and functions together on the Java virtual machine.",
+      "note": "Placed with functional, though Scala is deliberately both object-oriented and functional."
+    },
+    {
+      "id": "clojure",
+      "title": "Clojure",
+      "creator": "Rich Hickey",
+      "year": 2007,
+      "branch": "functional",
+      "influences": ["lisp", "java", "haskell"],
+      "blurb": "A modern Lisp on the JVM, built around immutable data and safe concurrency."
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "creator": "Robert Griesemer, Rob Pike, Ken Thompson",
+      "year": 2009,
+      "branch": "systems",
+      "influences": ["c", "pascal"],
+      "blurb": "Small and fast to compile, with goroutines and channels. Much of the cloud's tooling is written in it."
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "creator": "Graydon Hoare, then Mozilla",
+      "year": 2010,
+      "branch": "systems",
+      "influences": ["cpp", "ocaml", "haskell"],
+      "blurb": "Memory safety without a garbage collector, checked by the compiler through ownership and borrowing.",
+      "note": "Year is Mozilla's public announcement; Rust 1.0 came in 2015."
+    },
+    {
+      "id": "kotlin",
+      "title": "Kotlin",
+      "creator": "JetBrains",
+      "year": 2011,
+      "branch": "objects",
+      "influences": ["java", "scala", "csharp"],
+      "blurb": "A more concise, null-safe language for the JVM; Google's preferred language for Android since 2019."
+    },
+    {
+      "id": "elixir",
+      "title": "Elixir",
+      "creator": "José Valim",
+      "year": 2012,
+      "branch": "functional",
+      "influences": ["erlang", "ruby", "clojure"],
+      "blurb": "Erlang's virtual machine with friendlier syntax and macros."
+    },
+    {
+      "id": "julia",
+      "title": "Julia",
+      "creator": "Bezanson, Karpinski, Shah, Edelman",
+      "year": 2012,
+      "branch": "science",
+      "influences": ["matlab", "lisp", "r"],
+      "blurb": "Aimed at the two-language problem: write numeric code as easily as Python and have it run like C."
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "creator": "Anders Hejlsberg, Microsoft",
+      "year": 2012,
+      "branch": "scripting",
+      "influences": ["javascript", "csharp"],
+      "blurb": "JavaScript with optional static types. Now the default for large front-end codebases."
+    },
+    {
+      "id": "swift",
+      "title": "Swift",
+      "creator": "Chris Lattner, Apple",
+      "year": 2014,
+      "branch": "objects",
+      "influences": ["objc", "rust", "haskell", "csharp"],
+      "blurb": "Apple's safer successor to Objective-C."
+    },
+    {
+      "id": "zig",
+      "title": "Zig",
+      "creator": "Andrew Kelley",
+      "year": 2016,
+      "branch": "systems",
+      "influences": ["c", "rust"],
+      "blurb": "A simpler C replacement with no hidden control flow and compile-time code."
+    }
+  ],
+  "trails": [
+    {
+      "id": "start-here",
+      "name": "Start here",
+      "start": true,
+      "description": "Five languages that between them hold most of the ideas on this map.",
+      "items": ["lisp", "c", "smalltalk", "haskell", "python"]
+    },
+    {
+      "id": "c-family",
+      "name": "The C family",
+      "description": "From Unix to the systems languages trying to replace C safely.",
+      "items": ["c", "cpp", "java", "csharp", "go", "rust", "zig"]
+    },
+    {
+      "id": "lisp-shadow",
+      "name": "Lisp's long shadow",
+      "description": "How one 1958 idea kept returning in new clothes.",
+      "items": ["lisp", "scheme", "javascript", "clojure", "elixir"]
+    },
+    {
+      "id": "types",
+      "name": "Types that think for you",
+      "description": "Type inference from a theorem prover to everyday languages.",
+      "items": ["ml", "haskell", "ocaml", "scala", "rust", "swift"]
+    },
+    {
+      "id": "web",
+      "name": "Languages of the web",
+      "description": "What ran the server, then what ran in the browser.",
+      "items": ["perl", "php", "ruby", "javascript", "typescript"]
+    },
+    {
+      "id": "numbers",
+      "name": "Numbers and science",
+      "description": "Seventy years of making computers do maths for people who are not programmers.",
+      "items": ["fortran", "apl", "matlab", "r", "julia"]
+    }
+  ],
+  "about": [
+    "This is a sample map for the Vault engine. It is a cut, not a census: it keeps languages that changed how later ones were designed, or that very many people use.",
+    "Dates are first public release unless a star's note says otherwise. Influence lines follow what the designers themselves have said; they are not exhaustive."
+  ],
+  "offMap": [
+    { "title": "Assembly languages", "note": "machine-specific, so not one language" },
+    { "title": "ABC, Self, Modula-2, Eiffel", "note": "important ancestors, left out to keep the map readable" },
+    { "title": "Shell languages", "note": "would deserve their own map" }
+  ]
+}

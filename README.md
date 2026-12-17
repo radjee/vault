@@ -65,7 +65,8 @@ These live in GitHub, not in the repo, and must be set once:
 - **Pages**: Settings → Pages → Source: _GitHub Actions_.
 - **Branch ruleset on `main`**: require a pull request, and require the status checks
   _Format, lint, unit tests_, _Browser tests (phone + desktop)_, _Secret scan (gitleaks)_ and
-  _Workflow audit (zizmor)_. Without required checks, Dependabot auto-merge would merge at once.
+  _Workflow audit (zizmor)_, and allow squash merges only. Without required checks, Dependabot
+  auto-merge would merge at once.
 - **Allow auto-merge**: Settings → General. Needed by `dependabot-automerge.yml`.
 - **Tag ruleset on `v*`**: block updates and deletions, so a version tag can't be moved.
 
@@ -85,7 +86,8 @@ git push origin v2026.12.17
 2. Make a revert PR that puts `main` back to it:
    ```bash
    git switch -c rollback main
-   git revert --no-edit <tag>..main
+   git restore --source=<tag> --staged --worktree -- .
+   git commit -m "Roll back to <tag>"
    git push -u origin rollback
    gh pr create --fill
    ```
