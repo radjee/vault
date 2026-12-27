@@ -32,13 +32,23 @@ export function bandForYear(bands, year) {
   return bands.find((b) => year >= b.from && (b.to == null || year <= b.to)) || null;
 }
 
-/** Group a map's items by band, each band's items sorted by year then title. */
+/**
+ * Group a map's items by band. Within a band: by year, then by exact `date` where given
+ * (so a box and what came in it sit together), then in the map's kind order, then by title.
+ */
 export function groupByBand(map) {
+  const kindOrder = new Map((map.kinds || []).map((k, n) => [k.id, n]));
   return map.bands.map((band) => ({
     band,
     items: map.items
       .filter((item) => bandForYear(map.bands, item.year) === band)
-      .sort((a, b) => a.year - b.year || a.title.localeCompare(b.title)),
+      .sort(
+        (a, b) =>
+          a.year - b.year ||
+          (a.date || "").localeCompare(b.date || "") ||
+          (kindOrder.get(a.kind) ?? 0) - (kindOrder.get(b.kind) ?? 0) ||
+          a.title.localeCompare(b.title),
+      ),
   }));
 }
 
@@ -145,6 +155,14 @@ export function validateMap(map) {
   ids(map.bands, "band");
   const kindIds = ids(map.kinds || [], "kind");
   need(!map.kinds || map.kinds.length >= 2, "a map with kinds needs at least two");
+  if (map.relations != null) {
+    const r = map.relations;
+    need(typeof r === "object" && !Array.isArray(r), "relations must be an object");
+    for (const key of Object.keys(r || {})) {
+      need(key === "from" || key === "to", `unknown relations key "${key}" (use "from" and "to")`);
+      need(typeof r[key] === "string" && r[key].trim(), `relations.${key} must be a non-empty string`);
+    }
+  }
   for (const k of map.kinds || []) {
     need(k.name, `kind "${k.id}" needs a name`);
     need(
@@ -179,6 +197,12 @@ export function validateMap(map) {
   for (const item of map.items) {
     need(item.title, `item "${item.id}" needs a title`);
     need(Number.isInteger(item.year), `item "${item.id}" needs an integer year`);
+    if (item.date != null) {
+      need(
+        /^\d{4}(-\d{2}(-\d{2})?)?$/.test(item.date) && Number(item.date.slice(0, 4)) === item.year,
+        `item "${item.id}" date must be YYYY, YYYY-MM or YYYY-MM-DD in its year`,
+      );
+    }
     need(branchIds.has(item.branch), `item "${item.id}" has unknown branch "${item.branch}"`);
     need(bandForYear(map.bands, item.year), `item "${item.id}" (${item.year}) falls outside every band`);
     if (kindIds.size)

@@ -769,6 +769,17 @@ select {
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
+  /* The kind switch takes its own row and scrolls sideways instead of wrapping. */
+  .toolbar .kinds {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .kinds .pill {
+    flex: none;
+  }
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }

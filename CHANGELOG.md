@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- New map: Arkham Horror: The Card Game, with 19 boxes, 11 campaigns and 67 investigators, split by kind.
+  Release facts come from ArkhamDB's public data (`scripts/build-arkham.py`).
+- Engine: items may carry an exact `date` to order them within a year; a map may rename the card's
+  link lists (`relations`); a kind may set its own `partsLabel`; the card no longer repeats a branch
+  that matches the kind.
+- On phones the kind switch is one row that scrolls sideways, with the chosen kind in view.
 - Item kinds: a map can list kinds (e.g. games and books); readers switch between _All_ and one kind,
   and counts, eras and trails follow. Each kind can give its stars a shape (circle, diamond, square).
 - First version: data-driven timeline map engine with trails, branch key, filter, per-star cards,

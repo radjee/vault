@@ -194,3 +194,59 @@ test.describe("kinds (games // books)", () => {
     await expect(page.getByRole("group", { name: "Show" })).toHaveCount(0);
   });
 });
+
+test.describe("Arkham Horror map", () => {
+  test("switches between expansions, campaigns and investigators", async ({ page }) => {
+    await page.goto("./#/arkham-horror");
+    const kinds = page.getByRole("group", { name: "Show" });
+    await expect(kinds.getByRole("link")).toHaveText(["All97", "Expansions19", "Campaigns11", "Investigators67"]);
+    await kinds.getByRole("link", { name: /Campaigns/ }).click();
+    await expect(page.locator(".star")).toHaveCount(11);
+    await expect(page.locator('.star[data-shape="diamond"]')).toHaveCount(11);
+  });
+
+  test("the chosen kind is in view in the switch", async ({ page }) => {
+    await page.goto("./#/arkham-horror?k=investigator");
+    const row = page.getByRole("group", { name: "Show" });
+    await expect(row.getByRole("link", { name: /Investigators/ })).toBeInViewport({ ratio: 1 });
+  });
+
+  test("a box lists what it contains, and an investigator says which box it comes in", async ({ page }) => {
+    await page.goto("./#/arkham-horror?s=box-core");
+    const card = page.getByRole("complementary", { name: "Core Set details" });
+    await expect(card.getByText("Contains")).toBeVisible();
+    // The branch "Boxes" matches the kind, so the label doesn't repeat it.
+    await expect(card).toContainText("expansion · The first boxes");
+    await expect(card.locator(".where")).not.toContainText("Boxes");
+    await expect(card.getByRole("link", { name: "Roland Banks" })).toBeVisible();
+    await expect(card.getByRole("link", { name: "Night of the Zealot" })).toBeVisible();
+
+    await card.getByRole("link", { name: "Roland Banks" }).click();
+    const roland = page.getByRole("complementary", { name: "Roland Banks details" });
+    await expect(roland.getByText("Comes in")).toBeVisible();
+    await expect(roland).toContainText("investigator · The first boxes · Guardian");
+  });
+
+  test("the box of a cycle sits before its campaign and investigators", async ({ page }) => {
+    await page.goto("./#/arkham-horror");
+    const ids = await page.locator("#band-first .star").evaluateAll((els) => els.map((e) => e.dataset.id));
+    expect(ids.slice(0, 2)).toEqual(["box-core", "night-of-the-zealot"]);
+    expect(ids.indexOf("box-dwl")).toBeLessThan(ids.indexOf("the-dunwich-legacy"));
+    expect(ids.indexOf("the-dunwich-legacy")).toBeLessThan(ids.indexOf("zoey-samaras"));
+    expect(ids.indexOf("zoey-samaras")).toBeLessThan(ids.indexOf("box-ptc"));
+  });
+});
+
+test("every older Arkham campaign lists its six mythos packs", async ({ page }) => {
+  for (const id of [
+    "the-dunwich-legacy",
+    "the-path-to-carcosa",
+    "the-forgotten-age",
+    "the-circle-undone",
+    "the-dream-eaters",
+    "the-innsmouth-conspiracy",
+  ]) {
+    await page.goto(`./#/arkham-horror?s=${id}`);
+    await expect(page.locator(".panel .parts li")).toHaveCount(6);
+  }
+});

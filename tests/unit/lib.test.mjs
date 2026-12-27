@@ -159,3 +159,37 @@ test("validateMap checks kinds", () => {
   delete noKinds.kinds;
   assert.match(validateMap(noKinds).join(), /has a kind but the map lists no kinds/);
 });
+
+test("within a band: year, then exact date, then kind order, then title", () => {
+  const map = {
+    kinds: [{ id: "box" }, { id: "campaign" }, { id: "investigator" }],
+    bands: [{ from: 2017, to: null }],
+    items: [
+      { id: "late-inv", title: "A late investigator", year: 2017, date: "2017-09-14", kind: "investigator" },
+      { id: "late-box", title: "Z late box", year: 2017, date: "2017-09-14", kind: "box" },
+      { id: "early-inv", title: "B early investigator", year: 2017, date: "2017-01-12", kind: "investigator" },
+      { id: "early-camp", title: "Y early campaign", year: 2017, date: "2017-01-12", kind: "campaign" },
+      { id: "early-box", title: "X early box", year: 2017, date: "2017-01-12", kind: "box" },
+    ],
+  };
+  assert.deepEqual(
+    groupByBand(map)[0].items.map((i) => i.id),
+    ["early-box", "early-camp", "early-inv", "late-box", "late-inv"],
+  );
+});
+
+test("validateMap checks dates and relation labels", () => {
+  const map = structuredClone(kindsMap);
+  map.items[0].date = "1986-01-01"; // g1 is 1985
+  map.items[1].date = "2005/03";
+  map.relations = { from: "Comes in", to: "", sideways: "x" };
+  const text = validateMap(map).join("\n");
+  assert.match(text, /item "g1" date must be/);
+  assert.match(text, /item "g2" date must be/);
+  assert.match(text, /relations.to must be a non-empty string/);
+  assert.match(text, /unknown relations key "sideways"/);
+  map.items[0].date = "1985-11";
+  map.items[1].date = "2005";
+  map.relations = { from: "Comes in", to: "Contains" };
+  assert.deepEqual(validateMap(map), []);
+});
