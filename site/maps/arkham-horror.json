@@ -1,0 +1,1352 @@
+{
+  "id": "arkham-horror",
+  "title": "Arkham Horror: The Card Game",
+  "badge": "Beta",
+  "noun": {
+    "one": "entry",
+    "many": "entries"
+  },
+  "readWord": "played",
+  "tickLabel": "I have played this",
+  "intro": "Ten years of Arkham Horror: The Card Game: every box, every campaign and every investigator, from the 2016 Core Set on. Time runs down the page. Boxes are squares, campaigns diamonds, investigators circles in their class colour; a line runs from a box to what comes in it. Switch to one kind at a time, or follow a trail.",
+  "howTo": "Squares are boxes, diamonds campaigns, circles investigators in their class colour. A line runs from a box to the campaign and investigators that come in it.",
+  "relations": {
+    "from": "Comes in",
+    "to": "Contains"
+  },
+  "kinds": [
+    {
+      "id": "box",
+      "name": "Expansions",
+      "one": "expansion",
+      "many": "expansions",
+      "shape": "square",
+      "partsLabel": "Also released as"
+    },
+    {
+      "id": "campaign",
+      "name": "Campaigns",
+      "one": "campaign",
+      "many": "campaigns",
+      "shape": "diamond",
+      "partsLabel": "Mythos packs"
+    },
+    {
+      "id": "investigator",
+      "name": "Investigators",
+      "one": "investigator",
+      "many": "investigators"
+    }
+  ],
+  "theme": {
+    "accent": "#a3d977",
+    "accentInk": "#0b1306",
+    "bg": "#070a08",
+    "bg2": "#0e1410",
+    "line": "#1c261f",
+    "line2": "#2a382e",
+    "text": "#e6ece3",
+    "muted": "#9fae9f",
+    "faint": "#6a786c",
+    "glowA": "#a3d97712",
+    "glowB": "#6b3fa01c",
+    "display": "serif",
+    "texture": "grid"
+  },
+  "branches": [
+    {
+      "id": "box",
+      "name": "Boxes",
+      "color": "#d9c79a",
+      "description": "Core sets, deluxe boxes, expansions and starter decks."
+    },
+    {
+      "id": "campaign",
+      "name": "Campaigns",
+      "color": "#a3d977",
+      "description": "A run of linked scenarios."
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "color": "#4d8fe8",
+      "description": "Fighters and protectors."
+    },
+    {
+      "id": "seeker",
+      "name": "Seeker",
+      "color": "#e6a53a",
+      "description": "Scholars and investigators of clues."
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "color": "#3dbb7c",
+      "description": "Tricksters, gamblers, criminals."
+    },
+    {
+      "id": "mystic",
+      "name": "Mystic",
+      "color": "#a174e0",
+      "description": "Spellcasters."
+    },
+    {
+      "id": "survivor",
+      "name": "Survivor",
+      "color": "#e05656",
+      "description": "Scrappy and hard to kill."
+    },
+    {
+      "id": "neutral",
+      "name": "Neutral",
+      "color": "#a7b0a8",
+      "description": "Investigators outside the five classes."
+    }
+  ],
+  "bands": [
+    {
+      "id": "first",
+      "name": "The first boxes",
+      "from": 2016,
+      "to": 2017
+    },
+    {
+      "id": "packs",
+      "name": "Deluxe boxes and mythos packs",
+      "from": 2018,
+      "to": 2020
+    },
+    {
+      "id": "two-boxes",
+      "name": "Two boxes per campaign",
+      "from": 2021,
+      "to": 2023
+    },
+    {
+      "id": "now",
+      "name": "New editions",
+      "from": 2024,
+      "to": null
+    }
+  ],
+  "items": [
+    {
+      "id": "box-core",
+      "title": "Core Set",
+      "year": 2016,
+      "date": "2016-11-10",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "The box that starts it all: five investigators, the first campaign and the basic card pool."
+    },
+    {
+      "id": "box-dwl",
+      "title": "The Dunwich Legacy (deluxe)",
+      "year": 2017,
+      "date": "2017-01-12",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Five new investigators and the first two scenarios of The Dunwich Legacy; the campaign goes on in six mythos packs.",
+      "parts": [
+        {
+          "title": "Re-released as an Investigator Expansion and a Campaign Expansion",
+          "year": 2022
+        }
+      ]
+    },
+    {
+      "id": "box-ptc",
+      "title": "The Path to Carcosa (deluxe)",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Six new investigators and the opening of The Path to Carcosa; the rest comes in six mythos packs.",
+      "parts": [
+        {
+          "title": "Re-released as an Investigator Expansion and a Campaign Expansion",
+          "year": 2022
+        }
+      ]
+    },
+    {
+      "id": "box-tfa",
+      "title": "The Forgotten Age (deluxe)",
+      "year": 2018,
+      "date": "2018-05-10",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Five new investigators and the start of The Forgotten Age; continued in six mythos packs.",
+      "parts": [
+        {
+          "title": "Re-released as an Investigator Expansion and a Campaign Expansion",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "id": "box-tcu",
+      "title": "The Circle Undone (deluxe)",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Six new investigators and the start of The Circle Undone; continued in six mythos packs.",
+      "parts": [
+        {
+          "title": "Re-released as an Investigator Expansion and a Campaign Expansion",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "id": "box-tde",
+      "title": "The Dream-Eaters (deluxe)",
+      "year": 2019,
+      "date": "2019-09-27",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Five new investigators and the start of The Dream-Eaters; continued in six mythos packs.",
+      "parts": [
+        {
+          "title": "Re-released as an Investigator Expansion and a Campaign Expansion",
+          "year": 2024
+        }
+      ]
+    },
+    {
+      "id": "box-tic",
+      "title": "The Innsmouth Conspiracy (deluxe)",
+      "year": 2020,
+      "date": "2020-10-02",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Five new investigators and the start of The Innsmouth Conspiracy; the last cycle sold as deluxe plus mythos packs.",
+      "parts": [
+        {
+          "title": "Re-released as an Investigator Expansion and a Campaign Expansion",
+          "year": 2024
+        }
+      ]
+    },
+    {
+      "id": "box-starters-2020",
+      "title": "Investigator Starter Decks",
+      "year": 2020,
+      "date": "2020-08-28",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Five ready-to-play decks, one per class, each led by a new investigator."
+    },
+    {
+      "id": "box-rcore",
+      "title": "Revised Core Set",
+      "year": 2020,
+      "date": "2020-10-01",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "A reprint of the Core Set with a fuller card pool, so one copy is enough to build decks."
+    },
+    {
+      "id": "box-eoep",
+      "title": "Edge of the Earth Investigator Expansion",
+      "year": 2021,
+      "date": "2021-09-10",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "The investigators and player cards for Edge of the Earth: the first cycle sold as two boxes."
+    },
+    {
+      "id": "box-eoec",
+      "title": "Edge of the Earth Campaign Expansion",
+      "year": 2021,
+      "date": "2021-11-12",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Every scenario of Edge of the Earth in one box."
+    },
+    {
+      "id": "box-tskp",
+      "title": "The Scarlet Keys Investigator Expansion",
+      "year": 2022,
+      "date": "2022-09-30",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "The investigators and player cards for The Scarlet Keys."
+    },
+    {
+      "id": "box-tskc",
+      "title": "The Scarlet Keys Campaign Expansion",
+      "year": 2022,
+      "date": "2022-11-18",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Every scenario of The Scarlet Keys in one box."
+    },
+    {
+      "id": "box-fhvp",
+      "title": "The Feast of Hemlock Vale Investigator Expansion",
+      "year": 2024,
+      "date": "2024-02-16",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "The investigators and player cards for The Feast of Hemlock Vale."
+    },
+    {
+      "id": "box-fhvc",
+      "title": "The Feast of Hemlock Vale Campaign Expansion",
+      "year": 2024,
+      "date": "2024-02-24",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Every scenario of The Feast of Hemlock Vale in one box."
+    },
+    {
+      "id": "box-tdcp",
+      "title": "The Drowned City Investigator Expansion",
+      "year": 2025,
+      "date": "2025-02-07",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "The investigators and player cards for The Drowned City."
+    },
+    {
+      "id": "box-tdcc",
+      "title": "The Drowned City Campaign Expansion",
+      "year": 2025,
+      "date": "2025-03-31",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "Every scenario of The Drowned City in one box."
+    },
+    {
+      "id": "box-core-2026",
+      "title": "Core Set (2026)",
+      "year": 2026,
+      "date": "2026-03-20",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "A new edition of the Core Set with five investigators: four who first appeared in earlier boxes, and Isabelle Barnes, who is new."
+    },
+    {
+      "id": "box-starters-2026",
+      "title": "Investigator Starter Decks (2026)",
+      "year": 2026,
+      "date": "2026-04-17",
+      "branch": "box",
+      "kind": "box",
+      "blurb": "A second wave of ready-to-play starter decks, each led by an investigator."
+    },
+    {
+      "id": "night-of-the-zealot",
+      "title": "Night of the Zealot",
+      "year": 2016,
+      "date": "2016-11-10",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "Three scenarios against a cult hiding in Arkham: the campaign in the Core Set.",
+      "influences": ["box-core"]
+    },
+    {
+      "id": "the-dunwich-legacy",
+      "title": "The Dunwich Legacy",
+      "year": 2017,
+      "date": "2017-01-12",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "Missing faculty of Miskatonic University lead out to the village of Dunwich and what was born there.",
+      "influences": ["box-dwl"],
+      "parts": [
+        {
+          "title": "The Miskatonic Museum",
+          "year": 2017
+        },
+        {
+          "title": "The Essex County Express",
+          "year": 2017
+        },
+        {
+          "title": "Blood on the Altar",
+          "year": 2017
+        },
+        {
+          "title": "Undimensioned and Unseen",
+          "year": 2017
+        },
+        {
+          "title": "Where Doom Awaits",
+          "year": 2017
+        },
+        {
+          "title": "Lost in Time and Space",
+          "year": 2017
+        }
+      ]
+    },
+    {
+      "id": "the-path-to-carcosa",
+      "title": "The Path to Carcosa",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "A performance of the play The King in Yellow, and a reality that starts to come apart.",
+      "influences": ["box-ptc"],
+      "parts": [
+        {
+          "title": "Echoes of the Past",
+          "year": 2017
+        },
+        {
+          "title": "The Unspeakable Oath",
+          "year": 2017
+        },
+        {
+          "title": "A Phantom of Truth",
+          "year": 2017
+        },
+        {
+          "title": "The Pallid Mask",
+          "year": 2018
+        },
+        {
+          "title": "Black Stars Rise",
+          "year": 2018
+        },
+        {
+          "title": "Dim Carcosa",
+          "year": 2018
+        }
+      ]
+    },
+    {
+      "id": "the-forgotten-age",
+      "title": "The Forgotten Age",
+      "year": 2018,
+      "date": "2018-05-10",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "An expedition into the jungle after ruins, poison and time itself.",
+      "influences": ["box-tfa"],
+      "parts": [
+        {
+          "title": "Threads of Fate",
+          "year": 2018
+        },
+        {
+          "title": "The Boundary Beyond",
+          "year": 2018
+        },
+        {
+          "title": "Heart of the Elders",
+          "year": 2018
+        },
+        {
+          "title": "The City of Archives",
+          "year": 2018
+        },
+        {
+          "title": "The Depths of Yoth",
+          "year": 2018
+        },
+        {
+          "title": "Shattered Aeons",
+          "year": 2018
+        }
+      ]
+    },
+    {
+      "id": "the-circle-undone",
+      "title": "The Circle Undone",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "Disappearances in Arkham, a secretive lodge, and a coven whose circle was broken.",
+      "influences": ["box-tcu"],
+      "parts": [
+        {
+          "title": "The Secret Name",
+          "year": 2019
+        },
+        {
+          "title": "The Wages of Sin",
+          "year": 2019
+        },
+        {
+          "title": "For the Greater Good",
+          "year": 2019
+        },
+        {
+          "title": "Union and Disillusion",
+          "year": 2019
+        },
+        {
+          "title": "In the Clutches of Chaos",
+          "year": 2019
+        },
+        {
+          "title": "Before the Black Throne",
+          "year": 2019
+        }
+      ]
+    },
+    {
+      "id": "the-dream-eaters",
+      "title": "The Dream-Eaters",
+      "year": 2019,
+      "date": "2019-09-27",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "Two linked halves: one in the waking world, one in the Dreamlands.",
+      "influences": ["box-tde"],
+      "note": "Can be played as two short campaigns or as one; placed once, at its deluxe box.",
+      "parts": [
+        {
+          "title": "The Search for Kadath",
+          "year": 2019
+        },
+        {
+          "title": "A Thousand Shapes of Horror",
+          "year": 2019
+        },
+        {
+          "title": "Dark Side of the Moon",
+          "year": 2020
+        },
+        {
+          "title": "Point of No Return",
+          "year": 2020
+        },
+        {
+          "title": "Where the Gods Dwell",
+          "year": 2020
+        },
+        {
+          "title": "Weaver of the Cosmos",
+          "year": 2020
+        }
+      ]
+    },
+    {
+      "id": "the-innsmouth-conspiracy",
+      "title": "The Innsmouth Conspiracy",
+      "year": 2020,
+      "date": "2020-10-02",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "Lost memories and a decaying fishing town on the Massachusetts coast.",
+      "influences": ["box-tic"],
+      "parts": [
+        {
+          "title": "In Too Deep",
+          "year": 2020
+        },
+        {
+          "title": "Devil Reef",
+          "year": 2020
+        },
+        {
+          "title": "Horror in High Gear",
+          "year": 2021
+        },
+        {
+          "title": "A Light in the Fog",
+          "year": 2021
+        },
+        {
+          "title": "The Lair of Dagon",
+          "year": 2021
+        },
+        {
+          "title": "Into the Maelstrom",
+          "year": 2021
+        }
+      ]
+    },
+    {
+      "id": "edge-of-the-earth",
+      "title": "Edge of the Earth",
+      "year": 2021,
+      "date": "2021-11-12",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "An expedition to Antarctica and what waits under the ice.",
+      "influences": ["box-eoec"]
+    },
+    {
+      "id": "the-scarlet-keys",
+      "title": "The Scarlet Keys",
+      "year": 2022,
+      "date": "2022-11-18",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "A globe-trotting campaign of agents and secrets, played across a map of the world.",
+      "influences": ["box-tskc"]
+    },
+    {
+      "id": "the-feast-of-hemlock-vale",
+      "title": "The Feast of Hemlock Vale",
+      "year": 2024,
+      "date": "2024-02-24",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "A few days on an island village before its feast, where the time of day matters.",
+      "influences": ["box-fhvc"]
+    },
+    {
+      "id": "the-drowned-city",
+      "title": "The Drowned City",
+      "year": 2025,
+      "date": "2025-03-31",
+      "branch": "campaign",
+      "kind": "campaign",
+      "blurb": "The eleventh campaign, sold as a Campaign Expansion with a matching Investigator Expansion.",
+      "influences": ["box-tdcc"]
+    },
+    {
+      "id": "roland-banks",
+      "title": "Roland Banks",
+      "creator": "The Fed",
+      "year": 2016,
+      "date": "2016-11-10",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-core"]
+    },
+    {
+      "id": "wendy-adams",
+      "title": "Wendy Adams",
+      "creator": "The Urchin",
+      "year": 2016,
+      "date": "2016-11-10",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-core"]
+    },
+    {
+      "id": "skids-o-toole",
+      "title": "\"Skids\" O'Toole",
+      "creator": "The Ex-Con",
+      "year": 2016,
+      "date": "2016-11-10",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-core"]
+    },
+    {
+      "id": "daisy-walker",
+      "title": "Daisy Walker",
+      "creator": "The Librarian",
+      "year": 2016,
+      "date": "2016-11-10",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-core"]
+    },
+    {
+      "id": "agnes-baker",
+      "title": "Agnes Baker",
+      "creator": "The Waitress",
+      "year": 2016,
+      "date": "2016-11-10",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-core"]
+    },
+    {
+      "id": "zoey-samaras",
+      "title": "Zoey Samaras",
+      "creator": "The Chef",
+      "year": 2017,
+      "date": "2017-01-12",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-dwl"]
+    },
+    {
+      "id": "jim-culver",
+      "title": "Jim Culver",
+      "creator": "The Musician",
+      "year": 2017,
+      "date": "2017-01-12",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-dwl"]
+    },
+    {
+      "id": "rex-murphy",
+      "title": "Rex Murphy",
+      "creator": "The Reporter",
+      "year": 2017,
+      "date": "2017-01-12",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-dwl"]
+    },
+    {
+      "id": "jenny-barnes",
+      "title": "Jenny Barnes",
+      "creator": "The Dilettante",
+      "year": 2017,
+      "date": "2017-01-12",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-dwl"]
+    },
+    {
+      "id": "ashcan-pete",
+      "title": "\"Ashcan\" Pete",
+      "creator": "The Drifter",
+      "year": 2017,
+      "date": "2017-01-12",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-dwl"]
+    },
+    {
+      "id": "lola-hayes",
+      "title": "Lola Hayes",
+      "creator": "The Actress",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "neutral",
+      "kind": "investigator",
+      "influences": ["box-ptc"]
+    },
+    {
+      "id": "mark-harrigan",
+      "title": "Mark Harrigan",
+      "creator": "The Soldier",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-ptc"]
+    },
+    {
+      "id": "minh-thi-phan",
+      "title": "Minh Thi Phan",
+      "creator": "The Secretary",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-ptc"]
+    },
+    {
+      "id": "sefina-rousseau",
+      "title": "Sefina Rousseau",
+      "creator": "The Painter",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-ptc"]
+    },
+    {
+      "id": "akachi-onyele",
+      "title": "Akachi Onyele",
+      "creator": "The Shaman",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-ptc"]
+    },
+    {
+      "id": "william-yorick",
+      "title": "William Yorick",
+      "creator": "The Gravedigger",
+      "year": 2017,
+      "date": "2017-09-14",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-ptc"]
+    },
+    {
+      "id": "calvin-wright",
+      "title": "Calvin Wright",
+      "creator": "The Haunted",
+      "year": 2018,
+      "date": "2018-05-10",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-tfa"]
+    },
+    {
+      "id": "father-mateo",
+      "title": "Father Mateo",
+      "creator": "The Priest",
+      "year": 2018,
+      "date": "2018-05-10",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-tfa"]
+    },
+    {
+      "id": "leo-anderson",
+      "title": "Leo Anderson",
+      "creator": "The Expedition Leader",
+      "year": 2018,
+      "date": "2018-05-10",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-tfa"]
+    },
+    {
+      "id": "ursula-downs",
+      "title": "Ursula Downs",
+      "creator": "The Explorer",
+      "year": 2018,
+      "date": "2018-05-10",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-tfa"]
+    },
+    {
+      "id": "finn-edwards",
+      "title": "Finn Edwards",
+      "creator": "The Bootlegger",
+      "year": 2018,
+      "date": "2018-05-10",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-tfa"]
+    },
+    {
+      "id": "carolyn-fern",
+      "title": "Carolyn Fern",
+      "creator": "The Psychologist",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-tcu"]
+    },
+    {
+      "id": "joe-diamond",
+      "title": "Joe Diamond",
+      "creator": "The Private Investigator",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-tcu"]
+    },
+    {
+      "id": "preston-fairmont",
+      "title": "Preston Fairmont",
+      "creator": "The Millionaire",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-tcu"]
+    },
+    {
+      "id": "diana-stanley",
+      "title": "Diana Stanley",
+      "creator": "The Redeemed Cultist",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-tcu"]
+    },
+    {
+      "id": "rita-young",
+      "title": "Rita Young",
+      "creator": "The Athlete",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-tcu"]
+    },
+    {
+      "id": "marie-lambeau",
+      "title": "Marie Lambeau",
+      "creator": "The Entertainer",
+      "year": 2019,
+      "date": "2019-01-31",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-tcu"]
+    },
+    {
+      "id": "tony-morgan",
+      "title": "Tony Morgan",
+      "creator": "The Bounty Hunter",
+      "year": 2019,
+      "date": "2019-09-27",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-tde"]
+    },
+    {
+      "id": "tommy-muldoon",
+      "title": "Tommy Muldoon",
+      "creator": "The Rookie Cop",
+      "year": 2019,
+      "date": "2019-09-27",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-tde"]
+    },
+    {
+      "id": "patrice-hathaway",
+      "title": "Patrice Hathaway",
+      "creator": "The Violinist",
+      "year": 2019,
+      "date": "2019-09-27",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-tde"]
+    },
+    {
+      "id": "mandy-thompson",
+      "title": "Mandy Thompson",
+      "creator": "The Researcher",
+      "year": 2019,
+      "date": "2019-09-27",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-tde"]
+    },
+    {
+      "id": "luke-robinson",
+      "title": "Luke Robinson",
+      "creator": "The Dreamer",
+      "year": 2019,
+      "date": "2019-09-27",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-tde"]
+    },
+    {
+      "id": "winifred-habbamock",
+      "title": "Winifred Habbamock",
+      "creator": "The Aviatrix",
+      "year": 2020,
+      "date": "2020-08-28",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-starters-2020"]
+    },
+    {
+      "id": "harvey-walters",
+      "title": "Harvey Walters",
+      "creator": "The Professor",
+      "year": 2020,
+      "date": "2020-08-28",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-starters-2020"]
+    },
+    {
+      "id": "jacqueline-fine",
+      "title": "Jacqueline Fine",
+      "creator": "The Psychic",
+      "year": 2020,
+      "date": "2020-08-28",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-starters-2020"]
+    },
+    {
+      "id": "nathaniel-cho",
+      "title": "Nathaniel Cho",
+      "creator": "The Boxer",
+      "year": 2020,
+      "date": "2020-08-28",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-starters-2020"]
+    },
+    {
+      "id": "stella-clark",
+      "title": "Stella Clark",
+      "creator": "The Letter Carrier",
+      "year": 2020,
+      "date": "2020-08-28",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-starters-2020"]
+    },
+    {
+      "id": "sister-mary",
+      "title": "Sister Mary",
+      "creator": "The Nun",
+      "year": 2020,
+      "date": "2020-10-02",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-tic"]
+    },
+    {
+      "id": "amanda-sharpe",
+      "title": "Amanda Sharpe",
+      "creator": "The Student",
+      "year": 2020,
+      "date": "2020-10-02",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-tic"]
+    },
+    {
+      "id": "trish-scarborough",
+      "title": "Trish Scarborough",
+      "creator": "The Spy",
+      "year": 2020,
+      "date": "2020-10-02",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-tic"]
+    },
+    {
+      "id": "dexter-drake",
+      "title": "Dexter Drake",
+      "creator": "The Magician",
+      "year": 2020,
+      "date": "2020-10-02",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-tic"]
+    },
+    {
+      "id": "silas-marsh",
+      "title": "Silas Marsh",
+      "creator": "The Sailor",
+      "year": 2020,
+      "date": "2020-10-02",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-tic"]
+    },
+    {
+      "id": "norman-withers",
+      "title": "Norman Withers",
+      "creator": "The Astronomer",
+      "year": 2021,
+      "date": "2021-09-10",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-eoep"]
+    },
+    {
+      "id": "monterey-jack",
+      "title": "Monterey Jack",
+      "creator": "The Archeologist",
+      "year": 2021,
+      "date": "2021-09-10",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-eoep"]
+    },
+    {
+      "id": "lily-chen",
+      "title": "Lily Chen",
+      "creator": "The Martial Artist",
+      "year": 2021,
+      "date": "2021-09-10",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-eoep"]
+    },
+    {
+      "id": "bob-jenkins",
+      "title": "Bob Jenkins",
+      "creator": "The Salesman",
+      "year": 2021,
+      "date": "2021-09-10",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-eoep"]
+    },
+    {
+      "id": "daniela-reyes",
+      "title": "Daniela Reyes",
+      "creator": "The Mechanic",
+      "year": 2021,
+      "date": "2021-09-10",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-eoep"]
+    },
+    {
+      "id": "charlie-kane",
+      "title": "Charlie Kane",
+      "creator": "The Politician",
+      "year": 2022,
+      "date": "2022-09-30",
+      "branch": "neutral",
+      "kind": "investigator",
+      "influences": ["box-tskp"]
+    },
+    {
+      "id": "kymani-jones",
+      "title": "Kymani Jones",
+      "creator": "The Security Consultant",
+      "year": 2022,
+      "date": "2022-09-30",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-tskp"]
+    },
+    {
+      "id": "darrell-simmons",
+      "title": "Darrell Simmons",
+      "creator": "The Photographer",
+      "year": 2022,
+      "date": "2022-09-30",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-tskp"]
+    },
+    {
+      "id": "vincent-lee",
+      "title": "Vincent Lee",
+      "creator": "The Doctor",
+      "year": 2022,
+      "date": "2022-09-30",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-tskp"]
+    },
+    {
+      "id": "carson-sinclair",
+      "title": "Carson Sinclair",
+      "creator": "The Butler",
+      "year": 2022,
+      "date": "2022-09-30",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-tskp"]
+    },
+    {
+      "id": "amina-zidane",
+      "title": "Amina Zidane",
+      "creator": "The Operator",
+      "year": 2022,
+      "date": "2022-09-30",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-tskp"]
+    },
+    {
+      "id": "wilson-richards",
+      "title": "Wilson Richards",
+      "creator": "The Handyman",
+      "year": 2024,
+      "date": "2024-02-16",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-fhvp"]
+    },
+    {
+      "id": "alessandra-zorzi",
+      "title": "Alessandra Zorzi",
+      "creator": "The Countess",
+      "year": 2024,
+      "date": "2024-02-16",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-fhvp"]
+    },
+    {
+      "id": "kohaku-narukami",
+      "title": "Kōhaku Narukami",
+      "creator": "The Folklorist",
+      "year": 2024,
+      "date": "2024-02-16",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-fhvp"]
+    },
+    {
+      "id": "kate-winthrop",
+      "title": "Kate Winthrop",
+      "creator": "The Scientist",
+      "year": 2024,
+      "date": "2024-02-16",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-fhvp"]
+    },
+    {
+      "id": "hank-samson",
+      "title": "Hank Samson",
+      "creator": "The Farmhand",
+      "year": 2024,
+      "date": "2024-02-16",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-fhvp"]
+    },
+    {
+      "id": "george-barnaby",
+      "title": "George Barnaby",
+      "creator": "The Lawyer",
+      "year": 2025,
+      "date": "2025-02-07",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-tdcp"]
+    },
+    {
+      "id": "marion-tavares",
+      "title": "Marion Tavares",
+      "creator": "The Trawler",
+      "year": 2025,
+      "date": "2025-02-07",
+      "branch": "guardian",
+      "kind": "investigator",
+      "influences": ["box-tdcp"]
+    },
+    {
+      "id": "lucius-galloway",
+      "title": "Lucius Galloway",
+      "creator": "The Poet",
+      "year": 2025,
+      "date": "2025-02-07",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-tdcp"]
+    },
+    {
+      "id": "agatha-crane",
+      "title": "Agatha Crane",
+      "creator": "The Parapsychologist",
+      "year": 2025,
+      "date": "2025-02-07",
+      "branch": "seeker",
+      "kind": "investigator",
+      "influences": ["box-tdcp"]
+    },
+    {
+      "id": "michael-mcglen",
+      "title": "Michael McGlen",
+      "creator": "The Gangster",
+      "year": 2025,
+      "date": "2025-02-07",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-tdcp"]
+    },
+    {
+      "id": "gloria-goldberg",
+      "title": "Gloria Goldberg",
+      "creator": "The Writer",
+      "year": 2025,
+      "date": "2025-02-07",
+      "branch": "mystic",
+      "kind": "investigator",
+      "influences": ["box-tdcp"]
+    },
+    {
+      "id": "isabelle-barnes",
+      "title": "Isabelle Barnes",
+      "creator": "The Returned",
+      "year": 2026,
+      "date": "2026-03-20",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-core-2026"]
+    },
+    {
+      "id": "andre-patel",
+      "title": "André Patel",
+      "creator": "The Film Star",
+      "year": 2026,
+      "date": "2026-04-17",
+      "branch": "rogue",
+      "kind": "investigator",
+      "influences": ["box-starters-2026"]
+    },
+    {
+      "id": "miguel-de-la-cruz",
+      "title": "Miguel de la Cruz",
+      "creator": "The Rancher",
+      "year": 2026,
+      "date": "2026-04-17",
+      "branch": "survivor",
+      "kind": "investigator",
+      "influences": ["box-starters-2026"]
+    }
+  ],
+  "trails": [
+    {
+      "id": "start-here",
+      "name": "Start here",
+      "start": true,
+      "description": "The Core Set, its campaign and two of its investigators, then the first big campaign.",
+      "items": ["box-core", "night-of-the-zealot", "roland-banks", "daisy-walker", "the-dunwich-legacy"]
+    },
+    {
+      "id": "campaigns",
+      "name": "Every campaign, in order",
+      "description": "Each campaign by release.",
+      "items": [
+        "night-of-the-zealot",
+        "the-dunwich-legacy",
+        "the-path-to-carcosa",
+        "the-forgotten-age",
+        "the-circle-undone",
+        "the-dream-eaters",
+        "the-innsmouth-conspiracy",
+        "edge-of-the-earth",
+        "the-scarlet-keys",
+        "the-feast-of-hemlock-vale",
+        "the-drowned-city"
+      ]
+    },
+    {
+      "id": "core-five",
+      "name": "The Core Set five",
+      "description": "One investigator per class, from the first box.",
+      "items": ["roland-banks", "daisy-walker", "skids-o-toole", "agnes-baker", "wendy-adams"]
+    },
+    {
+      "id": "starters",
+      "name": "Ready to play",
+      "description": "Starter decks: no deckbuilding needed.",
+      "items": [
+        "box-starters-2020",
+        "nathaniel-cho",
+        "harvey-walters",
+        "winifred-habbamock",
+        "jacqueline-fine",
+        "stella-clark"
+      ]
+    },
+    {
+      "id": "two-boxes",
+      "name": "Campaigns in two boxes",
+      "description": "Since Edge of the Earth, each cycle comes as an Investigator Expansion and a Campaign Expansion.",
+      "items": ["box-eoep", "box-eoec", "box-tskp", "box-tskc", "box-fhvp", "box-fhvc", "box-tdcp", "box-tdcc"]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Arkham Horror: The Card Game is published by Fantasy Flight Games; this map is not affiliated with or endorsed by them.",
+    "Release years and investigator lists come from ArkhamDB (arkhamdb.com); the re-release years of the older cycles come from Wikipedia. Years are first releases; each investigator is placed at the box it first came in. Blurbs are our own."
+  ],
+  "offMap": [
+    {
+      "title": "Return to… boxes",
+      "note": "upgrade kits for the older campaigns"
+    },
+    {
+      "title": "Standalone scenarios",
+      "note": "Curse of the Rougarou, Carnevale of Horrors and the others; they would deserve their own trail"
+    },
+    {
+      "title": "Parallel investigators and novella investigators",
+      "note": "alternate versions of investigators already on the map"
+    },
+    {
+      "title": "Children of Blood (2026)",
+      "note": "too new to place here yet"
+    }
+  ]
+}

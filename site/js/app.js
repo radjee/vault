@@ -182,6 +182,10 @@ async function renderMap(route, isCurrent) {
   if (active && active.closest && active.closest(".panel") && !route.star && prevStar) focusKey = `star:${prevStar}`;
   const scrollY = window.scrollY;
   main.replaceChildren(buildMapView());
+  // On phones the kind switch scrolls sideways: keep the chosen kind in view.
+  const kindRow = main.querySelector(".kinds");
+  const chosen = kindRow?.querySelector('[aria-pressed="true"]');
+  if (kindRow && chosen) kindRow.scrollLeft = chosen.offsetLeft - kindRow.offsetLeft - 8;
   if (focusKey) main.querySelector(`[data-focus="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
   if (sameMap) window.scrollTo(0, scrollY);
   else window.scrollTo(0, 0);
@@ -541,7 +545,10 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
         h("span", { class: "dot" }),
         h("span", {
           class: "label",
-          text: [kindName(item), band?.name, branch?.name].filter(Boolean).join(" · "),
+          // A branch with the same id as the kind ("campaign") would just repeat it.
+          text: [kindName(item), band?.name, branch && branch.id !== item.kind && branch.name]
+            .filter(Boolean)
+            .join(" · "),
         }),
       ),
       h("span", { class: "label", text: [item.creator, item.year].filter(Boolean).join(" · ") }),
@@ -576,7 +583,10 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
       ),
       item.parts &&
         item.parts.length > 0 && [
-          h("h3", { class: "label", text: map.partsLabel || "Where to begin" }),
+          h("h3", {
+            class: "label",
+            text: (map.kinds || []).find((k) => k.id === item.kind)?.partsLabel || map.partsLabel || "Where to begin",
+          }),
           h(
             "ul",
             { class: "parts" },
@@ -585,8 +595,8 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
             ),
           ),
         ],
-      influences.length > 0 && [h("h3", { class: "label", text: "Came from" }), rel(influences)],
-      ledTo.length > 0 && [h("h3", { class: "label", text: "Led to" }), rel(ledTo)],
+      influences.length > 0 && [h("h3", { class: "label", text: map.relations?.from || "Came from" }), rel(influences)],
+      ledTo.length > 0 && [h("h3", { class: "label", text: map.relations?.to || "Led to" }), rel(ledTo)],
       item.links &&
         item.links.length > 0 &&
         h(
