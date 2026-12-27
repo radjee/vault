@@ -22,6 +22,30 @@
       "title": "Arkham Horror: The Card Game",
       "subtitle": "Every box, campaign and investigator since 2016.",
       "accent": "#a3d977"
+    },
+    {
+      "id": "warhammer-40k",
+      "group": "warhammer",
+      "kicker": "68 titles · 5 trails",
+      "title": "Warhammer 40,000",
+      "subtitle": "Tabletop editions, video games and novels of the 41st millennium.",
+      "accent": "#d4553f"
+    },
+    {
+      "id": "age-of-sigmar",
+      "group": "warhammer",
+      "kicker": "26 titles · 4 trails",
+      "title": "Age of Sigmar",
+      "subtitle": "The Mortal Realms: editions, video games and novels.",
+      "accent": "#f2c14e"
+    }
+  ],
+  "groups": [
+    {
+      "id": "warhammer",
+      "title": "Warhammer",
+      "subtitle": "Two settings from Games Workshop: the 41st millennium and the Mortal Realms. Games and books for each.",
+      "accent": "#d4553f"
     }
   ]
 }

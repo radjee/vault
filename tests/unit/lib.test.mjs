@@ -11,6 +11,7 @@ import {
   themeToStyle,
   safeColor,
   viewForKind,
+  validateIndex,
 } from "../../site/js/lib.js";
 
 test("routes round-trip", () => {
@@ -22,7 +23,15 @@ test("routes round-trip", () => {
   ]) {
     assert.deepEqual(parseRoute(routeToHash(r)), r);
   }
-  assert.deepEqual(parseRoute(""), { mapId: null, trail: null, star: null, kind: null });
+  assert.deepEqual(parseRoute(""), { mapId: null, trail: null, star: null, kind: null, group: null });
+  assert.deepEqual(parseRoute("#/?g=warhammer"), {
+    mapId: null,
+    trail: null,
+    star: null,
+    kind: null,
+    group: "warhammer",
+  });
+  assert.equal(routeToHash({ mapId: null, group: "warhammer" }), "#/?g=warhammer");
   assert.equal(routeToHash({ mapId: null }), "#/");
   assert.equal(parseRoute("#main"), null, "in-page anchors are not routes");
 });
@@ -192,4 +201,23 @@ test("validateMap checks dates and relation labels", () => {
   map.items[1].date = "2005";
   map.relations = { from: "Comes in", to: "Contains" };
   assert.deepEqual(validateMap(map), []);
+});
+
+test("validateIndex checks groups", () => {
+  assert.deepEqual(
+    validateIndex({ groups: [{ id: "wh", title: "WH" }], maps: [{ id: "a", group: "wh" }, { id: "b" }] }),
+    [],
+  );
+  const text = validateIndex({
+    groups: [
+      { id: "wh", title: "WH" },
+      { id: "empty", title: "Empty" },
+      { id: "wh", title: "Again" },
+    ],
+    maps: [{ id: "a", group: "nope" }, { id: "a" }],
+  }).join("\n");
+  assert.match(text, /duplicate group id "wh"/);
+  assert.match(text, /map "a" is in unknown group "nope"/);
+  assert.match(text, /duplicate map id "a"/);
+  assert.match(text, /group "empty" has no maps/);
 });

@@ -1,0 +1,857 @@
+{
+  "id": "warhammer-40k",
+  "title": "Warhammer 40,000",
+  "badge": "Beta",
+  "noun": {
+    "one": "title",
+    "many": "titles"
+  },
+  "readWord": "done",
+  "tickLabel": "I have played or read this",
+  "partsLabel": "More",
+  "intro": "Forty years of the 41st millennium: the tabletop editions, the video games and the novels that built the setting. Time runs down the page; diamonds are games, circles are books, and a line runs from a title to one that follows from it. Switch to games or books, or follow a trail.",
+  "howTo": "Diamonds are games, circles books. A line runs from a title to one that follows it: the next edition, a sequel, a later book in the same series (the Heresy line skips many books), or a game made from a book.",
+  "kinds": [
+    {
+      "id": "game",
+      "name": "Games",
+      "one": "game",
+      "many": "games",
+      "shape": "diamond"
+    },
+    {
+      "id": "book",
+      "name": "Books",
+      "one": "book",
+      "many": "books"
+    }
+  ],
+  "theme": {
+    "accent": "#d4553f",
+    "accentInk": "#160604",
+    "bg": "#0a0908",
+    "bg2": "#14110f",
+    "line": "#241e1a",
+    "line2": "#352c26",
+    "text": "#ebe3d6",
+    "muted": "#a69a8a",
+    "faint": "#6f6559",
+    "glowA": "#d4553f14",
+    "glowB": "#c8a55a10",
+    "display": "serif",
+    "texture": "scanlines"
+  },
+  "branches": [
+    {
+      "id": "tabletop",
+      "name": "Tabletop",
+      "color": "#c8a55a",
+      "description": "Editions of the wargame and its board games."
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy games",
+      "color": "#d4553f",
+      "description": "Real-time and turn-based strategy and tactics."
+    },
+    {
+      "id": "action",
+      "name": "Action games",
+      "color": "#e8873a",
+      "description": "Shooters and action games."
+    },
+    {
+      "id": "rpg",
+      "name": "Role-playing games",
+      "color": "#b77bd1",
+      "description": "Computer role-playing games."
+    },
+    {
+      "id": "heresy",
+      "name": "The Horus Heresy",
+      "color": "#6aa6e8",
+      "description": "The civil war ten thousand years before the present."
+    },
+    {
+      "id": "inquisition",
+      "name": "Inquisitors",
+      "color": "#9ec27a",
+      "description": "Eisenhorn, Ravenor and Bequin."
+    },
+    {
+      "id": "guard",
+      "name": "Soldiers of the Imperium",
+      "color": "#7fb8a8",
+      "description": "The Astra Militarum: ordinary soldiers."
+    },
+    {
+      "id": "astartes",
+      "name": "Space Marines",
+      "color": "#e0c04a",
+      "description": "Chapters and warbands of the Adeptus Astartes, loyal and traitor."
+    },
+    {
+      "id": "galaxy",
+      "name": "The wider galaxy",
+      "color": "#a3a3b8",
+      "description": "Mechanicus, Necrons, Orks, and the story after 40,999."
+    }
+  ],
+  "bands": [
+    {
+      "id": "first",
+      "name": "The first editions",
+      "from": 1987,
+      "to": 1997
+    },
+    {
+      "id": "black-library",
+      "name": "Black Library and Dawn of War",
+      "from": 1998,
+      "to": 2005
+    },
+    {
+      "id": "heresy",
+      "name": "The Horus Heresy years",
+      "from": 2006,
+      "to": 2016
+    },
+    {
+      "id": "indomitus",
+      "name": "Past the end of the millennium",
+      "from": 2017,
+      "to": null
+    }
+  ],
+  "items": [
+    {
+      "id": "ed-rogue-trader",
+      "title": "Warhammer 40,000: Rogue Trader",
+      "creator": "Games Workshop",
+      "year": 1987,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "The first edition: a rulebook full of its own setting, and the start of the 41st millennium."
+    },
+    {
+      "id": "ed-2nd-edition",
+      "title": "Warhammer 40,000: 2nd edition",
+      "creator": "Games Workshop",
+      "year": 1993,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-rogue-trader"]
+    },
+    {
+      "id": "ed-3rd-edition",
+      "title": "Warhammer 40,000: 3rd edition",
+      "creator": "Games Workshop",
+      "year": 1998,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-2nd-edition"]
+    },
+    {
+      "id": "ed-4th-edition",
+      "title": "Warhammer 40,000: 4th edition",
+      "creator": "Games Workshop",
+      "year": 2004,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-3rd-edition"]
+    },
+    {
+      "id": "ed-5th-edition",
+      "title": "Warhammer 40,000: 5th edition",
+      "creator": "Games Workshop",
+      "year": 2008,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-4th-edition"]
+    },
+    {
+      "id": "ed-6th-edition",
+      "title": "Warhammer 40,000: 6th edition",
+      "creator": "Games Workshop",
+      "year": 2012,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-5th-edition"]
+    },
+    {
+      "id": "ed-7th-edition",
+      "title": "Warhammer 40,000: 7th edition",
+      "creator": "Games Workshop",
+      "year": 2014,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-6th-edition"]
+    },
+    {
+      "id": "ed-8th-edition",
+      "title": "Warhammer 40,000: 8th edition",
+      "creator": "Games Workshop",
+      "year": 2017,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A fresh start for the rules, alongside the story moving forward for the first time in decades.",
+      "influences": ["ed-7th-edition"]
+    },
+    {
+      "id": "ed-9th-edition",
+      "title": "Warhammer 40,000: 9th edition",
+      "creator": "Games Workshop",
+      "year": 2020,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-8th-edition"]
+    },
+    {
+      "id": "ed-10th-edition",
+      "title": "Warhammer 40,000: 10th edition",
+      "creator": "Games Workshop",
+      "year": 2023,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-9th-edition"]
+    },
+    {
+      "id": "ed-11th-edition",
+      "title": "Warhammer 40,000: 11th edition",
+      "creator": "Games Workshop",
+      "year": 2026,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["ed-10th-edition"]
+    },
+    {
+      "id": "space-hulk-board",
+      "title": "Space Hulk (board game)",
+      "creator": "Games Workshop",
+      "year": 1989,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "Terminators against Genestealers in the corridors of a derelict ship.",
+      "influences": ["ed-rogue-trader"]
+    },
+    {
+      "id": "necromunda",
+      "title": "Necromunda",
+      "creator": "Games Workshop",
+      "year": 1995,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "Gang warfare in the depths of a hive city; relaunched in 2017.",
+      "influences": ["ed-2nd-edition"]
+    },
+    {
+      "id": "horus-heresy-tabletop",
+      "title": "The Horus Heresy (tabletop)",
+      "creator": "Forge World",
+      "year": 2012,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A wargame set ten thousand years earlier, during the civil war the novels tell."
+    },
+    {
+      "id": "space-hulk-video",
+      "title": "Space Hulk",
+      "creator": "Electronic Arts",
+      "year": 1993,
+      "branch": "action",
+      "kind": "game",
+      "blurb": "The board game as a real-time shooter.",
+      "influences": ["space-hulk-board"]
+    },
+    {
+      "id": "final-liberation-warhammer-epic-40-000",
+      "title": "Final Liberation: Warhammer Epic 40,000",
+      "creator": "Holistic Design",
+      "year": 1997,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Turn-based tactics at the scale of armies and Titans."
+    },
+    {
+      "id": "chaos-gate",
+      "title": "Chaos Gate",
+      "creator": "Random Games",
+      "year": 1998,
+      "branch": "strategy",
+      "kind": "game"
+    },
+    {
+      "id": "rites-of-war",
+      "title": "Rites of War",
+      "creator": "DreamForge",
+      "year": 1999,
+      "branch": "strategy",
+      "kind": "game"
+    },
+    {
+      "id": "fire-warrior",
+      "title": "Fire Warrior",
+      "creator": "Kuju Entertainment",
+      "year": 2003,
+      "branch": "action",
+      "kind": "game",
+      "blurb": "A first-person shooter seen from the side of the Tau."
+    },
+    {
+      "id": "dow",
+      "title": "Dawn of War",
+      "creator": "Relic Entertainment",
+      "year": 2004,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "The real-time strategy game that brought the setting to a wide audience."
+    },
+    {
+      "id": "dow-winter-assault",
+      "title": "Dawn of War: Winter Assault",
+      "creator": "Relic Entertainment",
+      "year": 2005,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Expansion.",
+      "influences": ["dow"]
+    },
+    {
+      "id": "dow-dark-crusade",
+      "title": "Dawn of War: Dark Crusade",
+      "creator": "Relic Entertainment",
+      "year": 2006,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Standalone expansion with a campaign over a whole planet.",
+      "influences": ["dow"]
+    },
+    {
+      "id": "dow-soulstorm",
+      "title": "Dawn of War: Soulstorm",
+      "creator": "Iron Lore Entertainment",
+      "year": 2008,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "The last expansion of the first game.",
+      "influences": ["dow-dark-crusade"]
+    },
+    {
+      "id": "dow2",
+      "title": "Dawn of War II",
+      "creator": "Relic Entertainment",
+      "year": 2009,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Smaller squads and a role-playing campaign.",
+      "influences": ["dow"]
+    },
+    {
+      "id": "dow2-chaos-rising",
+      "title": "Dawn of War II: Chaos Rising",
+      "creator": "Relic Entertainment",
+      "year": 2010,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Expansion.",
+      "influences": ["dow2"]
+    },
+    {
+      "id": "dow2-retribution",
+      "title": "Dawn of War II: Retribution",
+      "creator": "Relic Entertainment",
+      "year": 2011,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Expansion.",
+      "influences": ["dow2-chaos-rising"]
+    },
+    {
+      "id": "space-marine",
+      "title": "Space Marine",
+      "creator": "Relic Entertainment",
+      "year": 2011,
+      "branch": "action",
+      "kind": "game",
+      "blurb": "A third-person shooter: one Ultramarine captain against an Ork invasion."
+    },
+    {
+      "id": "battlefleet-gothic-armada",
+      "title": "Battlefleet Gothic: Armada",
+      "creator": "Tindalos Interactive",
+      "year": 2016,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Real-time battles between fleets of cathedral-sized warships."
+    },
+    {
+      "id": "eisenhorn-xenos-game",
+      "title": "Eisenhorn: Xenos",
+      "creator": "Pixel Hero Games",
+      "year": 2016,
+      "branch": "action",
+      "kind": "game",
+      "blurb": "An action-adventure game of Dan Abnett's novel.",
+      "influences": ["xenos"]
+    },
+    {
+      "id": "dow3",
+      "title": "Dawn of War III",
+      "creator": "Relic Entertainment",
+      "year": 2017,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Real-time strategy with hero units and battle-arena influences.",
+      "influences": ["dow2"]
+    },
+    {
+      "id": "inquisitor-martyr",
+      "title": "Inquisitor – Martyr",
+      "creator": "NeocoreGames",
+      "year": 2018,
+      "branch": "rpg",
+      "kind": "game",
+      "blurb": "An action role-playing game as an Inquisitor."
+    },
+    {
+      "id": "mechanicus",
+      "title": "Mechanicus",
+      "creator": "Bulwark Studios",
+      "year": 2018,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Turn-based tactics with the tech-priests of Mars."
+    },
+    {
+      "id": "gladius-relics-of-war",
+      "title": "Gladius – Relics of War",
+      "creator": "Proxy Studios",
+      "year": 2018,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "A 4X strategy game: four factions on one planet."
+    },
+    {
+      "id": "chaos-gate-daemonhunters",
+      "title": "Chaos Gate – Daemonhunters",
+      "creator": "Complex Games",
+      "year": 2022,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "Turn-based tactics with the Grey Knights.",
+      "influences": ["chaos-gate"]
+    },
+    {
+      "id": "darktide",
+      "title": "Darktide",
+      "creator": "Fatshark",
+      "year": 2022,
+      "branch": "action",
+      "kind": "game",
+      "blurb": "A co-operative first-person action game in a hive city."
+    },
+    {
+      "id": "boltgun",
+      "title": "Boltgun",
+      "creator": "Auroch Digital",
+      "year": 2023,
+      "branch": "action",
+      "kind": "game",
+      "blurb": "A fast shooter in the style of the 1990s."
+    },
+    {
+      "id": "rogue-trader-crpg",
+      "title": "Rogue Trader",
+      "creator": "Owlcat Games",
+      "year": 2023,
+      "branch": "rpg",
+      "kind": "game",
+      "blurb": "A role-playing game as the captain of a dynasty of explorers."
+    },
+    {
+      "id": "space-marine-2",
+      "title": "Space Marine 2",
+      "creator": "Saber Interactive",
+      "year": 2024,
+      "branch": "action",
+      "kind": "game",
+      "blurb": "The sequel to Space Marine, thirteen years later.",
+      "influences": ["space-marine"]
+    },
+    {
+      "id": "mechanicus-ii",
+      "title": "Mechanicus II",
+      "creator": "Bulwark Studios",
+      "year": 2026,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "The sequel to Mechanicus.",
+      "influences": ["mechanicus"]
+    },
+    {
+      "id": "dow4",
+      "title": "Dawn of War IV",
+      "creator": "King Art Games",
+      "year": 2026,
+      "branch": "strategy",
+      "kind": "game",
+      "blurb": "The fourth game in the series, from a new studio.",
+      "influences": ["dow3"]
+    },
+    {
+      "id": "first-and-only",
+      "title": "First and Only",
+      "creator": "Dan Abnett",
+      "year": 1999,
+      "branch": "guard",
+      "kind": "book",
+      "blurb": "The first Gaunt's Ghosts novel: a regiment whose world died the day it was raised."
+    },
+    {
+      "id": "xenos",
+      "title": "Xenos",
+      "creator": "Dan Abnett",
+      "year": 2001,
+      "branch": "inquisition",
+      "kind": "book",
+      "blurb": "Inquisitor Eisenhorn's first case, and the start of his trilogy."
+    },
+    {
+      "id": "for-the-emperor",
+      "title": "For the Emperor",
+      "creator": "Sandy Mitchell",
+      "year": 2003,
+      "branch": "guard",
+      "kind": "book",
+      "blurb": "Ciaphas Cain, a commissar famous for heroism he would rather have avoided."
+    },
+    {
+      "id": "ravenor",
+      "title": "Ravenor",
+      "creator": "Dan Abnett",
+      "year": 2004,
+      "branch": "inquisition",
+      "kind": "book",
+      "blurb": "Eisenhorn's former pupil, now an Inquisitor himself.",
+      "influences": ["xenos"]
+    },
+    {
+      "id": "fifteen-hours",
+      "title": "Fifteen Hours",
+      "creator": "Mitchel Scanlon",
+      "year": 2005,
+      "branch": "guard",
+      "kind": "book",
+      "blurb": "One soldier, and the average life expectancy at the front."
+    },
+    {
+      "id": "horus-rising",
+      "title": "Horus Rising",
+      "creator": "Dan Abnett",
+      "year": 2006,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "The first Horus Heresy novel: the Great Crusade at its height, and Horus made Warmaster."
+    },
+    {
+      "id": "false-gods",
+      "title": "False Gods",
+      "creator": "Graham McNeill",
+      "year": 2006,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "Horus falls.",
+      "influences": ["horus-rising"]
+    },
+    {
+      "id": "galaxy-in-flames",
+      "title": "Galaxy in Flames",
+      "creator": "Ben Counter",
+      "year": 2006,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "The betrayal at Isstvan III.",
+      "influences": ["false-gods"]
+    },
+    {
+      "id": "the-flight-of-the-eisenstein",
+      "title": "The Flight of the Eisenstein",
+      "creator": "James Swallow",
+      "year": 2007,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "A warning carried towards Terra.",
+      "influences": ["galaxy-in-flames"]
+    },
+    {
+      "id": "brothers-of-the-snake",
+      "title": "Brothers of the Snake",
+      "creator": "Dan Abnett",
+      "year": 2007,
+      "branch": "astartes",
+      "kind": "book",
+      "blurb": "The Iron Snakes, a Space Marine chapter of a sea world."
+    },
+    {
+      "id": "legion",
+      "title": "Legion",
+      "creator": "Dan Abnett",
+      "year": 2008,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "The Alpha Legion and its secrets.",
+      "influences": ["the-flight-of-the-eisenstein"]
+    },
+    {
+      "id": "a-thousand-sons",
+      "title": "A Thousand Sons",
+      "creator": "Graham McNeill",
+      "year": 2010,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "Magnus the Red and the sorcerers of Prospero.",
+      "influences": ["legion"]
+    },
+    {
+      "id": "the-first-heretic",
+      "title": "The First Heretic",
+      "creator": "Aaron Dembski-Bowden",
+      "year": 2010,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "Lorgar and the Word Bearers: where the heresy began.",
+      "influences": ["a-thousand-sons"]
+    },
+    {
+      "id": "helsreach",
+      "title": "Helsreach",
+      "creator": "Aaron Dembski-Bowden",
+      "year": 2010,
+      "branch": "astartes",
+      "kind": "book",
+      "blurb": "Black Templars defending a hive city on Armageddon."
+    },
+    {
+      "id": "soul-hunter",
+      "title": "Soul Hunter",
+      "creator": "Aaron Dembski-Bowden",
+      "year": 2010,
+      "branch": "astartes",
+      "kind": "book",
+      "blurb": "A Night Lords warband, ten thousand years after the heresy."
+    },
+    {
+      "id": "know-no-fear",
+      "title": "Know No Fear",
+      "creator": "Dan Abnett",
+      "year": 2012,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "The surprise attack on Calth.",
+      "influences": ["the-first-heretic"]
+    },
+    {
+      "id": "priests-of-mars",
+      "title": "Priests of Mars",
+      "creator": "Graham McNeill",
+      "year": 2012,
+      "branch": "galaxy",
+      "kind": "book",
+      "blurb": "An expedition of the Adeptus Mechanicus beyond the known stars."
+    },
+    {
+      "id": "pariah",
+      "title": "Pariah",
+      "creator": "Dan Abnett",
+      "year": 2012,
+      "branch": "inquisition",
+      "kind": "book",
+      "blurb": "Opens the Bequin trilogy, which ties Eisenhorn and Ravenor together.",
+      "influences": ["ravenor"]
+    },
+    {
+      "id": "i-am-slaughter",
+      "title": "I Am Slaughter",
+      "creator": "Dan Abnett",
+      "year": 2016,
+      "branch": "galaxy",
+      "kind": "book",
+      "blurb": "The first of the twelve books of The Beast Arises: an Ork war a thousand years after the heresy."
+    },
+    {
+      "id": "the-master-of-mankind",
+      "title": "The Master of Mankind",
+      "creator": "Aaron Dembski-Bowden",
+      "year": 2016,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "The Emperor's own war, beneath his palace.",
+      "influences": ["know-no-fear"]
+    },
+    {
+      "id": "dark-imperium",
+      "title": "Dark Imperium",
+      "creator": "Guy Haley",
+      "year": 2017,
+      "branch": "galaxy",
+      "kind": "book",
+      "blurb": "A primarch returns: the story moves past the year 40,999."
+    },
+    {
+      "id": "the-solar-war",
+      "title": "The Solar War",
+      "creator": "John French",
+      "year": 2019,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "The first book of The Siege of Terra.",
+      "influences": ["the-master-of-mankind"]
+    },
+    {
+      "id": "avenging-son",
+      "title": "Avenging Son",
+      "creator": "Guy Haley",
+      "year": 2020,
+      "branch": "galaxy",
+      "kind": "book",
+      "blurb": "Opens the Dawn of Fire series and the Indomitus Crusade.",
+      "influences": ["dark-imperium"]
+    },
+    {
+      "id": "the-infinite-and-the-divine",
+      "title": "The Infinite and the Divine",
+      "creator": "Robert Rath",
+      "year": 2020,
+      "branch": "galaxy",
+      "kind": "book",
+      "blurb": "Two Necron rivals across tens of thousands of years."
+    },
+    {
+      "id": "end-and-the-death-1",
+      "title": "The End and the Death, Volume I",
+      "creator": "Dan Abnett",
+      "year": 2023,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "The ending of the Siege of Terra begins.",
+      "influences": ["the-solar-war"]
+    },
+    {
+      "id": "end-and-the-death-2",
+      "title": "The End and the Death, Volume II",
+      "creator": "Dan Abnett",
+      "year": 2023,
+      "branch": "heresy",
+      "kind": "book",
+      "influences": ["end-and-the-death-1"]
+    },
+    {
+      "id": "end-and-the-death-3",
+      "title": "The End and the Death, Volume III",
+      "creator": "Dan Abnett",
+      "year": 2024,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "Concludes The Siege of Terra.",
+      "influences": ["end-and-the-death-2"]
+    },
+    {
+      "id": "ashes-of-the-imperium",
+      "title": "Ashes of the Imperium",
+      "creator": "Chris Wraight",
+      "year": 2025,
+      "branch": "heresy",
+      "kind": "book",
+      "blurb": "A novel set after the Siege of Terra.",
+      "influences": ["end-and-the-death-3"]
+    }
+  ],
+  "trails": [
+    {
+      "id": "start-here",
+      "name": "Start here",
+      "start": true,
+      "description": "Two classic novels, the first Heresy book, and two games that are easy ways in.",
+      "items": ["xenos", "first-and-only", "horus-rising", "dow", "space-marine-2"]
+    },
+    {
+      "id": "horus-heresy",
+      "name": "The Horus Heresy",
+      "description": "Key books of the Heresy series in order, from Horus Rising to the final volume of The Siege of Terra.",
+      "items": [
+        "horus-rising",
+        "false-gods",
+        "galaxy-in-flames",
+        "the-flight-of-the-eisenstein",
+        "legion",
+        "a-thousand-sons",
+        "the-first-heretic",
+        "know-no-fear",
+        "the-master-of-mankind",
+        "the-solar-war",
+        "end-and-the-death-1",
+        "end-and-the-death-2",
+        "end-and-the-death-3",
+        "ashes-of-the-imperium"
+      ]
+    },
+    {
+      "id": "inquisitors",
+      "name": "Inquisitors",
+      "description": "Dan Abnett's Inquisition books, and the game of the first one.",
+      "items": ["xenos", "ravenor", "pariah", "eisenhorn-xenos-game"]
+    },
+    {
+      "id": "dawn-of-war",
+      "name": "Dawn of War",
+      "description": "The strategy series and its expansions.",
+      "items": [
+        "dow",
+        "dow-winter-assault",
+        "dow-dark-crusade",
+        "dow-soulstorm",
+        "dow2",
+        "dow2-chaos-rising",
+        "dow2-retribution",
+        "dow3",
+        "dow4"
+      ]
+    },
+    {
+      "id": "editions",
+      "name": "Every tabletop edition",
+      "description": "From Rogue Trader to the 11th edition.",
+      "items": [
+        "ed-rogue-trader",
+        "ed-2nd-edition",
+        "ed-3rd-edition",
+        "ed-4th-edition",
+        "ed-5th-edition",
+        "ed-6th-edition",
+        "ed-7th-edition",
+        "ed-8th-edition",
+        "ed-9th-edition",
+        "ed-10th-edition",
+        "ed-11th-edition"
+      ]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Warhammer 40,000 is a trademark of Games Workshop; this map is not affiliated with or endorsed by Games Workshop or any game studio.",
+    "Years are first release. Tabletop editions and video games were checked against Wikipedia; book years and authors against Wikipedia and Open Library. Blurbs are our own. The books are a cut: there are hundreds more."
+  ],
+  "offMap": [
+    {
+      "title": "Kill Team, Blackstone Fortress, Epic, Battlefleet Gothic (tabletop)",
+      "note": "board and skirmish games still to be checked and added"
+    },
+    {
+      "title": "Most of the Horus Heresy series",
+      "note": "64 books; the trail picks the landmarks"
+    },
+    {
+      "title": "Space Marine 3, Boltgun 2",
+      "note": "announced, not released"
+    }
+  ]
+}
