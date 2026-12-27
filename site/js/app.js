@@ -9,6 +9,7 @@ import {
   validateMap,
   themeToStyle,
   safeColor,
+  viewForKind,
 } from "./lib.js";
 
 const main = document.getElementById("main");
@@ -169,6 +170,8 @@ async function renderMap(route, isCurrent) {
     search.value = "";
     applyTheme(map.theme);
   }
+  const kinds = map.kinds || [];
+  if (route.kind && (kinds.length < 2 || !kinds.some((k) => k.id === route.kind))) route = { ...route, kind: null };
   current.route = route;
   search.hidden = false;
   document.title = `${map.title} · Vault`;
@@ -190,15 +193,21 @@ async function renderMap(route, isCurrent) {
 }
 
 function buildMapView() {
-  const { map, readSet, route } = current;
-  const byId = new Map(map.items.map((i) => [i.id, i]));
+  const { map: fullMap, readSet, route } = current;
+  // A kind filter ("Games" / "Books") narrows everything below to that kind's items.
+  const { kind, map } = viewForKind(fullMap, route.kind);
+  const kinds = fullMap.kinds || [];
+  const kindById = new Map(kinds.map((k) => [k.id, k]));
+  const byId = new Map(fullMap.items.map((i) => [i.id, i]));
   const branchById = new Map(map.branches.map((b) => [b.id, b]));
-  const trails = map.trails || [];
+  const trails = (map.trails || []).filter((t) => t.items.length > 0);
   const trail = trails.find((t) => t.id === route.trail) || null;
   const trailOrder = new Map((trail ? trail.items : []).map((id, n) => [id, n + 1]));
   const startTrail = trails.find((t) => t.start) || null;
-  const selected = byId.get(route.star) || null;
-  const noun = map.noun || { one: "item", many: "items" };
+  // A star the kind filter hides is not selected (e.g. a shared link with another kind's star).
+  const selected = map.items.find((i) => i.id === route.star) || null;
+  const noun =
+    kind && kind.one ? { one: kind.one, many: kind.many || kind.one } : map.noun || { one: "item", many: "items" };
   const readWord = map.readWord || "read";
   const total = map.items.length;
   const done = countRead(map.items, readSet);
@@ -207,7 +216,11 @@ function buildMapView() {
   const trailPill = (t, label) =>
     h(
       "a",
-      { class: "pill", href: routeToHash({ mapId: map.id, trail: t.id }), "aria-pressed": String(trail === t) },
+      {
+        class: "pill",
+        href: routeToHash({ mapId: map.id, kind: kind?.id, trail: t.id }),
+        "aria-pressed": String(trail === t),
+      },
       label || t.name,
       h("span", { class: "count", text: `${t.items.length} ${t.items.length === 1 ? noun.one : noun.many}` }),
     );
@@ -230,7 +243,11 @@ function buildMapView() {
     h(
       "div",
       { class: "trail-row", role: "group", "aria-label": "Trail" },
-      h("a", { class: "pill", href: routeToHash({ mapId: map.id }), "aria-pressed": String(!trail) }, "Whole map"),
+      h(
+        "a",
+        { class: "pill", href: routeToHash({ mapId: map.id, kind: kind?.id }), "aria-pressed": String(!trail) },
+        "Whole map",
+      ),
       startTrail && trailPill(startTrail),
       trails.length > 0 &&
         h(
@@ -243,7 +260,10 @@ function buildMapView() {
             trails.map((t) =>
               h(
                 "a",
-                { href: routeToHash({ mapId: map.id, trail: t.id }), "aria-current": String(trail === t) },
+                {
+                  href: routeToHash({ mapId: map.id, kind: kind?.id, trail: t.id }),
+                  "aria-current": String(trail === t),
+                },
                 h("span", { text: t.name }),
                 h("span", { class: "count", text: String(t.items.length) }),
               ),
@@ -261,12 +281,41 @@ function buildMapView() {
       : h("p", { class: "intro", text: map.intro || "" }),
     !trail &&
       startTrail &&
-      h("a", { class: "pill primary", href: routeToHash({ mapId: map.id, trail: startTrail.id }) }, "Start here →"),
+      h(
+        "a",
+        { class: "pill primary", href: routeToHash({ mapId: map.id, kind: kind?.id, trail: startTrail.id }) },
+        "Start here →",
+      ),
   );
   hero.querySelector(".bar > span").style.width = `${total ? (100 * done) / total : 0}%`;
 
   /* toolbar: key toggle, band jump */
-  const groups = groupByBand(map);
+  // With a kind filter on, eras with nothing of that kind are left out.
+  const groups = groupByBand(map).filter((g) => !kind || g.items.length > 0);
+  const kindSwitch =
+    kinds.length > 1 &&
+    h(
+      "div",
+      { class: "kinds", role: "group", "aria-label": "Show" },
+      [null, ...kinds].map((k) => {
+        const keepStar = selected && (!k || selected.kind === k.id) ? selected.id : null;
+        const keepTrail = trail && (!k || trail.items.some((id) => byId.get(id)?.kind === k.id)) ? trail.id : null;
+        return h(
+          "a",
+          {
+            class: "pill",
+            href: routeToHash({ mapId: map.id, kind: k?.id, trail: keepTrail, star: keepStar }),
+            "aria-pressed": String((kind?.id || null) === (k?.id || null)),
+            "data-focus": `kind:${k ? k.id : "all"}`,
+          },
+          k ? k.name : "All",
+          h("span", {
+            class: "count",
+            text: String(k ? fullMap.items.filter((i) => i.kind === k.id).length : fullMap.items.length),
+          }),
+        );
+      }),
+    );
   const key = h(
     "div",
     { class: "key", hidden: true, role: "group", "aria-label": "Branches" },
@@ -310,6 +359,7 @@ function buildMapView() {
       },
       "Key",
     ),
+    kindSwitch,
     h("span", { class: "spacer" }),
     h(
       "select",
@@ -355,6 +405,7 @@ function buildMapView() {
             const branch = branchById.get(item.branch);
             const hidden = current.hiddenBranches.has(item.branch) || !matchesQuery(item, current.query);
             const order = trailOrder.get(item.id);
+            const itemKind = kindById.get(item.kind);
             const isRead = readSet.has(item.id);
             return h(
               "button",
@@ -365,9 +416,19 @@ function buildMapView() {
                 type: "button",
                 "data-id": item.id,
                 "data-focus": `star:${item.id}`,
+                "data-shape": itemKind?.shape || null,
                 "--c": safeColor(branch?.color),
                 "aria-current": String(selected === item),
-                "aria-label": `${item.title}, ${item.creator ? item.creator + ", " : ""}${item.year}, ${branch ? branch.name : ""}${isRead ? `, ${readWord}` : ""}`,
+                "aria-label": [
+                  item.title,
+                  item.creator,
+                  item.year,
+                  itemKind?.one || itemKind?.name,
+                  branch?.name,
+                  isRead && readWord,
+                ]
+                  .filter(Boolean)
+                  .join(", "),
                 onclick: () => go({ star: selected === item ? null : item.id }),
               },
               h("span", { class: "glyph" }),
@@ -454,7 +515,11 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
           "a",
           {
             class: "chip",
-            href: routeToHash({ ...current.route, star: other.id }),
+            href: routeToHash({
+              ...current.route,
+              star: other.id,
+              kind: current.route.kind && other.kind !== current.route.kind ? null : current.route.kind,
+            }),
             "--c": safeColor(branchById.get(other.branch)?.color),
           },
           h("span", { class: "dot" }),
@@ -474,7 +539,10 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
         "div",
         { class: "where" },
         h("span", { class: "dot" }),
-        h("span", { class: "label", text: [band?.name, branch?.name].filter(Boolean).join(" · ") }),
+        h("span", {
+          class: "label",
+          text: [kindName(item), band?.name, branch?.name].filter(Boolean).join(" · "),
+        }),
       ),
       h("span", { class: "label", text: [item.creator, item.year].filter(Boolean).join(" · ") }),
       h("h2", { text: item.title }),
@@ -538,6 +606,12 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
     ),
   );
   return panel;
+}
+
+/** The singular name of an item's kind ("Book"), if the map has kinds. */
+function kindName(item) {
+  const k = (current.map.kinds || []).find((x) => x.id === item.kind);
+  return k ? k.one || k.name : null;
 }
 
 /* ---------- constellation lines ---------- */

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Item kinds: a map can list kinds (e.g. games and books); readers switch between _All_ and one kind,
+  and counts, eras and trails follow. Each kind can give its stars a shape (circle, diamond, square).
 - First version: data-driven timeline map engine with trails, branch key, filter, per-star cards,
   ticks saved in the browser, and per-map themes (colours, display font, backdrop texture).
 - Sample maps: Programming languages, Electronic music.

@@ -120,3 +120,77 @@ test("a slow earlier map never replaces the map you moved on to", async ({ page 
   await expect(page.getByRole("heading", { level: 1, name: "Electronic music" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-texture", "scanlines");
 });
+
+test.describe("kinds (games // books)", () => {
+  test.beforeEach(async ({ page }) => {
+    // Serve a test-only map that never ships with the site.
+    await page.route("**/maps/kinds-test.json", (route) => route.fulfill({ path: "tests/fixtures/kinds-test.json" }));
+  });
+
+  test("the switch filters stars, counts, eras and trails", async ({ page }) => {
+    await page.goto("./#/kinds-test");
+    const kinds = page.getByRole("group", { name: "Show" });
+    await expect(kinds.getByRole("link")).toHaveText(["All5", "Games2", "Books3"]);
+    await expect(page.locator(".star")).toHaveCount(5);
+    await expect(page.getByText("0 of 5 works read")).toBeVisible();
+
+    await kinds.getByRole("link", { name: /Books/ }).click();
+    await expect(page).toHaveURL(/k=book/);
+    await expect(page.locator(".star")).toHaveCount(3);
+    await expect(page.getByText("0 of 3 books read")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Early" })).toHaveCount(0); // no books before 2000
+    await expect(kinds.getByRole("link", { name: /Books/ })).toHaveAttribute("aria-pressed", "true");
+
+    await page
+      .getByRole("link", { name: /Mixed trail/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/k=book/);
+    await expect(page.locator(".star .order")).toHaveText(["1", "2"]);
+  });
+
+  test("stars take their kind's shape and the card names the kind", async ({ page }) => {
+    await page.goto("./#/kinds-test");
+    await expect(page.locator('.star[data-id="g1"]')).toHaveAttribute("data-shape", "diamond");
+    await expect(page.locator('.star[data-id="b1"]')).not.toHaveAttribute("data-shape", /.+/);
+    await page.getByRole("button", { name: /^Game One, 1985, game/ }).click();
+    await expect(page.getByRole("complementary", { name: "Game One details" })).toContainText("game · Early · Alpha");
+  });
+
+  test("switching kind keeps a star that fits and drops one that doesn't", async ({ page }) => {
+    await page.goto("./#/kinds-test?s=b1");
+    const kinds = page.getByRole("group", { name: "Show" });
+    await kinds.getByRole("link", { name: /Books/ }).click();
+    await expect(page).toHaveURL(/s=b1/);
+    await kinds.getByRole("link", { name: /Games/ }).click();
+    await expect(page).not.toHaveURL(/s=/);
+  });
+
+  test("a link to a star the filter hides opens no card", async ({ page }) => {
+    await page.goto("./#/kinds-test?k=book&s=g1");
+    await expect(page.locator(".star")).toHaveCount(3);
+    await expect(page.getByRole("complementary", { name: "Game One details" })).toHaveCount(0);
+    await expect(page.locator(".panel.idle")).toHaveCount(1);
+  });
+
+  test("a chip to another kind's star switches to All so the star is shown", async ({ page }) => {
+    await page.goto("./#/kinds-test?k=book&s=b1");
+    await page.getByRole("complementary", { name: "Book One details" }).getByRole("link", { name: "Game One" }).click();
+    await expect(page).toHaveURL(/s=g1/);
+    await expect(page).not.toHaveURL(/k=/);
+    await expect(page.getByRole("complementary", { name: "Game One details" })).toBeVisible();
+    await expect(page.locator('.star[data-id="g1"]')).toHaveAttribute("aria-current", "true");
+  });
+
+  test("an unknown kind in the link is dropped", async ({ page }) => {
+    await page.goto("./#/kinds-test?k=nope");
+    await expect(page.locator(".star")).toHaveCount(5);
+    await page.getByRole("button", { name: /^Book Two,/ }).click();
+    await expect(page).toHaveURL(/#\/kinds-test\?s=b2$/);
+  });
+
+  test("maps without kinds show no switch", async ({ page }) => {
+    await page.goto("./#/languages");
+    await expect(page.getByRole("group", { name: "Show" })).toHaveCount(0);
+  });
+});
