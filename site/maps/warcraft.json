@@ -1,0 +1,741 @@
+{
+  "id": "warcraft",
+  "title": "World of Warcraft",
+  "badge": "Beta",
+  "noun": {
+    "one": "title",
+    "many": "titles"
+  },
+  "readWord": "done",
+  "tickLabel": "I have played or read this",
+  "intro": "Thirty years of Azeroth: the strategy games that started it, World of Warcraft and every expansion, the games around it, and the novels. Diamonds are games, circles books; a line runs from a title to one that follows from it. Switch to games or books, or follow a trail.",
+  "howTo": "Diamonds are games, circles books. A line runs from a title to one that follows it: the next game or expansion, or the next book in a series.",
+  "kinds": [
+    {
+      "id": "game",
+      "name": "Games",
+      "one": "game",
+      "many": "games",
+      "shape": "diamond"
+    },
+    {
+      "id": "book",
+      "name": "Books",
+      "one": "book",
+      "many": "books"
+    }
+  ],
+  "theme": {
+    "accent": "#58c4dd",
+    "accentInk": "#04141a",
+    "bg": "#090c12",
+    "bg2": "#10151f",
+    "line": "#1d2533",
+    "line2": "#2a3546",
+    "text": "#ecf1f6",
+    "muted": "#9fadbf",
+    "faint": "#677589",
+    "glowA": "#58c4dd18",
+    "glowB": "#7bd34a12",
+    "display": "serif",
+    "texture": "stars"
+  },
+  "branches": [
+    {
+      "id": "rts",
+      "name": "Strategy games",
+      "color": "#e0a34a",
+      "description": "The real-time strategy games and their remaster."
+    },
+    {
+      "id": "wow",
+      "name": "World of Warcraft",
+      "color": "#58c4dd",
+      "description": "The online game, its expansions and Classic."
+    },
+    {
+      "id": "spinoff",
+      "name": "Other video games",
+      "color": "#c98bff",
+      "description": "Card and mobile games set in the Warcraft world."
+    },
+    {
+      "id": "tabletop",
+      "name": "Tabletop",
+      "color": "#b9a37a",
+      "description": "Board, card and role-playing games."
+    },
+    {
+      "id": "horde",
+      "name": "Orcs and the Horde",
+      "color": "#e5604a",
+      "description": "Thrall, Durotan and the orcs' history."
+    },
+    {
+      "id": "kingdoms",
+      "name": "Kingdoms and the dead",
+      "color": "#7fa8e8",
+      "description": "Humans, high elves and the Scourge."
+    },
+    {
+      "id": "ancients",
+      "name": "Night elves and dragons",
+      "color": "#7bd34a",
+      "description": "The ancient past, the night elves and the dragonflights."
+    },
+    {
+      "id": "tiein",
+      "name": "Expansion novels",
+      "color": "#f2d16b",
+      "description": "Novels tied to an expansion's story."
+    },
+    {
+      "id": "lore",
+      "name": "Histories and young readers",
+      "color": "#a9b4c2",
+      "description": "Chronicle and the Traveler series."
+    }
+  ],
+  "bands": [
+    {
+      "id": "rts",
+      "name": "The strategy games",
+      "from": 1994,
+      "to": 2003
+    },
+    {
+      "id": "launch",
+      "name": "World of Warcraft arrives",
+      "from": 2004,
+      "to": 2010
+    },
+    {
+      "id": "middle",
+      "name": "Pandaria to Battle for Azeroth",
+      "from": 2011,
+      "to": 2019
+    },
+    {
+      "id": "now",
+      "name": "Shadowlands and after",
+      "from": 2020,
+      "to": null
+    }
+  ],
+  "items": [
+    {
+      "id": "wc1",
+      "title": "Warcraft: Orcs & Humans",
+      "creator": "Blizzard Entertainment",
+      "year": 1994,
+      "branch": "rts",
+      "kind": "game",
+      "blurb": "The first game: a real-time strategy war between the kingdom of Azeroth and the invading orcs."
+    },
+    {
+      "id": "wc2",
+      "title": "Warcraft II: Tides of Darkness",
+      "creator": "Blizzard Entertainment",
+      "year": 1995,
+      "branch": "rts",
+      "kind": "game",
+      "blurb": "The Second War, now at sea and in the air too.",
+      "influences": ["wc1"]
+    },
+    {
+      "id": "wc2-btdp",
+      "title": "Warcraft II: Beyond the Dark Portal",
+      "creator": "Blizzard Entertainment",
+      "year": 1996,
+      "branch": "rts",
+      "kind": "game",
+      "blurb": "Expansion: the war carried back through the portal to the orcs' world.",
+      "influences": ["wc2"]
+    },
+    {
+      "id": "wc3",
+      "title": "Warcraft III: Reign of Chaos",
+      "creator": "Blizzard Entertainment",
+      "year": 2002,
+      "branch": "rts",
+      "kind": "game",
+      "blurb": "Heroes, four races and a story that most of the later lore grows out of.",
+      "influences": ["wc2"]
+    },
+    {
+      "id": "wc3-tft",
+      "title": "Warcraft III: The Frozen Throne",
+      "creator": "Blizzard Entertainment",
+      "year": 2003,
+      "branch": "rts",
+      "kind": "game",
+      "blurb": "Expansion that ends with the rise of the Lich King.",
+      "influences": ["wc3"]
+    },
+    {
+      "id": "wow",
+      "title": "World of Warcraft",
+      "creator": "Blizzard Entertainment",
+      "year": 2004,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "The online role-playing game, set a few years after Warcraft III.",
+      "influences": ["wc3-tft"]
+    },
+    {
+      "id": "wow-the-burning-crusade",
+      "title": "World of Warcraft: The Burning Crusade",
+      "creator": "Blizzard Entertainment",
+      "year": 2007,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "Through the Dark Portal to Outland.",
+      "influences": ["wow"]
+    },
+    {
+      "id": "wow-wrath-of-the-lich-king",
+      "title": "World of Warcraft: Wrath of the Lich King",
+      "creator": "Blizzard Entertainment",
+      "year": 2008,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "North to Northrend, and the Lich King himself.",
+      "influences": ["wow-the-burning-crusade"]
+    },
+    {
+      "id": "wow-cataclysm",
+      "title": "World of Warcraft: Cataclysm",
+      "creator": "Blizzard Entertainment",
+      "year": 2010,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "Deathwing returns and the old world is remade.",
+      "influences": ["wow-wrath-of-the-lich-king"]
+    },
+    {
+      "id": "wow-mists-of-pandaria",
+      "title": "World of Warcraft: Mists of Pandaria",
+      "creator": "Blizzard Entertainment",
+      "year": 2012,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "A hidden continent, and war between Horde and Alliance.",
+      "influences": ["wow-cataclysm"]
+    },
+    {
+      "id": "wow-warlords-of-draenor",
+      "title": "World of Warcraft: Warlords of Draenor",
+      "creator": "Blizzard Entertainment",
+      "year": 2014,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "An alternate past of the orcs' homeworld.",
+      "influences": ["wow-mists-of-pandaria"]
+    },
+    {
+      "id": "wow-legion",
+      "title": "World of Warcraft: Legion",
+      "creator": "Blizzard Entertainment",
+      "year": 2016,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "The Burning Legion's largest invasion.",
+      "influences": ["wow-warlords-of-draenor"]
+    },
+    {
+      "id": "wow-battle-for-azeroth",
+      "title": "World of Warcraft: Battle for Azeroth",
+      "creator": "Blizzard Entertainment",
+      "year": 2018,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "Horde and Alliance at open war.",
+      "influences": ["wow-legion"]
+    },
+    {
+      "id": "wow-shadowlands",
+      "title": "World of Warcraft: Shadowlands",
+      "creator": "Blizzard Entertainment",
+      "year": 2020,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "The realms of the dead.",
+      "influences": ["wow-battle-for-azeroth"]
+    },
+    {
+      "id": "wow-dragonflight",
+      "title": "World of Warcraft: Dragonflight",
+      "creator": "Blizzard Entertainment",
+      "year": 2022,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "The Dragon Isles, home of the dragonflights.",
+      "influences": ["wow-shadowlands"]
+    },
+    {
+      "id": "wow-the-war-within",
+      "title": "World of Warcraft: The War Within",
+      "creator": "Blizzard Entertainment",
+      "year": 2024,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "Beneath the surface of the world; the first part of the Worldsoul Saga.",
+      "influences": ["wow-dragonflight"]
+    },
+    {
+      "id": "wow-midnight",
+      "title": "World of Warcraft: Midnight",
+      "creator": "Blizzard Entertainment",
+      "year": 2026,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "The second part of the Worldsoul Saga.",
+      "influences": ["wow-the-war-within"]
+    },
+    {
+      "id": "wow-classic",
+      "title": "World of Warcraft Classic",
+      "creator": "Blizzard Entertainment",
+      "year": 2019,
+      "branch": "wow",
+      "kind": "game",
+      "blurb": "The game as it was before its first expansion, opened again.",
+      "influences": ["wow"]
+    },
+    {
+      "id": "wc3-reforged",
+      "title": "Warcraft III: Reforged",
+      "creator": "Blizzard Entertainment",
+      "year": 2020,
+      "branch": "rts",
+      "kind": "game",
+      "blurb": "A remaster of Warcraft III and The Frozen Throne.",
+      "influences": ["wc3-tft"]
+    },
+    {
+      "id": "hearthstone",
+      "title": "Hearthstone",
+      "creator": "Blizzard Entertainment",
+      "year": 2014,
+      "branch": "spinoff",
+      "kind": "game",
+      "blurb": "A free-to-play digital card game with Warcraft's heroes."
+    },
+    {
+      "id": "warcraft-rumble",
+      "title": "Warcraft Rumble",
+      "creator": "Blizzard Entertainment",
+      "year": 2023,
+      "branch": "spinoff",
+      "kind": "game",
+      "blurb": "A free-to-play mobile game of tower defence and strategy."
+    },
+    {
+      "id": "wc-board",
+      "title": "Warcraft: The Board Game",
+      "creator": "Fantasy Flight Games",
+      "year": 2003,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A strategy board game based on Warcraft III."
+    },
+    {
+      "id": "wow-board",
+      "title": "World of Warcraft: The Board Game",
+      "creator": "Fantasy Flight Games",
+      "year": 2005,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A board game of the online game."
+    },
+    {
+      "id": "wow-tcg",
+      "title": "World of Warcraft Trading Card Game",
+      "year": 2006,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A collectible card game, published until 2013."
+    },
+    {
+      "id": "dnd-wow",
+      "title": "Dungeons & Dragons: World of Warcraft",
+      "creator": "Wizards of the Coast",
+      "year": 2026,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A sourcebook for playing in Azeroth with the D&D rules."
+    },
+    {
+      "id": "of-blood-and-honor",
+      "title": "Of Blood and Honor",
+      "creator": "Chris Metzen",
+      "year": 2000,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "A short novel about a paladin and an orc who becomes his friend."
+    },
+    {
+      "id": "day-of-the-dragon",
+      "title": "Day of the Dragon",
+      "creator": "Richard A. Knaak",
+      "year": 2001,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "Deathwing, and the Red Dragonflight held captive by the orcs."
+    },
+    {
+      "id": "lord-of-the-clans",
+      "title": "Lord of the Clans",
+      "creator": "Christie Golden",
+      "year": 2001,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "Thrall, raised a slave, frees the orcs."
+    },
+    {
+      "id": "the-last-guardian",
+      "title": "The Last Guardian",
+      "creator": "Jeff Grubb",
+      "year": 2002,
+      "branch": "kingdoms",
+      "kind": "book",
+      "blurb": "Medivh, the guardian who opened the Dark Portal."
+    },
+    {
+      "id": "the-well-of-eternity",
+      "title": "The Well of Eternity",
+      "creator": "Richard A. Knaak",
+      "year": 2004,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "Book one of the War of the Ancients trilogy, ten thousand years in the past."
+    },
+    {
+      "id": "the-demon-soul",
+      "title": "The Demon Soul",
+      "creator": "Richard A. Knaak",
+      "year": 2004,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "Book two of the War of the Ancients.",
+      "influences": ["the-well-of-eternity"]
+    },
+    {
+      "id": "the-sundering",
+      "title": "The Sundering",
+      "creator": "Richard A. Knaak",
+      "year": 2005,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "Book three: the war that broke the world apart.",
+      "influences": ["the-demon-soul"]
+    },
+    {
+      "id": "cycle-of-hatred",
+      "title": "Cycle of Hatred",
+      "creator": "Keith R. A. DeCandido",
+      "year": 2006,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "Thrall and Jaina try to keep the peace between orcs and humans."
+    },
+    {
+      "id": "rise-of-the-horde",
+      "title": "Rise of the Horde",
+      "creator": "Christie Golden",
+      "year": 2006,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "How the orcs of Draenor became the Horde."
+    },
+    {
+      "id": "tides-of-darkness",
+      "title": "Tides of Darkness",
+      "creator": "Aaron Rosenberg",
+      "year": 2007,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "The Second War, the story of Warcraft II, as a novel."
+    },
+    {
+      "id": "beyond-the-dark-portal",
+      "title": "Beyond the Dark Portal",
+      "creator": "Aaron Rosenberg & Christie Golden",
+      "year": 2008,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "The story of the Warcraft II expansion as a novel.",
+      "influences": ["tides-of-darkness"]
+    },
+    {
+      "id": "night-of-the-dragon",
+      "title": "Night of the Dragon",
+      "creator": "Richard A. Knaak",
+      "year": 2008,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "A novel of the dragonflights."
+    },
+    {
+      "id": "arthas-rise-of-the-lich-king",
+      "title": "Arthas: Rise of the Lich King",
+      "creator": "Christie Golden",
+      "year": 2009,
+      "branch": "kingdoms",
+      "kind": "book",
+      "blurb": "The prince of Lordaeron, and how he became the Lich King."
+    },
+    {
+      "id": "stormrage",
+      "title": "Stormrage",
+      "creator": "Richard A. Knaak",
+      "year": 2010,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "Malfurion Stormrage and the Emerald Nightmare."
+    },
+    {
+      "id": "the-shattering",
+      "title": "The Shattering: Prelude to Cataclysm",
+      "creator": "Christie Golden",
+      "year": 2010,
+      "branch": "tiein",
+      "kind": "book",
+      "blurb": "The events that lead into the Cataclysm expansion."
+    },
+    {
+      "id": "thrall-twilight-of-the-aspects",
+      "title": "Thrall: Twilight of the Aspects",
+      "creator": "Christie Golden",
+      "year": 2011,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "Thrall and the dragon Aspects."
+    },
+    {
+      "id": "wolfheart",
+      "title": "Wolfheart",
+      "creator": "Richard A. Knaak",
+      "year": 2012,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "A novel of the night elves."
+    },
+    {
+      "id": "jaina-proudmoore-tides-of-war",
+      "title": "Jaina Proudmoore: Tides of War",
+      "creator": "Christie Golden",
+      "year": 2012,
+      "branch": "kingdoms",
+      "kind": "book",
+      "blurb": "Jaina, after the fall of Theramore."
+    },
+    {
+      "id": "dawn-of-the-aspects",
+      "title": "Dawn of the Aspects",
+      "creator": "Richard A. Knaak",
+      "year": 2013,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "How the five dragon Aspects were made."
+    },
+    {
+      "id": "war-crimes",
+      "title": "War Crimes",
+      "creator": "Christie Golden",
+      "year": 2014,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "The trial of Garrosh Hellscream."
+    },
+    {
+      "id": "chronicle-1",
+      "title": "World of Warcraft: Chronicle, Volume 1",
+      "creator": "Chris Metzen and others",
+      "year": 2016,
+      "branch": "lore",
+      "kind": "book",
+      "blurb": "An illustrated history of the world from its creation."
+    },
+    {
+      "id": "illidan",
+      "title": "Illidan",
+      "creator": "William King",
+      "year": 2016,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "Illidan Stormrage, the Betrayer, in his own story."
+    },
+    {
+      "id": "durotan",
+      "title": "Durotan",
+      "creator": "Christie Golden",
+      "year": 2016,
+      "branch": "horde",
+      "kind": "book",
+      "blurb": "A prequel to the 2016 Warcraft film: Thrall's father, chieftain of the Frostwolves."
+    },
+    {
+      "id": "traveler-1",
+      "title": "Traveler",
+      "creator": "Greg Weisman",
+      "year": 2016,
+      "branch": "lore",
+      "kind": "book",
+      "blurb": "A young-readers' adventure series begins."
+    },
+    {
+      "id": "chronicle-2",
+      "title": "World of Warcraft: Chronicle, Volume 2",
+      "creator": "Chris Metzen and others",
+      "year": 2017,
+      "branch": "lore",
+      "kind": "book",
+      "influences": ["chronicle-1"]
+    },
+    {
+      "id": "chronicle-3",
+      "title": "World of Warcraft: Chronicle, Volume 3",
+      "creator": "Chris Metzen and others",
+      "year": 2018,
+      "branch": "lore",
+      "kind": "book",
+      "influences": ["chronicle-2"]
+    },
+    {
+      "id": "traveler-2",
+      "title": "Traveler: The Spiral Path",
+      "creator": "Greg Weisman",
+      "year": 2018,
+      "branch": "lore",
+      "kind": "book",
+      "blurb": "The second Traveler book.",
+      "influences": ["traveler-1"]
+    },
+    {
+      "id": "before-the-storm",
+      "title": "Before the Storm",
+      "creator": "Christie Golden",
+      "year": 2018,
+      "branch": "tiein",
+      "kind": "book",
+      "blurb": "Leads into the Battle for Azeroth expansion."
+    },
+    {
+      "id": "shadows-rising",
+      "title": "Shadows Rising",
+      "creator": "Madeleine Roux",
+      "year": 2020,
+      "branch": "tiein",
+      "kind": "book",
+      "blurb": "Leads into the Shadowlands expansion."
+    },
+    {
+      "id": "sylvanas",
+      "title": "Sylvanas",
+      "creator": "Christie Golden",
+      "year": 2022,
+      "branch": "kingdoms",
+      "kind": "book",
+      "blurb": "Sylvanas Windrunner's life, from ranger-general to Banshee Queen."
+    },
+    {
+      "id": "war-of-the-scaleborn",
+      "title": "War of the Scaleborn",
+      "creator": "Courtney Alameda",
+      "year": 2023,
+      "branch": "ancients",
+      "kind": "book",
+      "blurb": "A Dragonflight-era novel of the dragonflights."
+    },
+    {
+      "id": "blood-ties",
+      "title": "Blood Ties",
+      "creator": "Christie Golden",
+      "year": 2025,
+      "branch": "tiein",
+      "kind": "book",
+      "blurb": "A novel of the Midnight era."
+    }
+  ],
+  "trails": [
+    {
+      "id": "start-here",
+      "name": "Start here",
+      "start": true,
+      "description": "The strategy game the lore grows from, the online game, and two novels about its best-known characters.",
+      "items": ["wc3", "wow", "rise-of-the-horde", "lord-of-the-clans", "arthas-rise-of-the-lich-king"]
+    },
+    {
+      "id": "strategy",
+      "name": "The strategy games",
+      "description": "Warcraft I to III, their expansions and the remaster.",
+      "items": ["wc1", "wc2", "wc2-btdp", "wc3", "wc3-tft", "wc3-reforged"]
+    },
+    {
+      "id": "expansions",
+      "name": "Every expansion",
+      "description": "World of Warcraft and its eleven expansions, in order.",
+      "items": [
+        "wow",
+        "wow-the-burning-crusade",
+        "wow-wrath-of-the-lich-king",
+        "wow-cataclysm",
+        "wow-mists-of-pandaria",
+        "wow-warlords-of-draenor",
+        "wow-legion",
+        "wow-battle-for-azeroth",
+        "wow-shadowlands",
+        "wow-dragonflight",
+        "wow-the-war-within",
+        "wow-midnight"
+      ]
+    },
+    {
+      "id": "horde",
+      "name": "The Horde's story",
+      "description": "The orcs' history as the novels tell it, roughly in story order.",
+      "items": [
+        "durotan",
+        "rise-of-the-horde",
+        "tides-of-darkness",
+        "beyond-the-dark-portal",
+        "lord-of-the-clans",
+        "cycle-of-hatred",
+        "thrall-twilight-of-the-aspects"
+      ]
+    },
+    {
+      "id": "war-of-the-ancients",
+      "name": "Night elves",
+      "description": "The War of the Ancients trilogy and the night elves after it.",
+      "items": ["the-well-of-eternity", "the-demon-soul", "the-sundering", "stormrage", "illidan"]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Warcraft and World of Warcraft are trademarks of Blizzard Entertainment; this map is not affiliated with or endorsed by Blizzard.",
+    "Years are first release, from Wikipedia's Warcraft article; authors were checked against Open Library. Blurbs are our own."
+  ],
+  "offMap": [
+    {
+      "title": "World of Warcraft: The Last Titan",
+      "note": "the third Worldsoul Saga expansion, announced"
+    },
+    {
+      "title": "Burning Crusade, Wrath, Cataclysm and Mists of Pandaria Classic",
+      "note": "re-releases of older expansions"
+    },
+    {
+      "title": "Vol'jin: Shadows of the Horde, Paragons, Destination: Pandaria, Traveler: The Shining Blade",
+      "note": "authors not yet checked"
+    },
+    {
+      "title": "Warcraft: The Official Novelization (2016)",
+      "note": "the film's story"
+    },
+    {
+      "title": "Warcraft Adventures: Lord of the Clans",
+      "note": "an adventure game cancelled in 1998"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ Maps: **Programming languages** (gold star chart), **Electronic music** (neon, c
 scanlines) and **Arkham Horror: The Card Game** (every box, campaign and investigator, split by kind;
 built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** group holds two more:
 **Warhammer 40,000** and **Age of Sigmar**, each split into games and books.
+**World of Warcraft** covers the strategy games, every expansion and the novels.
 
 ## Run it
 

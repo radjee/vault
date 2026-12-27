@@ -38,6 +38,13 @@
       "title": "Age of Sigmar",
       "subtitle": "The Mortal Realms: editions, video games and novels.",
       "accent": "#f2c14e"
+    },
+    {
+      "id": "warcraft",
+      "kicker": "57 titles · 5 trails",
+      "title": "World of Warcraft",
+      "subtitle": "The strategy games, World of Warcraft and every expansion, and the novels.",
+      "accent": "#58c4dd"
     }
   ],
   "groups": [

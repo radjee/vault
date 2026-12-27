@@ -294,3 +294,31 @@ test.describe("map groups (Warhammer)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "The Vault" })).toBeVisible();
   });
 });
+
+test("the Warcraft map splits into games and books, and its expansions run in order", async ({ page }) => {
+  await page.goto("./#/warcraft");
+  await expect(page.getByRole("group", { name: "Show" }).getByRole("link")).toHaveText(["All57", "Games25", "Books32"]);
+  await page.goto("./#/warcraft?t=expansions");
+  await expect(page.locator(".star .order")).toHaveCount(12);
+  const order = await page
+    .locator(".star:has(.order)")
+    .evaluateAll((els) =>
+      els
+        .sort((a, b) => +a.querySelector(".order").textContent - +b.querySelector(".order").textContent)
+        .map((e) => e.dataset.id),
+    );
+  expect(order).toEqual([
+    "wow",
+    "wow-the-burning-crusade",
+    "wow-wrath-of-the-lich-king",
+    "wow-cataclysm",
+    "wow-mists-of-pandaria",
+    "wow-warlords-of-draenor",
+    "wow-legion",
+    "wow-battle-for-azeroth",
+    "wow-shadowlands",
+    "wow-dragonflight",
+    "wow-the-war-within",
+    "wow-midnight",
+  ]);
+});
