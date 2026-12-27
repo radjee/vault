@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New map: World of Warcraft (25 games, 32 books): the strategy games, every expansion, other games and the
+  novels. Years from Wikipedia, authors from Open Library.
 - Map groups: several maps can sit under one card on the index, with a group page and a breadcrumb
   (`Vault / Warhammer / …`).
 - New maps in a Warhammer group: Warhammer 40,000 (40 games, 28 books) and Age of Sigmar (11 games,
