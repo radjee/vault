@@ -2,11 +2,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { validateMap } from "../../site/js/lib.js";
+import { validateMap, validateIndex } from "../../site/js/lib.js";
 
 const dir = new URL("../../site/maps/", import.meta.url);
 const index = JSON.parse(await readFile(new URL("index.json", dir), "utf8"));
 const files = (await readdir(dir)).filter((f) => f.endsWith(".json") && f !== "index.json");
+
+test("index.json is valid (groups, unique ids)", () => {
+  assert.deepEqual(validateIndex(index), []);
+});
 
 test("every map file is listed in index.json and vice versa", () => {
   assert.deepEqual(index.maps.map((m) => `${m.id}.json`).sort(), [...files].sort());

@@ -12,6 +12,8 @@ import {
   viewForKind,
 } from "./lib.js";
 
+const hexOrNull = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : null);
+
 const main = document.getElementById("main");
 const search = document.getElementById("search");
 const cache = new Map();
@@ -97,7 +99,7 @@ async function render() {
   const gen = ++renderGen;
   const isCurrent = () => gen === renderGen;
   try {
-    if (!route.mapId) await renderIndex(isCurrent);
+    if (!route.mapId) await renderIndex(isCurrent, route.group);
     else await renderMap(route, isCurrent);
   } catch (err) {
     if (!isCurrent()) return;
@@ -117,13 +119,62 @@ async function render() {
 }
 
 /* ---------- index ---------- */
-async function renderIndex(isCurrent) {
+const mapCard = (m) =>
+  h(
+    "a",
+    { class: "card", href: routeToHash({ mapId: m.id }), "--accent": hexOrNull(m.accent) },
+    h("span", { class: "label", text: m.kicker || "Map" }),
+    h("h2", { text: m.title }),
+    h("p", { text: m.subtitle || "" }),
+  );
+
+async function renderIndex(isCurrent, groupId) {
   const index = await load("maps/index.json");
   if (!isCurrent()) return; // a newer navigation started while this one loaded
   current = null;
   search.hidden = true;
   applyTheme({});
+  const groups = index.groups || [];
+  const group = groups.find((g) => g.id === groupId) || null;
+
+  if (group) {
+    // One group's page: its maps, with a way back to everything.
+    document.title = `${group.title} · Vault`;
+    main.replaceChildren(
+      h(
+        "div",
+        { class: "wrap" },
+        h(
+          "section",
+          { class: "index-hero" },
+          h("a", { class: "label", href: "#/", text: "The Vault /" }),
+          h("h1", { text: group.title }),
+          h("p", { text: group.subtitle || "" }),
+        ),
+        h("div", { class: "cards" }, index.maps.filter((m) => m.group === group.id).map(mapCard)),
+        h("p", { class: "about" }, h("a", { href: "#/", text: "← All maps in the Vault" })),
+      ),
+    );
+    return;
+  }
+
+  // The whole index: one card per group (listing its maps), then the maps on their own.
   document.title = index.title || "Vault";
+  const groupCard = (g) => {
+    const maps = index.maps.filter((m) => m.group === g.id);
+    return h(
+      "a",
+      { class: "card group-card", href: routeToHash({ mapId: null, group: g.id }), "--accent": hexOrNull(g.accent) },
+      h("span", { class: "label", text: maps.length === 1 ? "1 map" : `${maps.length} maps` }),
+      h("h2", { text: g.title }),
+      h("p", { text: g.subtitle || "" }),
+      h(
+        "ul",
+        { class: "group-maps" },
+        maps.map((m) => h("li", { text: m.title })),
+      ),
+    );
+  };
   main.replaceChildren(
     h(
       "div",
@@ -135,30 +186,20 @@ async function renderIndex(isCurrent) {
         h("h1", { text: index.title || "Vault" }),
         h("p", { text: index.intro || "" }),
       ),
-      h(
-        "div",
-        { class: "cards" },
-        index.maps.map((m) =>
-          h(
-            "a",
-            {
-              class: "card",
-              href: routeToHash({ mapId: m.id }),
-              "--accent": /^#[0-9a-f]{6}$/i.test(m.accent || "") ? m.accent : null,
-            },
-            h("span", { class: "label", text: m.kicker || "Map" }),
-            h("h2", { text: m.title }),
-            h("p", { text: m.subtitle || "" }),
-          ),
-        ),
-      ),
+      h("div", { class: "cards" }, [
+        ...groups.filter((g) => index.maps.some((m) => m.group === g.id)).map(groupCard),
+        ...index.maps.filter((m) => !m.group).map(mapCard),
+      ]),
     ),
   );
 }
 
 /* ---------- map ---------- */
 async function renderMap(route, isCurrent) {
-  const map = await load(`maps/${encodeURIComponent(route.mapId)}.json`);
+  const [map, index] = await Promise.all([
+    load(`maps/${encodeURIComponent(route.mapId)}.json`),
+    load("maps/index.json").catch(() => ({ maps: [] })),
+  ]);
   if (!isCurrent()) return; // a newer navigation started while this one loaded
   const problems = validateMap(map);
   if (problems.length) console.warn(`Map "${map.id}" has data problems:\n- ${problems.join("\n- ")}`);
@@ -166,7 +207,9 @@ async function renderMap(route, isCurrent) {
   const sameMap = current && current.map === map;
   const prevStar = current && current.route.star;
   if (!sameMap) {
-    current = { map, readSet: loadRead(map.id), hiddenBranches: new Set(), query: "" };
+    const entry = (index.maps || []).find((m) => m.id === map.id);
+    const group = entry?.group ? (index.groups || []).find((g) => g.id === entry.group) || null : null;
+    current = { map, group, readSet: loadRead(map.id), hiddenBranches: new Set(), query: "" };
     search.value = "";
     applyTheme(map.theme);
   }
@@ -235,6 +278,12 @@ function buildMapView() {
       "div",
       { class: "crumbs" },
       h("a", { class: "label", href: "#/", text: "Vault /" }),
+      current.group &&
+        h("a", {
+          class: "label",
+          href: routeToHash({ mapId: null, group: current.group.id }),
+          text: `${current.group.title} /`,
+        }),
       h("h1", { text: map.title }),
       map.badge && h("span", { class: "badge", text: map.badge }),
       h(

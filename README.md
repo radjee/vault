@@ -6,7 +6,8 @@ external requests, no tracking. Readers' ticks are kept in their own browser (`l
 
 Maps: **Programming languages** (gold star chart), **Electronic music** (neon, condensed type,
 scanlines) and **Arkham Horror: The Card Game** (every box, campaign and investigator, split by kind;
-built from ArkhamDB's data with `scripts/build-arkham.py`).
+built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** group holds two more:
+**Warhammer 40,000** and **Age of Sigmar**, each split into games and books.
 
 ## Run it
 
@@ -24,6 +25,19 @@ npm run test:e2e   # browser tests, phone + desktop
 1. Copy `site/maps/languages.json` to `site/maps/<id>.json` and set `"id": "<id>"`.
 2. Add an entry to `site/maps/index.json` (`kicker` must say the right item and trail counts).
 3. `npm test` tells you exactly what is wrong with the data.
+
+### Groups
+
+Several maps can sit together under one card on the index. List the group in `site/maps/index.json`
+and point each map entry at it:
+
+```json
+"groups": [{ "id": "warhammer", "title": "Warhammer", "subtitle": "…", "accent": "#d4553f" }],
+"maps": [{ "id": "warhammer-40k", "group": "warhammer", "kicker": "68 titles · 5 trails", "title": "…" }]
+```
+
+The group gets its own page (`#/?g=warhammer`), and its maps show `Vault / Warhammer /` in the
+breadcrumb. `npm test` checks that every group exists, is used, and that ids are unique.
 
 ### Map format
 

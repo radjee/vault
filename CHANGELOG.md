@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Map groups: several maps can sit under one card on the index, with a group page and a breadcrumb
+  (`Vault / Warhammer / …`).
+- New maps in a Warhammer group: Warhammer 40,000 (40 games, 28 books) and Age of Sigmar (11 games,
+  15 books), each with its own theme. Facts checked against Wikipedia and Open Library.
 - New map: Arkham Horror: The Card Game, with 19 boxes, 11 campaigns and 67 investigators, split by kind.
   Release facts come from ArkhamDB's public data (`scripts/build-arkham.py`).
 - Engine: items may carry an exact `date` to order them within a year; a map may rename the card's

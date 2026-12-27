@@ -1,0 +1,407 @@
+{
+  "id": "age-of-sigmar",
+  "title": "Age of Sigmar",
+  "badge": "Beta",
+  "noun": {
+    "one": "title",
+    "many": "titles"
+  },
+  "readWord": "done",
+  "tickLabel": "I have played or read this",
+  "intro": "The Mortal Realms, from the end of the old Warhammer world in 2014 to today: the tabletop editions, the video games and a first shelf of novels. Diamonds are games, circles books; a line runs from a title to one that follows from it.",
+  "howTo": "Diamonds are games, circles books. A line runs from a title to one that follows it.",
+  "kinds": [
+    {
+      "id": "game",
+      "name": "Games",
+      "one": "game",
+      "many": "games",
+      "shape": "diamond"
+    },
+    {
+      "id": "book",
+      "name": "Books",
+      "one": "book",
+      "many": "books"
+    }
+  ],
+  "theme": {
+    "accent": "#f2c14e",
+    "accentInk": "#1a1204",
+    "bg": "#0a0f1a",
+    "bg2": "#111a2b",
+    "line": "#1f2a40",
+    "line2": "#2d3b58",
+    "text": "#eef2fa",
+    "muted": "#a3b0c8",
+    "faint": "#6c7a96",
+    "glowA": "#f2c14e18",
+    "glowB": "#5aa9ff1c",
+    "display": "sans",
+    "texture": "stars"
+  },
+  "branches": [
+    {
+      "id": "tabletop",
+      "name": "Tabletop",
+      "color": "#f2c14e",
+      "description": "Editions of the wargame, and what came before."
+    },
+    {
+      "id": "video",
+      "name": "Video games",
+      "color": "#5aa9ff",
+      "description": "Games set in the Mortal Realms."
+    },
+    {
+      "id": "realmgate",
+      "name": "The Realmgate Wars",
+      "color": "#8fd3ff",
+      "description": "The first novel series of the setting."
+    },
+    {
+      "id": "stormcast",
+      "name": "Stormcast Eternals",
+      "color": "#e8e1c8",
+      "description": "Sigmar's armies and the cities of Order."
+    },
+    {
+      "id": "death",
+      "name": "Nagash and Death",
+      "color": "#9b8cd9",
+      "description": "The Great Necromancer and his Mortarchs."
+    },
+    {
+      "id": "gotrek",
+      "name": "Gotrek",
+      "color": "#ff8a5b",
+      "description": "The slayer who came from the old world."
+    },
+    {
+      "id": "other",
+      "name": "Other novels",
+      "color": "#9fb0a3",
+      "description": "Standalone novels and other series."
+    }
+  ],
+  "bands": [
+    {
+      "id": "old-world",
+      "name": "The world that ended",
+      "from": 1983,
+      "to": 2014
+    },
+    {
+      "id": "first",
+      "name": "First edition",
+      "from": 2015,
+      "to": 2017
+    },
+    {
+      "id": "second",
+      "name": "Second edition",
+      "from": 2018,
+      "to": 2020
+    },
+    {
+      "id": "third",
+      "name": "Third edition",
+      "from": 2021,
+      "to": 2023
+    },
+    {
+      "id": "fourth",
+      "name": "Fourth edition",
+      "from": 2024,
+      "to": null
+    }
+  ],
+  "items": [
+    {
+      "id": "wfb",
+      "title": "Warhammer Fantasy Battle",
+      "creator": "Games Workshop",
+      "year": 1983,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "The original fantasy wargame and its world, which Age of Sigmar replaced."
+    },
+    {
+      "id": "end-times",
+      "title": "The End Times",
+      "creator": "Games Workshop",
+      "year": 2014,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A run of campaign books that ended the old Warhammer world.",
+      "note": "Ran from 2014 into 2015; placed at its start.",
+      "influences": ["wfb"]
+    },
+    {
+      "id": "aos-1",
+      "title": "Age of Sigmar (1st edition)",
+      "creator": "Games Workshop",
+      "year": 2015,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A new setting in the Mortal Realms, and a much shorter rulebook.",
+      "influences": ["end-times"]
+    },
+    {
+      "id": "aos-2",
+      "title": "Age of Sigmar (2nd edition)",
+      "creator": "Games Workshop",
+      "year": 2018,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["aos-1"]
+    },
+    {
+      "id": "aos-3",
+      "title": "Age of Sigmar (3rd edition)",
+      "creator": "Games Workshop",
+      "year": 2021,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["aos-2"]
+    },
+    {
+      "id": "aos-4",
+      "title": "Age of Sigmar (4th edition)",
+      "creator": "Games Workshop",
+      "year": 2024,
+      "branch": "tabletop",
+      "kind": "game",
+      "influences": ["aos-3"]
+    },
+    {
+      "id": "age-of-sigmar-champions",
+      "title": "Age of Sigmar: Champions",
+      "creator": "PlayFusion",
+      "year": 2018,
+      "branch": "video",
+      "kind": "game",
+      "blurb": "A digital card game whose cards can also be printed and scanned."
+    },
+    {
+      "id": "warhammer-underworlds-online",
+      "title": "Warhammer Underworlds: Online",
+      "creator": "Steel Sky Productions",
+      "year": 2020,
+      "branch": "video",
+      "kind": "game",
+      "blurb": "Turn-based tactics, after the tabletop skirmish game."
+    },
+    {
+      "id": "age-of-sigmar-storm-ground",
+      "title": "Age of Sigmar: Storm Ground",
+      "creator": "Gasket Games",
+      "year": 2021,
+      "branch": "video",
+      "kind": "game",
+      "blurb": "Turn-based strategy."
+    },
+    {
+      "id": "age-of-sigmar-tempestfall",
+      "title": "Age of Sigmar: Tempestfall",
+      "creator": "Carbon Studio",
+      "year": 2021,
+      "branch": "video",
+      "kind": "game",
+      "blurb": "A virtual-reality action game."
+    },
+    {
+      "id": "age-of-sigmar-realms-of-ruin",
+      "title": "Age of Sigmar: Realms of Ruin",
+      "creator": "Frontier Developments",
+      "year": 2023,
+      "branch": "video",
+      "kind": "game",
+      "blurb": "Real-time strategy."
+    },
+    {
+      "id": "the-return-of-nagash",
+      "title": "The Return of Nagash",
+      "creator": "Josh Reynolds",
+      "year": 2015,
+      "branch": "death",
+      "kind": "book",
+      "blurb": "The first End Times novel: the great necromancer comes back."
+    },
+    {
+      "id": "ghal-maraz",
+      "title": "Ghal Maraz",
+      "creator": "Guy Haley & Josh Reynolds",
+      "year": 2016,
+      "branch": "realmgate",
+      "kind": "book",
+      "blurb": "A Realmgate Wars novel: the hunt for Sigmar's hammer."
+    },
+    {
+      "id": "plague-garden",
+      "title": "Plague Garden",
+      "creator": "Josh Reynolds",
+      "year": 2017,
+      "branch": "stormcast",
+      "kind": "book",
+      "blurb": "The first Hallowed Knights novel."
+    },
+    {
+      "id": "the-spear-of-shadows",
+      "title": "The Spear of Shadows",
+      "creator": "Josh Reynolds",
+      "year": 2017,
+      "branch": "other",
+      "kind": "book",
+      "blurb": "The first of the Eight Lamentations."
+    },
+    {
+      "id": "the-black-rift",
+      "title": "The Black Rift",
+      "creator": "Josh Reynolds",
+      "year": 2017,
+      "branch": "other",
+      "kind": "book"
+    },
+    {
+      "id": "soul-wars",
+      "title": "Soul Wars",
+      "creator": "Josh Reynolds",
+      "year": 2018,
+      "branch": "death",
+      "kind": "book",
+      "blurb": "Nagash's war on the living, at the start of the second edition.",
+      "influences": ["the-return-of-nagash"]
+    },
+    {
+      "id": "overlords-of-the-iron-dragon",
+      "title": "Overlords of the Iron Dragon",
+      "creator": "C. L. Werner",
+      "year": 2018,
+      "branch": "other",
+      "kind": "book",
+      "blurb": "Kharadron Overlords: duardin sky-traders."
+    },
+    {
+      "id": "neferata",
+      "title": "Neferata",
+      "creator": "David Annandale",
+      "year": 2018,
+      "branch": "death",
+      "kind": "book",
+      "blurb": "The Mortarch of Blood."
+    },
+    {
+      "id": "nagash",
+      "title": "Nagash",
+      "creator": "Josh Reynolds",
+      "year": 2018,
+      "branch": "death",
+      "kind": "book",
+      "blurb": "The Great Necromancer himself.",
+      "influences": ["the-return-of-nagash"]
+    },
+    {
+      "id": "hamilcar-champion-of-the-gods",
+      "title": "Hamilcar: Champion of the Gods",
+      "creator": "David Guymer",
+      "year": 2019,
+      "branch": "stormcast",
+      "kind": "book",
+      "blurb": "A boastful Stormcast Eternal, played for laughs."
+    },
+    {
+      "id": "ghoulslayer",
+      "title": "Ghoulslayer",
+      "creator": "Darius Hinks",
+      "year": 2019,
+      "branch": "gotrek",
+      "kind": "book",
+      "blurb": "Gotrek Gurnisson, the old world's last slayer, arrives in the Mortal Realms."
+    },
+    {
+      "id": "gloomspite",
+      "title": "Gloomspite",
+      "creator": "Andy Clark",
+      "year": 2020,
+      "branch": "other",
+      "kind": "book"
+    },
+    {
+      "id": "gitslayer",
+      "title": "Gitslayer",
+      "creator": "Darius Hinks",
+      "year": 2022,
+      "branch": "gotrek",
+      "kind": "book",
+      "blurb": "Gotrek's next book in the Mortal Realms.",
+      "influences": ["ghoulslayer"]
+    },
+    {
+      "id": "dominion",
+      "title": "Dominion",
+      "creator": "Darius Hinks",
+      "year": 2021,
+      "branch": "stormcast",
+      "kind": "book",
+      "blurb": "A city of Order under siege, at the start of the third edition."
+    },
+    {
+      "id": "godeaters-son",
+      "title": "Godeater's Son",
+      "creator": "Noah Van Nguyen",
+      "year": 2023,
+      "branch": "other",
+      "kind": "book"
+    }
+  ],
+  "trails": [
+    {
+      "id": "start-here",
+      "name": "Start here",
+      "start": true,
+      "description": "How the old world ended and the new one began, then one novel and one game from today.",
+      "items": ["end-times", "the-return-of-nagash", "aos-1", "ghal-maraz", "soul-wars", "age-of-sigmar-realms-of-ruin"]
+    },
+    {
+      "id": "nagash",
+      "name": "Nagash's war",
+      "description": "The Great Necromancer from the End Times to the Soul Wars.",
+      "items": ["the-return-of-nagash", "nagash", "soul-wars", "neferata"]
+    },
+    {
+      "id": "gotrek",
+      "name": "Gotrek in the Mortal Realms",
+      "description": "The old world's slayer in the new one.",
+      "items": ["ghoulslayer", "gitslayer"]
+    },
+    {
+      "id": "editions",
+      "name": "Every tabletop edition",
+      "description": "From Warhammer Fantasy Battle to the 4th edition.",
+      "items": ["wfb", "end-times", "aos-1", "aos-2", "aos-3", "aos-4"]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Warhammer Age of Sigmar is a trademark of Games Workshop; this map is not affiliated with or endorsed by Games Workshop or any game studio.",
+    "Years are first release. Editions and video games were checked against Wikipedia; book years and authors against Open Library, whose first-publication year may now and then be a year late. Blurbs are our own. This first shelf of novels is small on purpose: only books whose details could be checked."
+  ],
+  "offMap": [
+    {
+      "title": "Warhammer Underworlds and Warcry (tabletop)",
+      "note": "skirmish games still to be checked and added"
+    },
+    {
+      "title": "Total War: Warhammer, Vermintide",
+      "note": "set in the old world, not the Mortal Realms"
+    },
+    {
+      "title": "Warhammer: The Old World (2024)",
+      "note": "a return of the old setting, not Age of Sigmar"
+    },
+    {
+      "title": "Age of Sigmar: Deathmaster",
+      "note": "announced for 2027"
+    }
+  ]
+}

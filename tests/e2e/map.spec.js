@@ -250,3 +250,47 @@ test("every older Arkham campaign lists its six mythos packs", async ({ page }) 
     await expect(page.locator(".panel .parts li")).toHaveCount(6);
   }
 });
+
+test.describe("map groups (Warhammer)", () => {
+  test("the index shows the group as one card listing its maps", async ({ page }) => {
+    await page.goto("./");
+    const card = page.getByRole("link", { name: /Warhammer.*2 maps|2 maps.*Warhammer/s });
+    await expect(card).toBeVisible();
+    await expect(card.locator(".group-maps li")).toHaveText(["Warhammer 40,000", "Age of Sigmar"]);
+    // grouped maps are not repeated as their own cards on the index
+    await expect(page.locator(".card", { hasText: "Tabletop editions, video games and novels" })).toHaveCount(0);
+  });
+
+  test("the group page lists its maps, and a map's breadcrumb leads back to it", async ({ page }) => {
+    await page.goto("./");
+    await page.getByRole("link", { name: /2 maps/ }).click();
+    await expect(page).toHaveURL(/#\/\?g=warhammer$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Warhammer" })).toBeVisible();
+    await page.getByRole("link", { name: /Age of Sigmar/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Age of Sigmar" })).toBeVisible();
+    await page.getByRole("link", { name: "Warhammer /" }).click();
+    await expect(page).toHaveURL(/#\/\?g=warhammer$/);
+    await page.getByRole("link", { name: "← All maps in the Vault" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "The Vault" })).toBeVisible();
+  });
+
+  test("maps outside a group have no group in the breadcrumb", async ({ page }) => {
+    await page.goto("./#/languages");
+    await expect(page.getByRole("link", { name: "Warhammer /" })).toHaveCount(0);
+  });
+
+  test("40k splits into games and books, and the Heresy trail runs in order", async ({ page }) => {
+    await page.goto("./#/warhammer-40k");
+    const kinds = page.getByRole("group", { name: "Show" });
+    await expect(kinds.getByRole("link")).toHaveText(["All68", "Games40", "Books28"]);
+    await page.goto("./#/warhammer-40k?t=horus-heresy");
+    await expect(page.locator(".star .order")).toHaveCount(14);
+    await expect(page.locator('.star[data-id="horus-rising"] .order')).toHaveText("1");
+    await expect(page.locator('.star[data-id="end-and-the-death-3"] .order')).toHaveText("13");
+  });
+
+  test("an unknown group shows the whole index", async ({ page }) => {
+    await page.goto("./#/?g=nope");
+    await expect(page.getByRole("heading", { level: 1, name: "The Vault" })).toBeVisible();
+  });
+});

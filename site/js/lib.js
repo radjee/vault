@@ -8,6 +8,8 @@ export function parseRoute(hash) {
   const [path, query = ""] = raw.split("?");
   const params = new URLSearchParams(query);
   const mapId = path.split("/").filter(Boolean)[0] || null;
+  // The index can be narrowed to one group of maps: "#/?g=warhammer".
+  if (!mapId) return { mapId: null, trail: null, star: null, kind: null, group: params.get("g") || null };
   return {
     mapId,
     trail: params.get("t") || null,
@@ -17,8 +19,8 @@ export function parseRoute(hash) {
 }
 
 /** Build a hash from a route; the inverse of parseRoute. */
-export function routeToHash({ mapId, trail, star, kind }) {
-  if (!mapId) return "#/";
+export function routeToHash({ mapId, trail, star, kind, group }) {
+  if (!mapId) return group ? `#/?g=${encodeURIComponent(group)}` : "#/";
   const params = new URLSearchParams();
   if (kind) params.set("k", kind);
   if (trail) params.set("t", trail);
@@ -66,6 +68,32 @@ export function matchesQuery(item, query) {
 
 function normalise(s) {
   return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+/**
+ * Check the map index: unique map ids, groups that exist, and no empty groups.
+ * Returns a list of problems; empty means valid.
+ */
+export function validateIndex(index) {
+  const problems = [];
+  const groups = index.groups || [];
+  const groupIds = new Set();
+  for (const g of groups) {
+    if (!/^[a-z0-9-]+$/.test(g.id || "")) problems.push(`group id "${g.id}" must be a lowercase slug`);
+    if (groupIds.has(g.id)) problems.push(`duplicate group id "${g.id}"`);
+    if (!g.title) problems.push(`group "${g.id}" needs a title`);
+    groupIds.add(g.id);
+  }
+  const mapIds = new Set();
+  for (const m of index.maps || []) {
+    if (mapIds.has(m.id)) problems.push(`duplicate map id "${m.id}"`);
+    mapIds.add(m.id);
+    if (m.group != null && !groupIds.has(m.group)) problems.push(`map "${m.id}" is in unknown group "${m.group}"`);
+  }
+  for (const g of groups) {
+    if (!(index.maps || []).some((m) => m.group === g.id)) problems.push(`group "${g.id}" has no maps`);
+  }
+  return problems;
 }
 
 /** Star shapes a kind may pick. */
