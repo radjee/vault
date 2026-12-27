@@ -378,6 +378,23 @@ select {
   padding: 10px 0;
   background: linear-gradient(180deg, var(--bg) 70%, transparent);
 }
+.kinds {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+}
+.kinds .pill {
+  height: 30px;
+  border-color: transparent;
+  background: transparent;
+}
+.kinds .pill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
 .toolbar .spacer {
   flex: 1;
 }
@@ -545,6 +562,18 @@ select {
   border-radius: 50%;
   background: var(--c);
   opacity: 0.85;
+}
+/* A kind can give its stars another shape, so games and books read apart at a glance. */
+.star[data-shape="square"] .glyph,
+.star[data-shape="square"] .glyph::after {
+  border-radius: 3px;
+}
+.star[data-shape="diamond"] .glyph {
+  border-radius: 3px;
+  transform: rotate(45deg) scale(0.86);
+}
+.star[data-shape="diamond"] .glyph::after {
+  border-radius: 1px;
 }
 .star.read .glyph {
   background: var(--c);

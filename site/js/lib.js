@@ -12,13 +12,15 @@ export function parseRoute(hash) {
     mapId,
     trail: params.get("t") || null,
     star: params.get("s") || null,
+    kind: params.get("k") || null,
   };
 }
 
 /** Build a hash from a route; the inverse of parseRoute. */
-export function routeToHash({ mapId, trail, star }) {
+export function routeToHash({ mapId, trail, star, kind }) {
   if (!mapId) return "#/";
   const params = new URLSearchParams();
+  if (kind) params.set("k", kind);
   if (trail) params.set("t", trail);
   if (star) params.set("s", star);
   const q = params.toString();
@@ -54,6 +56,22 @@ export function matchesQuery(item, query) {
 
 function normalise(s) {
   return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+/** Star shapes a kind may pick. */
+export const KIND_SHAPES = ["circle", "diamond", "square"];
+
+/**
+ * The part of a map one kind filter shows: the map itself when no (known) kind is chosen,
+ * otherwise a copy holding only that kind's items. Trails keep only items that are shown.
+ */
+export function viewForKind(map, kindId) {
+  const kind = (map.kinds || []).find((k) => k.id === kindId) || null;
+  if (!kind) return { kind: null, map };
+  const items = map.items.filter((i) => i.kind === kind.id);
+  const ids = new Set(items.map((i) => i.id));
+  const trails = (map.trails || []).map((t) => ({ ...t, items: t.items.filter((id) => ids.has(id)) }));
+  return { kind, map: { ...map, items, trails } };
 }
 
 /** Branch colours go into CSS variables, so only well-formed hex is allowed through. */
@@ -125,6 +143,15 @@ export function validateMap(map) {
   const itemIds = ids(map.items, "item");
   ids(map.trails || [], "trail");
   ids(map.bands, "band");
+  const kindIds = ids(map.kinds || [], "kind");
+  need(!map.kinds || map.kinds.length >= 2, "a map with kinds needs at least two");
+  for (const k of map.kinds || []) {
+    need(k.name, `kind "${k.id}" needs a name`);
+    need(
+      k.shape == null || KIND_SHAPES.includes(k.shape),
+      `kind "${k.id}" shape must be one of ${KIND_SHAPES.join(", ")}`,
+    );
+  }
 
   need(map.theme == null || (typeof map.theme === "object" && !Array.isArray(map.theme)), "theme must be an object");
   const theme = map.theme && typeof map.theme === "object" ? map.theme : {};
@@ -154,6 +181,9 @@ export function validateMap(map) {
     need(Number.isInteger(item.year), `item "${item.id}" needs an integer year`);
     need(branchIds.has(item.branch), `item "${item.id}" has unknown branch "${item.branch}"`);
     need(bandForYear(map.bands, item.year), `item "${item.id}" (${item.year}) falls outside every band`);
+    if (kindIds.size)
+      need(kindIds.has(item.kind), `item "${item.id}" needs a kind (one of ${[...kindIds].join(", ")})`);
+    else need(item.kind == null, `item "${item.id}" has a kind but the map lists no kinds`);
     for (const ref of item.influences || []) {
       need(itemIds.has(ref), `item "${item.id}" is influenced by unknown item "${ref}"`);
     }

@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import {
   parseRoute,
   routeToHash,
@@ -9,17 +10,19 @@ import {
   validateMap,
   themeToStyle,
   safeColor,
+  viewForKind,
 } from "../../site/js/lib.js";
 
 test("routes round-trip", () => {
   for (const r of [
-    { mapId: "languages", trail: null, star: null },
-    { mapId: "languages", trail: "start-here", star: null },
-    { mapId: "languages", trail: "c-family", star: "rust" },
+    { mapId: "languages", trail: null, star: null, kind: null },
+    { mapId: "languages", trail: "start-here", star: null, kind: null },
+    { mapId: "languages", trail: "c-family", star: "rust", kind: null },
+    { mapId: "w40k", trail: "start", star: "x", kind: "book" },
   ]) {
     assert.deepEqual(parseRoute(routeToHash(r)), r);
   }
-  assert.deepEqual(parseRoute(""), { mapId: null, trail: null, star: null });
+  assert.deepEqual(parseRoute(""), { mapId: null, trail: null, star: null, kind: null });
   assert.equal(routeToHash({ mapId: null }), "#/");
   assert.equal(parseRoute("#main"), null, "in-page anchors are not routes");
 });
@@ -110,4 +113,49 @@ test("validateMap reports broken references", () => {
   assert.match(text, /unknown branch "zzz"/);
   assert.match(text, /influenced by unknown item "ghost"/);
   assert.match(text, /trail "t" has unknown item "ghost"/);
+});
+
+const kindsMap = JSON.parse(await readFile(new URL("../fixtures/kinds-test.json", import.meta.url), "utf8"));
+
+test("the kinds test map is valid", () => {
+  assert.deepEqual(validateMap(kindsMap), []);
+});
+
+test("viewForKind keeps one kind's items and trims trails to them", () => {
+  const { kind, map } = viewForKind(kindsMap, "book");
+  assert.equal(kind.id, "book");
+  assert.deepEqual(
+    map.items.map((i) => i.id),
+    ["b1", "b2", "b3"],
+  );
+  assert.deepEqual(map.trails.find((t) => t.id === "mixed").items, ["b1", "b2"]);
+  assert.equal(viewForKind(kindsMap, null).map, kindsMap, "no kind: the map itself");
+  assert.equal(viewForKind(kindsMap, "nope").kind, null, "unknown kind: no filter");
+  assert.equal(kindsMap.items.length, 5, "the original map is not changed");
+});
+
+test("validateMap checks kinds", () => {
+  const bad = structuredClone(kindsMap);
+  bad.items[0].kind = "film";
+  delete bad.items[1].kind;
+  bad.kinds[0].shape = "star";
+  bad.kinds.push({ id: "book", name: "Again" });
+  const text = validateMap(bad).join("\n");
+  assert.match(text, /item "g1" needs a kind/);
+  assert.match(text, /item "g2" needs a kind/);
+  assert.match(text, /kind "game" shape must be one of/);
+  assert.match(text, /duplicate kind id "book"/);
+
+  const nameless = structuredClone(kindsMap);
+  delete nameless.kinds[1].name;
+  assert.match(validateMap(nameless).join(), /kind "book" needs a name/);
+
+  const oneKind = structuredClone(kindsMap);
+  oneKind.kinds = [oneKind.kinds[0]];
+  for (const item of oneKind.items) item.kind = "game";
+  assert.match(validateMap(oneKind).join(), /needs at least two/);
+
+  const noKinds = structuredClone(kindsMap);
+  delete noKinds.kinds;
+  assert.match(validateMap(noKinds).join(), /has a kind but the map lists no kinds/);
 });

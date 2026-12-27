@@ -1,0 +1,28 @@
+{
+  "id": "kinds-test",
+  "title": "Kinds test map",
+  "noun": { "one": "work", "many": "works" },
+  "kinds": [
+    { "id": "game", "name": "Games", "one": "game", "many": "games", "shape": "diamond" },
+    { "id": "book", "name": "Books", "one": "book", "many": "books" }
+  ],
+  "branches": [
+    { "id": "a", "name": "Alpha", "color": "#7fb3ff" },
+    { "id": "b", "name": "Beta", "color": "#ff8a65" }
+  ],
+  "bands": [
+    { "id": "early", "name": "Early", "from": 1980, "to": 1999 },
+    { "id": "late", "name": "Late", "from": 2000, "to": null }
+  ],
+  "items": [
+    { "id": "g1", "title": "Game One", "year": 1985, "branch": "a", "kind": "game" },
+    { "id": "g2", "title": "Game Two", "year": 2005, "branch": "b", "kind": "game", "influences": ["g1"] },
+    { "id": "b1", "title": "Book One", "year": 2001, "branch": "a", "kind": "book", "influences": ["g1"] },
+    { "id": "b2", "title": "Book Two", "year": 2010, "branch": "b", "kind": "book" },
+    { "id": "b3", "title": "Book Three", "year": 2015, "branch": "a", "kind": "book" }
+  ],
+  "trails": [
+    { "id": "mixed", "name": "Mixed trail", "start": true, "items": ["g1", "b1", "g2", "b2"] },
+    { "id": "books-only", "name": "Books only", "items": ["b1", "b3"] }
+  ]
+}
