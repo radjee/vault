@@ -1,0 +1,408 @@
+{
+  "id": "elden-ring-lore",
+  "title": "Elden Ring",
+  "axis": "lore",
+  "companion": "fromsoftware",
+  "badge": "Beta",
+  "noun": {
+    "one": "event",
+    "many": "events"
+  },
+  "relations": {
+    "from": "Follows from",
+    "to": "Leads to"
+  },
+  "readWord": "known",
+  "tickLabel": "I know this part of the story",
+  "intro": "The story of Elden Ring, Shadow of the Erdtree and Nightreign in story order, from Queen Marika on. Each event links to the game that tells it, and stays hidden until you tick that game on the FromSoftware map, or press Show spoilers.",
+  "howTo": "Eras run top to bottom in story order, and a line runs from an event to what it leads to. Open an event to see which game tells it. Hidden events show once you tick that game.",
+  "theme": {
+    "accent": "#d9b45a",
+    "accentInk": "#1a1303",
+    "bg": "#0c0b08",
+    "bg2": "#16140f",
+    "line": "#26231b",
+    "line2": "#383328",
+    "text": "#efe8d6",
+    "muted": "#a8a08a",
+    "faint": "#7f7764",
+    "glowA": "#d9b45a16",
+    "glowB": "#8a7f6f10",
+    "display": "serif",
+    "texture": "none"
+  },
+  "branches": [
+    {
+      "id": "order",
+      "name": "The Ring and its order",
+      "color": "#d9b45a",
+      "description": "The Elden Ring, Marika, and those who keep or remake it."
+    },
+    {
+      "id": "demigods",
+      "name": "The demigods",
+      "color": "#d9785a",
+      "description": "Marika's children and their fights."
+    },
+    {
+      "id": "tarnished",
+      "name": "The Tarnished",
+      "color": "#a9a08f",
+      "description": "The player's journey and companions."
+    },
+    {
+      "id": "night",
+      "name": "The Night",
+      "color": "#7f95d0",
+      "description": "Nightreign's other timeline."
+    }
+  ],
+  "bands": [
+    {
+      "id": "marika",
+      "name": "Before the Shattering",
+      "when": "Before the game"
+    },
+    {
+      "id": "shattering",
+      "name": "The Shattering",
+      "when": "Before the game"
+    },
+    {
+      "id": "night",
+      "name": "The Night",
+      "when": "Another timeline, after the Shattering (Nightreign)"
+    },
+    {
+      "id": "journey",
+      "name": "The Lands Between",
+      "when": "Elden Ring"
+    },
+    {
+      "id": "shadow",
+      "name": "The Land of Shadow",
+      "when": "Shadow of the Erdtree"
+    }
+  ],
+  "items": [
+    {
+      "id": "marika",
+      "title": "Queen Marika and the Elden Ring",
+      "band": "marika",
+      "order": 1,
+      "branch": "order",
+      "blurb": "The immortal Queen Marika ruled the Lands Between as keeper of the Elden Ring, the force of order made real.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ]
+    },
+    {
+      "id": "messmer-exiled",
+      "title": "Messmer in the Land of Shadow",
+      "band": "marika",
+      "order": 2,
+      "branch": "demigods",
+      "blurb": "Marika's son Messmer is left in the Land of Shadow for his malevolent nature, and leads a crusade against the Hornsent there.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "when": "Many years before Shadow of the Erdtree"
+    },
+    {
+      "id": "shattering",
+      "title": "The Shattering",
+      "band": "shattering",
+      "order": 1,
+      "branch": "demigods",
+      "blurb": "Marika shatters the Elden Ring and disappears. Her demigod children war over its pieces, the Great Runes, and the power corrupts them.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["marika"]
+    },
+    {
+      "id": "tarnished-return",
+      "title": "The Tarnished are called back",
+      "band": "shattering",
+      "order": 2,
+      "branch": "tarnished",
+      "blurb": "Exiles of the Lands Between, the Tarnished, are summoned home to mend the Ring and become Elden Lord.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["shattering"]
+    },
+    {
+      "id": "primordial-night",
+      "title": "The Primordial Night",
+      "band": "night",
+      "order": 1,
+      "branch": "night",
+      "blurb": "In another timeline, an endless night falls after the Shattering. Eight Nightlords rule Limveld, and the Roundtable Hold shelters the Nightfarers.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "nightreign"
+        }
+      ],
+      "influences": ["shattering"]
+    },
+    {
+      "id": "nightfarers",
+      "title": "The Nightfarers",
+      "band": "night",
+      "order": 2,
+      "branch": "night",
+      "blurb": "Wylder wakes in the Hold, where the Priestess tells the Nightfarers to defeat the Nightlords and end the Night.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "nightreign"
+        }
+      ],
+      "influences": ["primordial-night"]
+    },
+    {
+      "id": "heolstor",
+      "title": "Heolstor the Night Aspect",
+      "band": "night",
+      "order": 4,
+      "branch": "night",
+      "blurb": "After four Nightlords fall, the first of them shows himself: the Primordial Night given form. Defeating him leads to one of several endings.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "nightreign"
+        }
+      ],
+      "influences": ["nightfarers"]
+    },
+    {
+      "id": "dawn",
+      "title": "Dawn",
+      "band": "night",
+      "order": 5,
+      "branch": "order",
+      "blurb": "In one ending the Night is undone, and the Lands Between return to how they were after the Shattering, ready for Elden Ring.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "nightreign"
+        }
+      ],
+      "influences": ["heolstor"]
+    },
+    {
+      "id": "straghess",
+      "title": "The Dreglord",
+      "band": "night",
+      "order": 3,
+      "branch": "night",
+      "blurb": "Victims of the Night merge into the Dreglord Straghess, and the Nightfarers hunt it down.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "nightreign"
+        }
+      ],
+      "influences": ["primordial-night"],
+      "when": "The Forsaken Hollows"
+    },
+    {
+      "id": "melina",
+      "title": "Melina",
+      "band": "journey",
+      "order": 1,
+      "branch": "tarnished",
+      "blurb": "Melina becomes the Tarnished's Maiden and gives them her steed Torrent, if they will take her to the Erdtree.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["tarnished-return"]
+    },
+    {
+      "id": "roundtable",
+      "title": "The Roundtable Hold",
+      "band": "journey",
+      "order": 2,
+      "branch": "order",
+      "blurb": "The Two Fingers send the Tarnished to gather the Great Runes and bring them to the Erdtree.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["melina"]
+    },
+    {
+      "id": "morgott",
+      "title": "Morgott and the thorns",
+      "band": "journey",
+      "order": 3,
+      "branch": "demigods",
+      "blurb": "Morgott, the demigod guarding the Erdtree, falls. The tree is sealed by a wall of thorns.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["roundtable"]
+    },
+    {
+      "id": "flame-of-ruin",
+      "title": "The Flame of Ruin",
+      "band": "journey",
+      "order": 4,
+      "branch": "tarnished",
+      "blurb": "Melina points to a flame that can burn the thorns away; the Frenzied Flame is the other choice. Either way, the Erdtree burns.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["morgott"]
+    },
+    {
+      "id": "farum-azula",
+      "title": "Farum Azula",
+      "band": "journey",
+      "order": 5,
+      "branch": "demigods",
+      "blurb": "In the ruined city, the Tarnished defeats Maliketh the Black Blade, and his Rune of Death feeds the fire.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["flame-of-ruin"]
+    },
+    {
+      "id": "elden-beast",
+      "title": "Radagon and the Elden Beast",
+      "band": "journey",
+      "order": 6,
+      "branch": "order",
+      "blurb": "Inside the scorched tree: Radagon, Marika's consort, who had been living in her body, and the tree's guardian, the Elden Beast.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["farum-azula"]
+    },
+    {
+      "id": "endings",
+      "title": "The Elden Lord",
+      "band": "journey",
+      "order": 7,
+      "branch": "tarnished",
+      "blurb": "At Marika's shattered body lies what is left of the Ring. Six endings follow, from a new Elden Lord to the Ring destroyed or the Lands Between destroyed.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["elden-beast"]
+    },
+    {
+      "id": "miquella-trail",
+      "title": "Miquella's trail",
+      "band": "shadow",
+      "order": 1,
+      "branch": "demigods",
+      "blurb": "Miquella, said to be taken by Mohg, has left his body and passed into the Land of Shadow. The Tarnished follows through it.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ]
+    },
+    {
+      "id": "followers",
+      "title": "Miquella's followers",
+      "band": "shadow",
+      "order": 2,
+      "branch": "tarnished",
+      "blurb": "Leda, Freyja, Ansbach, Thiollier and others come looking for him too.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["miquella-trail"]
+    },
+    {
+      "id": "messmer-falls",
+      "title": "Messmer falls",
+      "band": "shadow",
+      "order": 3,
+      "branch": "demigods",
+      "blurb": "Thorns lock the Gate of Divinity; the Tarnished kills Messmer to burn them away with his power.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["miquella-trail", "messmer-exiled"]
+    },
+    {
+      "id": "miquella-rite",
+      "title": "Miquella's rite",
+      "band": "shadow",
+      "order": 4,
+      "branch": "demigods",
+      "blurb": "Miquella planned his own abduction, and raised Radahn as his consort. The Tarnished stops his rite to become a god.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "elden-ring"
+        }
+      ],
+      "influences": ["messmer-falls"]
+    }
+  ],
+  "trails": [
+    {
+      "id": "the-ring",
+      "name": "The Elden Ring, from Marika to the end",
+      "description": "The Ring from Marika to the game's endings.",
+      "items": ["marika", "shattering", "tarnished-return", "morgott", "elden-beast", "endings"]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Elden Ring and FromSoftware are trademarks of their owners; this map is not affiliated with or endorsed by them.",
+    "Events come from the Premise, Plot and Story sections of Wikipedia's articles on Elden Ring, Shadow of the Erdtree and Nightreign; blurbs are our own. The articles give no years. Eras follow the story where the articles say so; within an era, events follow the order the articles tell them.",
+    "Nightreign is set in another timeline after the Shattering, so it has an era of its own. One of its endings leads back to the Lands Between as Elden Ring finds them. Shadow of the Erdtree starts once the Tarnished has defeated Radahn and Mohg, partway through Elden Ring; it sits after the base game here. Messmer's exile is only dated \"many years\" before the expansion; it sits before the Shattering as a guess.",
+    "Lines follow the order the articles tell events in; they don't always mean one event caused the next. Shadow of the Erdtree is part of Elden Ring on the FromSoftware map, so ticking Elden Ring also shows the expansion's events."
+  ],
+  "offMap": [
+    {
+      "title": "Fan readings of item descriptions",
+      "note": "much of the lore comes from these; not on the map without a source"
+    }
+  ]
+}

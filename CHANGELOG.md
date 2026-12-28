@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New lore timeline: Elden Ring (20 events: Marika, the Shattering, the Tarnished's journey, Shadow of the Erdtree,
+  and Nightreign's other timeline as its own era).
+- Lore events are joined by lines (an event to what it leads to) in Dark Souls and Elden Ring. Lines and links to a
+  hidden event are grey.
+- Lore events no longer take a score or note.
 - New lore timeline: Dark Souls (20 events in five eras, from the Age of Ancients to the Ringed City), reached from
   the FromSoftware map. A release map can now have several lore timelines, one per game.
 - New map: FromSoftware (30 video games, 2 tabletop games, 3 comics): King's Field and Armored Core, the Souls games, Bloodborne,

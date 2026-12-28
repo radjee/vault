@@ -69,6 +69,14 @@
       "title": "Dark Souls",
       "subtitle": "The story of the three Dark Souls games, in story order.",
       "accent": "#e0913f"
+    },
+    {
+      "id": "elden-ring-lore",
+      "hidden": true,
+      "kicker": "20 events · 1 trail",
+      "title": "Elden Ring",
+      "subtitle": "The story of Elden Ring, its expansion and Nightreign, in story order.",
+      "accent": "#d9b45a"
     }
   ],
   "groups": [
