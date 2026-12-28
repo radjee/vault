@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- FromSoftware's lore together: an **All lore** page shows the Dark Souls and Elden Ring timelines side by side, and
+  where they meet. Two sourced links so far: Nightreign's The Forsaken Hollows brings back Artorias and the Demon
+  Prince from Dark Souls. Each event's card shows its links under "In another game", and a game's card now groups
+  its story under "Its story", with a link to its lore timeline (#14).
 - New lore timeline: Elden Ring (20 events: Marika, the Shattering, the Tarnished's journey, Shadow of the Erdtree,
   and Nightreign's other timeline as its own era).
 - Lore events are joined by lines (an event to what it leads to) in Dark Souls and Elden Ring. Lines and links to a

@@ -21,6 +21,8 @@ import {
   itemWhen,
   bandSpan,
   isSpoiler,
+  crossLinks,
+  crossesFor,
 } from "./lib.js";
 
 const hexOrNull = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : null);
@@ -370,7 +372,10 @@ async function renderMap(route, isCurrent) {
   if (!isCurrent()) return; // a newer navigation started while this one loaded
   // Maps this one links to (the titles that tell its events, its companion timeline), for their titles and ticks.
   const linkedIds = [
-    ...new Set([...map.items.flatMap((i) => (i.toldIn || []).map((t) => t.map)), ...companionIds(map)]),
+    ...new Set([
+      ...map.items.flatMap((i) => [...(i.toldIn || []), ...(i.crosses || [])].map((t) => t.map)),
+      ...companionIds(map),
+    ]),
   ].filter((id) => id && id !== map.id);
   const loadAll = (ids) => Promise.all(ids.map((id) => load(`maps/${encodeURIComponent(id)}.json`).catch(() => null)));
   const linkedMaps = await loadAll(linkedIds);
@@ -386,7 +391,22 @@ async function renderMap(route, isCurrent) {
   const problems = validateMap(map);
   if (problems.length) console.warn(`Map "${map.id}" has data problems:\n- ${problems.join("\n- ")}`);
 
+  // "All lore" is for a release map with two or more lore timelines; anywhere else it's the map itself.
+  const loreCount = isLore(map)
+    ? 0
+    : companionIds(map).filter((id) => {
+        const m = linkedMaps[linkedIds.indexOf(id)];
+        return m && isLore(m);
+      }).length;
+  if (route.view === "lore") {
+    route =
+      loreCount >= 2
+        ? { mapId: route.mapId, view: "lore", trail: null, star: null, kind: null }
+        : { ...route, view: null };
+  }
+
   const sameMap = current && current.map === map;
+  const sameView = sameMap && (current.route.view || null) === (route.view || null);
   const prevStar = current && current.route.star;
   if (!sameMap) {
     const entry = (index.maps || []).find((m) => m.id === map.id);
@@ -407,27 +427,215 @@ async function renderMap(route, isCurrent) {
   current.route = route;
   current.linked = new Map(linkedIds.map((id, n) => [id, linkedMaps[n]]).filter(([, m]) => m));
   current.linkedIds = linkedIds;
-  search.hidden = false;
-  document.title = isLore(map) ? `${map.title} · Lore · Vault` : `${map.title} · Vault`;
+  const overview = route.view === "lore";
+  // The side-by-side page has no stars to search.
+  search.hidden = overview;
+  document.title = overview
+    ? `${map.title} · All lore · Vault`
+    : isLore(map)
+      ? `${map.title} · Lore · Vault`
+      : `${map.title} · Vault`;
 
   // Re-rendering replaces every node, so remember what had focus and put it back.
   const active = document.activeElement;
   let focusKey = active && main.contains(active) ? active.dataset.focus : null;
   if (active && active.closest && active.closest(".panel") && !route.star && prevStar) focusKey = `star:${prevStar}`;
   const scrollY = window.scrollY;
-  main.replaceChildren(buildMapView());
+  if (overview) redrawLinks = () => {};
+  main.replaceChildren(overview ? buildLoreOverview() : buildMapView());
   // On phones the kind switch scrolls sideways: keep the chosen kind in view.
   const kindRow = main.querySelector(".kinds");
   const chosen = kindRow?.querySelector('[aria-pressed="true"]');
   if (kindRow && chosen) kindRow.scrollLeft = chosen.offsetLeft - kindRow.offsetLeft - 8;
   if (focusKey) main.querySelector(`[data-focus="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
-  if (sameMap) window.scrollTo(0, scrollY);
+  if (sameView) window.scrollTo(0, scrollY);
   else window.scrollTo(0, 0);
   if (route.star && route.star !== prevStar) {
     const el = main.querySelector(`[data-id="${CSS.escape(route.star)}"]`);
     if (el && !sameMap) el.scrollIntoView({ block: "center" });
   }
   requestAnimationFrame(() => redrawLinks());
+}
+
+const HIDDEN_GREY = "#888888";
+
+/**
+ * The map's universe: its release map, its lore timelines, the links between them, and which lore
+ * events are still spoilers (told only in titles you haven't ticked).
+ */
+function universe() {
+  const { map, readSet } = current;
+  // Ticks on this map and on the maps it links to decide which lore events are still spoilers.
+  // Every linked map's ticks count, even for a map that failed to load (its ticks are still in this browser).
+  const readByMap = new Map([[map.id, readSet], ...current.linkedIds.map((id) => [id, loadRead(id)])]);
+  const hideSpoilers = (isLore(map) || current.route.view === "lore") && !spoilersShown();
+  const secret = (item) => hideSpoilers && isSpoiler(item, readByMap);
+  const mapById = (id) => (id === map.id ? map : current.linked.get(id)) || null;
+  const releaseMap = isLore(map) ? mapById(companionIds(map)[0]) : map;
+  const loreMaps = releaseMap
+    ? companionIds(releaseMap)
+        .map(mapById)
+        .filter((m) => m && isLore(m))
+    : [];
+  // Every lore timeline we have loaded, for the links between them.
+  const allLore = [...new Set([...loreMaps, ...[map, ...current.linked.values()].filter(isLore)])];
+  const links = crossLinks(allLore);
+  const itemOn = (ref) => mapById(ref.map)?.items.find((i) => i.id === ref.id) || null;
+  return { readByMap, hideSpoilers, secret, mapById, releaseMap, loreMaps, links, itemOn };
+}
+
+/** The switch between a universe's releases, each of its lore timelines, and (with two or more) all of them. */
+function timelineSwitch(releaseMap, loreMaps) {
+  if (!releaseMap || loreMaps.length === 0) return null;
+  const overview = current.route.view === "lore";
+  const pill = (label, hash, pressed) =>
+    h("a", { class: "pill", href: hash, "aria-pressed": String(pressed), "data-focus": `timeline:${label}` }, label);
+  return h(
+    "div",
+    { class: "timeline-switch", role: "group", "aria-label": "Timeline" },
+    pill("Releases", routeToHash({ mapId: releaseMap.id }), current.map === releaseMap && !overview),
+    // One lore map with the universe's own title is just "Lore"; one game's lore says which game.
+    loreMaps.map((m) =>
+      pill(m.title === releaseMap.title ? "Lore" : `${m.title} lore`, routeToHash({ mapId: m.id }), current.map === m),
+    ),
+    loreMaps.length > 1 && pill("All lore", routeToHash({ mapId: releaseMap.id, view: "lore" }), overview),
+  );
+}
+
+/** The "Show spoilers" switch on lore pages. */
+function spoilerButton(hideSpoilers) {
+  return h(
+    "button",
+    {
+      class: "pill",
+      type: "button",
+      "data-focus": "spoilers",
+      "aria-pressed": String(!hideSpoilers),
+      title: "Events told in titles you haven't ticked are hidden until you show spoilers",
+      onclick: () => {
+        setSpoilersShown(hideSpoilers);
+        render();
+      },
+    },
+    "Show spoilers",
+  );
+}
+
+/** A chip for one lore event, linking to it on its timeline. Grey and nameless while it's a spoiler. */
+function eventChip(loreMap, event, secret, { withMap = false } = {}) {
+  const hidden = secret(event);
+  const name = hidden ? "Hidden event" : event.title;
+  return h(
+    "a",
+    {
+      class: "chip",
+      href: routeToHash({ mapId: loreMap.id, star: event.id }),
+      // A hidden event's colour would give away its side.
+      "--c": hidden ? HIDDEN_GREY : safeColor(loreMap.branches.find((b) => b.id === event.branch)?.color),
+      "data-focus": `event:${loreMap.id}/${event.id}`,
+    },
+    h("span", { class: "dot" }),
+    withMap ? `${loreMap.title}: ${name}` : name,
+  );
+}
+
+const HIDDEN_LINK = "Hidden until you have ticked a title that tells each event, or show spoilers.";
+
+/** Every lore timeline of a release map side by side, and the places where they meet. */
+function buildLoreOverview() {
+  const { map } = current;
+  const { secret, hideSpoilers, releaseMap, loreMaps, links, mapById, itemOn } = universe();
+  const shown = links.filter((l) => loreMaps.includes(mapById(l.a.map)) && loreMaps.includes(mapById(l.b.map)));
+  const hero = h(
+    "section",
+    { class: "hero" },
+    h(
+      "div",
+      { class: "crumbs" },
+      h("a", { class: "label", href: "#/", text: "Vault /" }),
+      current.group &&
+        h("a", {
+          class: "label",
+          href: routeToHash({ mapId: null, group: current.group.id }),
+          text: `${current.group.title} /`,
+        }),
+      h("h1", { text: map.title }),
+    ),
+    timelineSwitch(releaseMap, loreMaps),
+    h("p", {
+      class: "intro",
+      text: "Every lore timeline here, side by side. Each one is its own world; below them are the places where one meets another.",
+    }),
+  );
+  const toolbar = h("div", { class: "toolbar" }, spoilerButton(hideSpoilers));
+  const columns = h(
+    "div",
+    { class: "lore-columns" },
+    loreMaps.map((lm) =>
+      h(
+        "section",
+        { class: "lore-column", "aria-label": `${lm.title} lore` },
+        h("h2", {}, h("a", { href: routeToHash({ mapId: lm.id }), text: `${lm.title} lore →` })),
+        h("p", {
+          class: "small",
+          text: `${lm.items.length} events · ${lm.items.filter((e) => !secret(e)).length} you can read`,
+        }),
+        groupByBand(lm)
+          .filter((g) => g.items.length > 0)
+          .map(({ band, items }) =>
+            h(
+              "div",
+              { class: "lore-era" },
+              h(
+                "h3",
+                { class: "label" },
+                band.name,
+                bandSpan(band) && h("span", { class: "years", text: ` · ${bandSpan(band)}` }),
+              ),
+              h(
+                "div",
+                { class: "rels" },
+                items.map((e) => eventChip(lm, e, secret)),
+              ),
+            ),
+          ),
+      ),
+    ),
+  );
+  const meet = h(
+    "section",
+    { class: "meetings", "aria-label": "Where the timelines meet" },
+    h("h2", { text: "Where they meet" }),
+    shown.length
+      ? h(
+          "ul",
+          { class: "crossings" },
+          shown.map((l) => {
+            const a = itemOn(l.a);
+            const b = itemOn(l.b);
+            if (!a || !b) return null;
+            return h(
+              "li",
+              {},
+              h(
+                "div",
+                { class: "rels" },
+                eventChip(mapById(l.a.map), a, secret, { withMap: true }),
+                h("span", { class: "join", "aria-hidden": "true", text: "↔" }),
+                eventChip(mapById(l.b.map), b, secret, { withMap: true }),
+              ),
+              h("p", { class: "small", text: secret(a) || secret(b) ? HIDDEN_LINK : l.why }),
+            );
+          }),
+        )
+      : h("p", { text: "No links between these timelines yet." }),
+  );
+  const about = h(
+    "section",
+    { class: "about" },
+    h("p", {}, h("a", { href: routeToHash({ mapId: map.id }), text: `← ${map.title}: the releases` })),
+  );
+  return h("div", { class: "wrap lore-overview" }, hero, toolbar, columns, meet, about);
 }
 
 function buildMapView() {
@@ -447,18 +655,8 @@ function buildMapView() {
   const noun =
     kind && kind.one ? { one: kind.one, many: kind.many || kind.one } : map.noun || { one: "item", many: "items" };
   const readWord = map.readWord || "read";
-  // Ticks on this map and on the maps it links to decide which lore events are still spoilers.
-  // Every linked map's ticks count, even for a map that failed to load (its ticks are still in this browser).
-  const readByMap = new Map([[fullMap.id, readSet], ...current.linkedIds.map((id) => [id, loadRead(id)])]);
-  const hideSpoilers = isLore(fullMap) && !spoilersShown();
-  const secret = (item) => hideSpoilers && isSpoiler(item, readByMap);
   // The universe's two kinds of timeline: its release map, and its lore maps (one or several).
-  const releaseMap = isLore(fullMap) ? current.linked.get(companionIds(fullMap)[0]) || null : fullMap;
-  const loreMaps = releaseMap
-    ? companionIds(releaseMap)
-        .map((id) => (id === fullMap.id ? fullMap : current.linked.get(id)))
-        .filter((m) => m && isLore(m))
-    : [];
+  const { readByMap, hideSpoilers, secret, releaseMap, loreMaps, links, mapById, itemOn } = universe();
   // A release map's companion that is also a release map gets a plain link.
   const plainCompanions = isLore(fullMap)
     ? []
@@ -508,28 +706,7 @@ function buildMapView() {
       ),
     ),
     // A universe with both timelines: one title, and a switch between its releases and its lore.
-    releaseMap &&
-      loreMaps.length > 0 &&
-      h(
-        "div",
-        { class: "timeline-switch", role: "group", "aria-label": "Timeline" },
-        [
-          ["Releases", releaseMap],
-          // One lore map with the universe's own title is just "Lore"; one game's lore says which game.
-          ...loreMaps.map((m) => [m.title === releaseMap.title ? "Lore" : `${m.title} lore`, m]),
-        ].map(([label, m]) =>
-          h(
-            "a",
-            {
-              class: "pill",
-              href: routeToHash({ mapId: m.id }),
-              "aria-pressed": String(m === fullMap),
-              "data-focus": `timeline:${label}`,
-            },
-            label,
-          ),
-        ),
-      ),
+    timelineSwitch(releaseMap, loreMaps),
     h(
       "div",
       { class: "trail-row", role: "group", "aria-label": "Trail" },
@@ -654,22 +831,7 @@ function buildMapView() {
       "Key",
     ),
     kindSwitch,
-    isLore(fullMap) &&
-      h(
-        "button",
-        {
-          class: "pill",
-          type: "button",
-          "data-focus": "spoilers",
-          "aria-pressed": String(!hideSpoilers),
-          title: "Events told in titles you haven't ticked are hidden until you show spoilers",
-          onclick: () => {
-            setSpoilersShown(hideSpoilers);
-            render();
-          },
-        },
-        "Show spoilers",
-      ),
+    isLore(fullMap) && spoilerButton(hideSpoilers),
     h("span", { class: "spacer" }),
     h(
       "select",
@@ -739,7 +901,7 @@ function buildMapView() {
                 "data-focus": `star:${item.id}`,
                 "data-shape": itemKind?.shape || null,
                 // A hidden event's colour would give away its side, so it's grey until revealed.
-                "--c": isSecret ? "#888888" : safeColor(branch?.color),
+                "--c": isSecret ? HIDDEN_GREY : safeColor(branch?.color),
                 "aria-current": String(selected === item),
                 "aria-label": (isSecret
                   ? ["Hidden event", "told in a title you haven't ticked"]
@@ -780,7 +942,19 @@ function buildMapView() {
   );
 
   /* panel */
-  const panel = buildPanel(selected, { byId, branchById, groups, noun, readWord, secret, readByMap, loreMaps });
+  const panel = buildPanel(selected, {
+    byId,
+    branchById,
+    groups,
+    noun,
+    readWord,
+    secret,
+    readByMap,
+    loreMaps,
+    links,
+    mapById,
+    itemOn,
+  });
 
   /* about */
   const about =
@@ -808,7 +982,10 @@ function buildMapView() {
   return h("div", { class: "wrap" }, hero, toolbar, key, h("div", { class: "layout" }, field, panel), about);
 }
 
-function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, readByMap, loreMaps }) {
+function buildPanel(
+  item,
+  { byId, branchById, groups, noun, readWord, secret, readByMap, loreMaps, links, mapById, itemOn },
+) {
   const { map, readSet } = current;
   if (!item) {
     return h(
@@ -868,7 +1045,7 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
     // A spoiler: say where it's told, and nothing about what happens.
     return h(
       "aside",
-      { class: "panel open spoiler", "aria-label": "Hidden event details", "--c": "#888888" },
+      { class: "panel open spoiler", "aria-label": "Hidden event details", "--c": HIDDEN_GREY },
       h(
         "div",
         { class: "panel-head" },
@@ -890,29 +1067,64 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
       ),
     );
   }
-  // On a release map: the lore events this title tells, once you've ticked it (or show spoilers).
-  const events = isLore(map)
+  // On a release map: the story this title tells, by lore timeline, once you've ticked it (or show spoilers).
+  const stories = isLore(map)
     ? []
-    : loreMaps.flatMap((lm) =>
-        lm.items
-          .filter((e) => (e.toldIn || []).some((t) => t.map === map.id && t.id === item.id))
-          .map((e) => [lm.id, e.id]),
-      );
+    : loreMaps
+        .map((lm) => [
+          lm,
+          // In the timeline's own order, era by era.
+          groupByBand(lm)
+            .flatMap((g) => g.items)
+            .filter((e) => (e.toldIn || []).some((t) => t.map === map.id && t.id === item.id)),
+        ])
+        .filter(([, events]) => events.length > 0);
+  const eventCount = stories.reduce((n, [, events]) => n + events.length, 0);
+  // "the lore timeline" for a universe with one, or the games' lore by name ("Dark Souls lore").
+  const loreName = (lm) => (lm.title === map.title ? "the lore timeline" : `${lm.title} lore`);
+  const where = stories.map(([lm]) => loreName(lm)).join(" and ");
   const eventsSection =
-    events.length > 0 &&
+    eventCount > 0 &&
     (readSet.has(item.id) || spoilersShown()
       ? [
-          h("h3", { class: "label", text: "In the lore timeline" }),
-          h(
-            "div",
-            { class: "rels" },
-            events.map(([lmId, eId]) => crossChip(lmId, eId)),
+          h("h3", { class: "label", text: "Its story" }),
+          ...stories.map(([lm, events]) =>
+            h(
+              "div",
+              { class: "story" },
+              h("a", { class: "story-link", href: routeToHash({ mapId: lm.id }), text: `Open ${loreName(lm)} →` }),
+              h(
+                "div",
+                { class: "rels" },
+                events.map((e) => eventChip(lm, e, () => false)),
+              ),
+            ),
           ),
         ]
       : h("p", {
           class: "small",
-          text: `It tells ${events.length === 1 ? "an event" : `${events.length} events`} on the lore timeline; tick it to see ${events.length === 1 ? "it" : "them"}.`,
+          text: `It tells ${eventCount === 1 ? "an event" : `${eventCount} events`} ${where.startsWith("the ") ? "on" : "in"} ${where}; tick it to see ${eventCount === 1 ? "it" : "them"}.`,
         }));
+  // On a lore event: the events in other games it meets (a character who comes back, say).
+  const crossing = isLore(map) ? crossesFor(links, map.id, item.id) : [];
+  const crossSection = crossing.length > 0 && [
+    h("h3", { class: "label", text: "In another game" }),
+    h(
+      "ul",
+      { class: "crossings" },
+      crossing.map(({ other, why }) => {
+        const otherMap = mapById(other.map);
+        const it = itemOn(other);
+        if (!otherMap || !it) return null;
+        return h(
+          "li",
+          {},
+          h("div", { class: "rels" }, eventChip(otherMap, it, secret, { withMap: true })),
+          h("p", { class: "small", text: secret(it) ? HIDDEN_LINK : why }),
+        );
+      }),
+    ),
+  ];
   const isRead = readSet.has(item.id);
   const ledTo = map.items.filter((other) => (other.influences || []).includes(item.id));
   const rel = (list) =>
@@ -930,7 +1142,7 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
               kind: current.route.kind && other.kind !== current.route.kind ? null : current.route.kind,
             }),
             // A hidden event's colour would give away its side.
-            "--c": secret(other) ? "#888888" : safeColor(branchById.get(other.branch)?.color),
+            "--c": secret(other) ? HIDDEN_GREY : safeColor(branchById.get(other.branch)?.color),
           },
           h("span", { class: "dot" }),
           secret(other) ? "Hidden event" : other.title,
@@ -1007,6 +1219,7 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
         ],
       toldIn,
       eventsSection,
+      crossSection,
       influences.length > 0 && [h("h3", { class: "label", text: map.relations?.from || "Came from" }), rel(influences)],
       ledTo.length > 0 && [h("h3", { class: "label", text: map.relations?.to || "Led to" }), rel(ledTo)],
       item.links &&

@@ -218,7 +218,19 @@
         }
       ],
       "influences": ["primordial-night"],
-      "when": "The Forsaken Hollows"
+      "when": "The Forsaken Hollows",
+      "crosses": [
+        {
+          "map": "dark-souls-lore",
+          "id": "oolacile",
+          "why": "Knight Artorias, who fell to the Abyss in Oolacile, comes back as a night boss in Nightreign's The Forsaken Hollows."
+        },
+        {
+          "map": "dark-souls-lore",
+          "id": "ringed-city",
+          "why": "The Demon Prince, fought in the ruins on the way to the Ringed City, comes back as a night boss in The Forsaken Hollows."
+        }
+      ]
     },
     {
       "id": "melina",
@@ -397,7 +409,8 @@
     "An unofficial fan guide. Elden Ring and FromSoftware are trademarks of their owners; this map is not affiliated with or endorsed by them.",
     "Events come from the Premise, Plot and Story sections of Wikipedia's articles on Elden Ring, Shadow of the Erdtree and Nightreign; blurbs are our own. The articles give no years. Eras follow the story where the articles say so; within an era, events follow the order the articles tell them.",
     "Nightreign is set in another timeline after the Shattering, so it has an era of its own. One of its endings leads back to the Lands Between as Elden Ring finds them. Shadow of the Erdtree starts once the Tarnished has defeated Radahn and Mohg, partway through Elden Ring; it sits after the base game here. Messmer's exile is only dated \"many years\" before the expansion; it sits before the Shattering as a guess.",
-    "Lines follow the order the articles tell events in; they don't always mean one event caused the next. Shadow of the Erdtree is part of Elden Ring on the FromSoftware map, so ticking Elden Ring also shows the expansion's events."
+    "Lines follow the order the articles tell events in; they don't always mean one event caused the next. Shadow of the Erdtree is part of Elden Ring on the FromSoftware map, so ticking Elden Ring also shows the expansion's events.",
+    "Elden Ring's world is not Dark Souls'. The only link the sources we used name: Nightreign's The Forsaken Hollows brings back two Dark Souls bosses, Artorias and the Demon Prince, as night bosses. Wikipedia's articles on Nightreign, Dark Souls and The Ringed City are the source; how they come to be there isn't something this map claims to know."
   ],
   "offMap": [
     {
