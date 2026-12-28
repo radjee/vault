@@ -304,7 +304,6 @@ test("the FromSoftware map splits into games and books, and a game lists its exp
     "Games32",
     "Books & comics3",
   ]);
-  await expect(page.getByRole("group", { name: "Timeline" })).toHaveCount(0);
   await page.goto("./#/fromsoftware?s=ds3");
   await expect(page.locator(".panel")).toContainText("The Ringed City");
   await page.goto("./#/fromsoftware?t=lineage");
@@ -634,5 +633,68 @@ test.describe("lore maps (Warhammer 40,000)", () => {
     await page.getByRole("button", { name: /I have played or read this/ }).click();
     await page.goto("./#/warhammer-40k-lore?s=calth");
     await expect(page.locator(".panel").getByRole("link", { name: "Know No Fear (ticked)" })).toBeVisible();
+  });
+});
+
+test.describe("a game's lore inside a bigger map (Dark Souls)", () => {
+  test("the FromSoftware map switches to the Dark Souls lore, which leads back", async ({ page }) => {
+    await page.goto("./#/fromsoftware");
+    const sw = page.getByRole("group", { name: "Timeline" });
+    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore"]);
+    await expect(sw.getByRole("link", { name: "Releases" })).toHaveAttribute("aria-pressed", "true");
+    await sw.getByRole("link", { name: "Dark Souls lore" }).click();
+    await expect(page).toHaveURL(/#\/dark-souls-lore$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dark Souls");
+    await expect(page.locator(".crumbs a")).toHaveText(["Vault /", "FromSoftware /"]);
+    await expect(sw.getByRole("link", { name: "Dark Souls lore" })).toHaveAttribute("aria-pressed", "true");
+    await sw.getByRole("link", { name: "Releases" }).click();
+    await expect(page).toHaveURL(/#\/fromsoftware$/);
+  });
+
+  test("the lore has no card of its own on the index", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator('.card[href="#/dark-souls-lore"]')).toHaveCount(0);
+    await expect(page.locator('.card[href="#/fromsoftware"]')).toHaveCount(1);
+  });
+
+  test("ticking Dark Souls III reveals its events, and only those", async ({ page }) => {
+    await page.goto("./#/dark-souls-lore");
+    await expect(page.locator('.star[data-id="ringed-city"] .title')).toHaveText("Hidden event");
+    await page.goto("./#/fromsoftware?s=ds3");
+    await expect(page.getByText("It tells 5 events on the lore timeline; tick it to see them.")).toBeVisible();
+    await page.getByRole("button", { name: /I have played or read this/ }).click();
+    await page.locator(".panel").getByRole("link", { name: "The Ringed City" }).click();
+    await expect(page).toHaveURL(/#\/dark-souls-lore\?s=ringed-city$/);
+    await expect(page.getByRole("heading", { level: 2, name: "The Ringed City" })).toBeVisible();
+    await expect(page.locator('.star[data-id="kiln-ds1"] .title')).toHaveText("Hidden event");
+  });
+});
+
+test.describe("a map with two lore timelines (fixture)", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/maps/second-lore.json", (route) => route.fulfill({ path: "tests/fixtures/second-lore.json" }));
+    await page.route("**/maps/fromsoftware.json", async (route) => {
+      const map = await (await route.fetch()).json();
+      map.companion = ["dark-souls-lore", "second-lore"];
+      await route.fulfill({ json: map });
+    });
+  });
+
+  test("each lore page lists every lore timeline in its switch", async ({ page }) => {
+    await page.goto("./#/second-lore");
+    const sw = page.getByRole("group", { name: "Timeline" });
+    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Second game lore"]);
+    await expect(sw.getByRole("link", { name: "Second game lore" })).toHaveAttribute("aria-pressed", "true");
+    await sw.getByRole("link", { name: "Dark Souls lore" }).click();
+    await expect(page).toHaveURL(/#\/dark-souls-lore$/);
+    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Second game lore"]);
+  });
+
+  test("a game's card lists its events from every lore timeline", async ({ page }) => {
+    await page.goto("./#/fromsoftware?s=ds3");
+    await expect(page.getByText("It tells 6 events on the lore timeline; tick it to see them.")).toBeVisible();
+    await page.getByRole("button", { name: /I have played or read this/ }).click();
+    await expect(page.locator(".panel").getByRole("link", { name: "A fixture event" })).toBeVisible();
+    await expect(page.locator(".panel").getByRole("link", { name: "The Ringed City" })).toBeVisible();
   });
 });

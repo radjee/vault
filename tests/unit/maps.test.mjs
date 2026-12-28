@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { validateMap, validateIndex } from "../../site/js/lib.js";
+import { validateMap, validateIndex, companionIds } from "../../site/js/lib.js";
 
 const dir = new URL("../../site/maps/", import.meta.url);
 const index = JSON.parse(await readFile(new URL("index.json", dir), "utf8"));
@@ -41,10 +41,12 @@ test("links between maps point at maps and items that exist", async () => {
   }
   const problems = [];
   for (const map of maps.values()) {
-    if (map.companion) {
-      const other = maps.get(map.companion);
-      if (!other) problems.push(`${map.id}: companion "${map.companion}" is not a map`);
-      else if (other.companion !== map.id) problems.push(`${map.id}: "${other.id}" doesn't name it as its companion`);
+    for (const id of companionIds(map)) {
+      const other = maps.get(id);
+      if (!other) problems.push(`${map.id}: companion "${id}" is not a map`);
+      else if (!companionIds(other).includes(map.id)) {
+        problems.push(`${map.id}: "${other.id}" doesn't name it as its companion`);
+      }
     }
     for (const item of map.items) {
       for (const t of item.toldIn || []) {

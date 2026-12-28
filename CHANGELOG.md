@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New lore timeline: Dark Souls (20 events in five eras, from the Age of Ancients to the Ringed City), reached from
+  the FromSoftware map. A release map can now have several lore timelines, one per game.
 - New map: FromSoftware (30 video games, 2 tabletop games, 3 comics): King's Field and Armored Core, the Souls games, Bloodborne,
   Sekiro and Elden Ring with their expansions, other games, and the comics and tabletop games. The first step of #14.
 - A universe with a lore timeline keeps one title, with a Releases / Lore switch under it; the lore timeline no

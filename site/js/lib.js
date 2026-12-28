@@ -40,6 +40,9 @@ export function bandForYear(bands, year) {
  */
 /** A lore map runs on in-world eras (bands by id, items by `order`) instead of release years. */
 export const isLore = (map) => map.axis === "lore";
+// A map's companions: one id, or (for a release map with several lore timelines) a list of ids.
+export const companionIds = (map) =>
+  Array.isArray(map.companion) ? map.companion : map.companion == null ? [] : [map.companion];
 
 /** When an item happens, for display: an in-world label ("M31") or its release year. */
 export const itemWhen = (item) => item.when ?? item.year ?? null;
@@ -197,8 +200,13 @@ export function validateMap(map) {
   if (problems.length) return problems;
   need(map.axis == null || map.axis === "release" || map.axis === "lore", 'map.axis must be "release" or "lore"');
   need(
-    map.companion == null || (typeof map.companion === "string" && /^[a-z0-9-]+$/.test(map.companion)),
-    "map.companion must be another map's id",
+    map.companion == null ||
+      (typeof map.companion === "string" && /^[a-z0-9-]+$/.test(map.companion)) ||
+      (!lore &&
+        Array.isArray(map.companion) &&
+        map.companion.length > 0 &&
+        map.companion.every((c) => typeof c === "string" && /^[a-z0-9-]+$/.test(c))),
+    "map.companion must be another map's id (a release map may list several)",
   );
 
   const ids = (list, what) => {
