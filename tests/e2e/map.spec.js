@@ -640,7 +640,7 @@ test.describe("a game's lore inside a bigger map (Dark Souls)", () => {
   test("the FromSoftware map switches to the Dark Souls lore, which leads back", async ({ page }) => {
     await page.goto("./#/fromsoftware");
     const sw = page.getByRole("group", { name: "Timeline" });
-    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore"]);
+    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Elden Ring lore"]);
     await expect(sw.getByRole("link", { name: "Releases" })).toHaveAttribute("aria-pressed", "true");
     await sw.getByRole("link", { name: "Dark Souls lore" }).click();
     await expect(page).toHaveURL(/#\/dark-souls-lore$/);
@@ -696,5 +696,81 @@ test.describe("a map with two lore timelines (fixture)", () => {
     await page.getByRole("button", { name: /I have played or read this/ }).click();
     await expect(page.locator(".panel").getByRole("link", { name: "A fixture event" })).toBeVisible();
     await expect(page.locator(".panel").getByRole("link", { name: "The Ringed City" })).toBeVisible();
+  });
+});
+
+test.describe("the Elden Ring lore", () => {
+  test("is reached from the FromSoftware map, with Nightreign's timeline as its own era", async ({ page }) => {
+    await page.goto("./#/fromsoftware");
+    await page.getByRole("group", { name: "Timeline" }).getByRole("link", { name: "Elden Ring lore" }).click();
+    await expect(page).toHaveURL(/#\/elden-ring-lore$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Elden Ring");
+    await expect(page.locator(".band h2")).toHaveText([
+      "Before the Shattering",
+      "The Shattering",
+      "The Night",
+      "The Lands Between",
+      "The Land of Shadow",
+    ]);
+    await expect(page.locator(".band .years").nth(2)).toHaveText("Another timeline, after the Shattering (Nightreign)");
+  });
+
+  test("ticking Nightreign reveals only its events", async ({ page }) => {
+    await page.goto("./#/fromsoftware?s=nightreign");
+    await expect(page.getByText("It tells 5 events on the lore timeline; tick it to see them.")).toBeVisible();
+    await page.getByRole("button", { name: /I have played or read this/ }).click();
+    await page.locator(".panel").getByRole("link", { name: "Dawn" }).click();
+    await expect(page).toHaveURL(/#\/elden-ring-lore\?s=dawn$/);
+    await expect(page.getByRole("heading", { level: 2, name: "Dawn" })).toBeVisible();
+    await expect(page.locator('.star[data-id="shattering"] .title')).toHaveText("Hidden event");
+  });
+});
+
+test.describe("lore events: lines, and no scores", () => {
+  test("a lore event's card has no score or note, and shows what it leads to", async ({ page }) => {
+    await page.goto("./#/fromsoftware?s=elden-ring");
+    await page.getByRole("button", { name: /I have played or read this/ }).click();
+    await page.goto("./#/elden-ring-lore?s=shattering");
+    const panel = page.locator(".panel");
+    await expect(panel.getByRole("heading", { level: 2, name: "The Shattering" })).toBeVisible();
+    await expect(panel.getByText("Your score")).toHaveCount(0);
+    await expect(panel.getByRole("textbox", { name: "Your note" })).toHaveCount(0);
+    await expect(panel.getByRole("link", { name: "The Tarnished are called back" })).toBeVisible();
+    // Nightreign isn't ticked: the event it leads to is hidden, and grey
+    const hidden = panel.locator(".chip", { hasText: "Hidden event" });
+    await expect(hidden).toHaveAttribute("style", /--c: #888888/);
+    await expect(page.locator(".links path").first()).toBeAttached();
+  });
+
+  test("a score stored for a lore event (from before, or a backup) shows no badge", async ({ page }) => {
+    await page.goto("./");
+    await page.evaluate(() =>
+      localStorage.setItem("vault:v1:elden-ring-lore:ratings", JSON.stringify({ marika: { score: 4 } })),
+    );
+    await page.goto("./#/elden-ring-lore");
+    await expect(page.locator('.star[data-id="marika"]')).toBeVisible();
+    await expect(page.locator(".star .score")).toHaveCount(0);
+    await expect(page.locator('.star[data-id="marika"]')).not.toHaveAttribute("aria-label", /score/);
+  });
+
+  test("lines touching a hidden event are grey", async ({ page }) => {
+    await page.goto("./#/elden-ring-lore");
+    await expect(page.locator(".star.spoiler").first()).toBeVisible();
+    const colours = await page
+      .locator(".links path")
+      .evaluateAll((ps) => [...new Set(ps.map((p) => p.style.getPropertyValue("--c")))]);
+    expect(colours.length).toBeGreaterThan(0);
+    expect(colours).toEqual(["#888888"]);
+  });
+
+  test("the lore map's guide speaks of events and ticks only", async ({ page }) => {
+    await page.goto("./#/elden-ring-lore");
+    await expect(page.locator(".panel")).toContainText("A ✦ marks an event whose place");
+    await expect(page.locator(".panel")).toContainText("Your ticks are kept in this browser only.");
+  });
+
+  test("release maps keep their scores", async ({ page }) => {
+    await page.goto("./#/fromsoftware?s=elden-ring");
+    await expect(page.locator(".panel").getByText("Your score")).toBeVisible();
   });
 });

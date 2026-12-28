@@ -8,10 +8,14 @@
     "one": "event",
     "many": "events"
   },
+  "relations": {
+    "from": "Follows from",
+    "to": "Leads to"
+  },
   "readWord": "known",
   "tickLabel": "I know this part of the story",
   "intro": "The story of the three Dark Souls games in story order, from the Age of Ancients on. Each event links to the game that tells it, and stays hidden until you tick that game on the FromSoftware map, or press Show spoilers.",
-  "howTo": "Eras run top to bottom in story order. Open an event to see which game tells it. Hidden events show once you tick that game.",
+  "howTo": "Eras run top to bottom in story order, and a line runs from an event to what it leads to. Open an event to see which game tells it. Hidden events show once you tick that game.",
   "theme": {
     "accent": "#e0913f",
     "accentInk": "#170b02",
@@ -107,7 +111,8 @@
           "map": "fromsoftware",
           "id": "ds1"
         }
-      ]
+      ],
+      "influences": ["age-of-ancients"]
     },
     {
       "id": "lord-souls",
@@ -121,7 +126,8 @@
           "map": "fromsoftware",
           "id": "ds1"
         }
-      ]
+      ],
+      "influences": ["first-flame"]
     },
     {
       "id": "war-on-dragons",
@@ -135,7 +141,8 @@
           "map": "fromsoftware",
           "id": "ds1"
         }
-      ]
+      ],
+      "influences": ["lord-souls"]
     },
     {
       "id": "gwyn-links",
@@ -149,7 +156,8 @@
           "map": "fromsoftware",
           "id": "ds1"
         }
-      ]
+      ],
+      "influences": ["war-on-dragons"]
     },
     {
       "id": "oolacile",
@@ -192,7 +200,8 @@
           "map": "fromsoftware",
           "id": "ds1"
         }
-      ]
+      ],
+      "influences": ["darksign"]
     },
     {
       "id": "anor-londo",
@@ -206,7 +215,8 @@
           "map": "fromsoftware",
           "id": "ds1"
         }
-      ]
+      ],
+      "influences": ["bells"]
     },
     {
       "id": "kiln-ds1",
@@ -220,7 +230,8 @@
           "map": "fromsoftware",
           "id": "ds1"
         }
-      ]
+      ],
+      "influences": ["anor-londo", "gwyn-links"]
     },
     {
       "id": "giants",
@@ -249,7 +260,8 @@
           "map": "fromsoftware",
           "id": "ds2"
         }
-      ]
+      ],
+      "influences": ["giants"]
     },
     {
       "id": "lost-crowns",
@@ -278,7 +290,8 @@
           "map": "fromsoftware",
           "id": "ds2"
         }
-      ]
+      ],
+      "influences": ["seek-the-king", "giants", "oolacile"]
     },
     {
       "id": "aldia",
@@ -293,6 +306,7 @@
           "id": "ds2-sotfs"
         }
       ],
+      "influences": ["throne-of-want"],
       "when": "Scholar of the First Sin"
     },
     {
@@ -321,7 +335,8 @@
           "map": "fromsoftware",
           "id": "ds3"
         }
-      ]
+      ],
+      "influences": ["lords-of-cinder"]
     },
     {
       "id": "soul-of-cinder",
@@ -335,7 +350,8 @@
           "map": "fromsoftware",
           "id": "ds3"
         }
-      ]
+      ],
+      "influences": ["ashen-one"]
     },
     {
       "id": "ariandel",
@@ -365,6 +381,7 @@
           "id": "ds3"
         }
       ],
+      "influences": ["ariandel"],
       "when": "The Ringed City"
     }
   ],
@@ -378,7 +395,7 @@
   ],
   "about": [
     "An unofficial fan guide. Dark Souls and FromSoftware are trademarks of their owners; this map is not affiliated with or endorsed by them.",
-    "Events come from the Setting and Plot sections of Wikipedia's articles on each game; blurbs are our own. The games leave much open, and the gaps between them are never given in years: eras follow the games, and events within an era follow the order the articles tell them. An expansion's events sit with its game, except Artorias of the Abyss, which the article sends into the past; where it falls against Gwyn's sacrifice isn't said."
+    "Events come from the Setting and Plot sections of Wikipedia's articles on each game; blurbs are our own. The games leave much open, and the gaps between them are never given in years: eras follow the games, and events within an era follow the order the articles tell them. An expansion's events sit with its game, except Artorias of the Abyss, which the article sends into the past; where it falls against Gwyn's sacrifice isn't said. Lines follow the order the articles tell events in; they don't always mean one event caused the next."
   ],
   "offMap": [
     {

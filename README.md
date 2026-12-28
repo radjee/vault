@@ -16,8 +16,8 @@ scanlines) and **Arkham Horror: The Card Game** (every box, campaign and investi
 built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** group holds three more:
 **Warhammer 40,000** and **Age of Sigmar**, each split into games and books; 40k also has a lore timeline,
 reached with its Releases / Lore switch. **World of Warcraft** covers the strategy games, every expansion and the novels. **FromSoftware** covers King's Field and
-Armored Core, the Souls games, Bloodborne, Sekiro and Elden Ring with their expansions, and the comics and tabletop games, with a
-lore timeline for Dark Souls.
+Armored Core, the Souls games, Bloodborne, Sekiro and Elden Ring with their expansions, and the comics and tabletop games, with lore
+timelines for Dark Souls and Elden Ring.
 
 ## Run it
 
@@ -53,6 +53,8 @@ A lore map is a universe's in-world history instead of its release history. Set 
 - A release map can have several lore timelines, one per game: list them, `companion: ["<loreId>", …]`, and give each
   lore map `companion: "<releaseId>"` and its game's title. The switch then reads **Releases / Dark Souls lore / …**,
   and the lore page's breadcrumb leads back to the release map.
+- Lore events can have `influences` too: a line from an event to what it leads to. A line touching a hidden event is
+  grey. Lore events take no score or note; ticks still work.
 
 Spoilers: an event with `toldIn` stays hidden (grey, titled "Hidden event", not found by search) until you tick one of
 the titles that tell it, or press **Show spoilers** (remembered in `vault:v1:spoilers`). `npm test` checks that every

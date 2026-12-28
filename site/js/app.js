@@ -720,7 +720,8 @@ function buildMapView() {
             const order = trailOrder.get(item.id);
             const itemKind = kindById.get(item.kind);
             const isRead = readSet.has(item.id);
-            const score = current.ratings[item.id]?.score;
+            // Lore events are story, not titles: they take no score.
+            const score = isLore(fullMap) ? null : current.ratings[item.id]?.score;
             return h(
               "button",
               {
@@ -802,7 +803,7 @@ function buildMapView() {
     );
 
   /* links between stars, drawn after layout */
-  redrawLinks = () => drawLinks(linkLayer, field, { byId, selected, trail, branchById });
+  redrawLinks = () => drawLinks(linkLayer, field, { byId, selected, trail, branchById, secret });
 
   return h("div", { class: "wrap" }, hero, toolbar, key, h("div", { class: "layout" }, field, panel), about);
 }
@@ -827,11 +828,11 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
         }),
         h("p", {
           class: "small",
-          text: `A ✦ marks a ${noun.one} whose place on the map is argued; its card says why.`,
+          text: `A ✦ marks ${/^[aeiou]/i.test(noun.one) ? "an" : "a"} ${noun.one} whose place on the map is argued; its card says why.`,
         }),
         h("p", {
           class: "small",
-          text: "Your ticks, scores and notes are kept in this browser only. Save them to a file from the Vault's front page.",
+          text: `Your ${isLore(map) ? "ticks are" : "ticks, scores and notes are"} kept in this browser only. Save them to a file from the Vault's front page.`,
         }),
       ),
     );
@@ -928,7 +929,8 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
               star: other.id,
               kind: current.route.kind && other.kind !== current.route.kind ? null : current.route.kind,
             }),
-            "--c": safeColor(branchById.get(other.branch)?.color),
+            // A hidden event's colour would give away its side.
+            "--c": secret(other) ? "#888888" : safeColor(branchById.get(other.branch)?.color),
           },
           h("span", { class: "dot" }),
           secret(other) ? "Hidden event" : other.title,
@@ -988,7 +990,7 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
         h("span", { class: "box", text: isRead ? "✓" : "" }),
         isRead ? `Marked as ${readWord}` : map.tickLabel || `Mark as ${readWord}`,
       ),
-      buildRating(item),
+      !isLore(map) && buildRating(item),
       item.parts &&
         item.parts.length > 0 && [
           h("h3", {
@@ -1088,7 +1090,7 @@ function kindName(item) {
 }
 
 /* ---------- constellation lines ---------- */
-function drawLinks(layer, field, { byId, selected, trail, branchById }) {
+function drawLinks(layer, field, { byId, selected, trail, branchById, secret = () => false }) {
   if (!layer.isConnected) return;
   const box = field.getBoundingClientRect();
   layer.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
@@ -1111,9 +1113,11 @@ function drawLinks(layer, field, { byId, selected, trail, branchById }) {
       const from = centre(fromId);
       if (!from) continue;
       const hot = selected && (selected.id === item.id || selected.id === fromId);
-      const colour = branchById.get(
-        hot && selected.id === fromId ? item.branch : (byId.get(fromId) || item).branch,
-      )?.color;
+      // A line touching a hidden event is grey, so it can't give away that event's side.
+      const hidden = secret(item) || (byId.get(fromId) && secret(byId.get(fromId)));
+      const colour = hidden
+        ? "#888888"
+        : branchById.get(hot && selected.id === fromId ? item.branch : (byId.get(fromId) || item).branch)?.color;
       const path = svg("path", { d: curve(from, to), class: hot ? "hot" : "" });
       if (colour) path.style.setProperty("--c", safeColor(colour));
       layer.append(path);
