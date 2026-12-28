@@ -12,6 +12,12 @@ import {
   safeColor,
   viewForKind,
   validateIndex,
+  cleanRatings,
+  withRating,
+  makeBackup,
+  readBackup,
+  mergeProgress,
+  MAX_NOTE,
 } from "../../site/js/lib.js";
 
 test("routes round-trip", () => {
@@ -220,4 +226,76 @@ test("validateIndex checks groups", () => {
   assert.match(text, /map "a" is in unknown group "nope"/);
   assert.match(text, /duplicate map id "a"/);
   assert.match(text, /group "empty" has no maps/);
+});
+
+test("cleanRatings keeps valid scores and notes only", () => {
+  assert.deepEqual(
+    cleanRatings({
+      a: { score: 4 },
+      b: { note: "great" },
+      c: { score: 5, note: "both" },
+      d: { score: 0 },
+      e: { score: 6 },
+      f: { score: 2.5 },
+      g: { score: "3" },
+      h: { note: "   " },
+      "Bad Id": { score: 3 },
+      i: null,
+    }),
+    { a: { score: 4 }, b: { note: "great" }, c: { score: 5, note: "both" } },
+  );
+  assert.deepEqual(cleanRatings(JSON.parse('{"__proto__": {"score": 3}}')), {});
+  assert.deepEqual(cleanRatings(null), {});
+  assert.deepEqual(cleanRatings([{ score: 3 }]), {});
+  assert.equal(cleanRatings({ a: { note: "x".repeat(MAX_NOTE + 50) } }).a.note.length, MAX_NOTE);
+  // an emoji across the limit is dropped whole, not cut in half
+  const cutNote = cleanRatings({ a: { note: "x".repeat(MAX_NOTE - 1) + "😀" } }).a.note;
+  assert.equal(cutNote, "x".repeat(MAX_NOTE - 1));
+  assert.ok(cutNote.isWellFormed());
+});
+
+test("withRating sets, changes and clears one title", () => {
+  let r = withRating({}, "a", { score: 3 });
+  assert.deepEqual(r, { a: { score: 3 } });
+  r = withRating(r, "a", { note: "fun" });
+  assert.deepEqual(r, { a: { score: 3, note: "fun" } });
+  r = withRating(r, "a", { score: null });
+  assert.deepEqual(r, { a: { note: "fun" } });
+  const before = r;
+  r = withRating(r, "a", { note: "" });
+  assert.deepEqual(r, {});
+  assert.deepEqual(before, { a: { note: "fun" } }, "the input is not changed");
+});
+
+test("readBackup reads a backup and rejects anything else", () => {
+  const file = JSON.stringify(
+    makeBackup(
+      {
+        languages: { read: ["c", "c", "Bad"], ratings: { c: { score: 5 }, x: { score: 9 } } },
+        "Bad Map": { read: ["c"] },
+        empty: { read: [], ratings: {} },
+      },
+      "2026-12-28",
+    ),
+  );
+  assert.deepEqual(readBackup(file), { languages: { read: ["c"], ratings: { c: { score: 5 } } } });
+  assert.throws(() => readBackup("not json"), /valid JSON/);
+  assert.throws(() => readBackup('{"maps":{}}'), /Vault backup/);
+  assert.throws(() => readBackup('{"vault":1,"maps":[]}'), /Vault backup/);
+});
+
+test("mergeProgress adds ticks and lets the file's ratings win", () => {
+  assert.deepEqual(
+    mergeProgress(
+      { read: ["a", "b"], ratings: { a: { score: 2 }, b: { score: 4 } } },
+      { read: ["b", "c"], ratings: { a: { score: 5 } } },
+    ),
+    { read: ["a", "b", "c"], ratings: { a: { score: 5 }, b: { score: 4 } } },
+  );
+  assert.deepEqual(mergeProgress({}, { read: ["a"], ratings: {} }), { read: ["a"], ratings: {} });
+  // per field: a note you have is kept when the file only has a score for that title
+  assert.deepEqual(
+    mergeProgress({ ratings: { a: { score: 2, note: "mine" } } }, { ratings: { a: { score: 5 } } }).ratings,
+    { a: { score: 5, note: "mine" } },
+  );
 });

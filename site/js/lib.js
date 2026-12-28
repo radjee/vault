@@ -251,3 +251,82 @@ export function validateMap(map) {
   }
   return problems;
 }
+
+/* ---------- personal ratings and backups ---------- */
+
+const SLUG = /^[a-z0-9-]+$/;
+/** Longest note kept per title. */
+export const MAX_NOTE = 1000;
+/** Shorten to at most n UTF-16 units without splitting an emoji (a surrogate pair) in half. */
+const cut = (s, n) => {
+  if (s.length <= n) return s;
+  const code = s.charCodeAt(n - 1);
+  return s.slice(0, code >= 0xd800 && code <= 0xdbff ? n - 1 : n);
+};
+
+/**
+ * Clean a ratings object read from storage or a file: { [itemId]: { score?: 1–5, note?: string } }.
+ * Drops anything malformed, and entries with neither a score nor a note.
+ */
+export function cleanRatings(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [id, r] of Object.entries(raw)) {
+    if (!SLUG.test(id) || !r || typeof r !== "object") continue;
+    const score = Number.isInteger(r.score) && r.score >= 1 && r.score <= 5 ? r.score : null;
+    const note = typeof r.note === "string" && r.note.trim() ? cut(r.note, MAX_NOTE) : null;
+    if (score || note) out[id] = { ...(score && { score }), ...(note && { note }) };
+  }
+  return out;
+}
+
+/** A copy of `ratings` with `patch` ({score} and/or {note}; null clears) applied to one title. */
+export function withRating(ratings, id, patch) {
+  const next = { ...ratings };
+  const cleaned = cleanRatings({ [id]: { ...ratings[id], ...patch } });
+  if (cleaned[id]) next[id] = cleaned[id];
+  else delete next[id];
+  return next;
+}
+
+/** The file a person downloads: every map's ticks and ratings. */
+export function makeBackup(maps, exportedAt) {
+  return { vault: 1, exportedAt, maps };
+}
+
+/**
+ * Read a backup file's text. Returns { [mapId]: { read: string[], ratings } } with anything malformed
+ * dropped, or throws an Error whose message can be shown to the person.
+ */
+export function readBackup(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error("This file isn't valid JSON.");
+  }
+  if (!data || data.vault !== 1 || !data.maps || typeof data.maps !== "object" || Array.isArray(data.maps)) {
+    throw new Error("This isn't a Vault backup file.");
+  }
+  const maps = {};
+  for (const [mapId, m] of Object.entries(data.maps)) {
+    if (!SLUG.test(mapId) || !m || typeof m !== "object") continue;
+    const read = Array.isArray(m.read) ? [...new Set(m.read.filter((x) => typeof x === "string" && SLUG.test(x)))] : [];
+    const ratings = cleanRatings(m.ratings);
+    if (read.length || Object.keys(ratings).length) maps[mapId] = { read, ratings };
+  }
+  return maps;
+}
+
+/**
+ * Merge a map's saved progress with one from a file: ticks are added; for each title, the file's score and
+ * note win, and a field the file doesn't have (e.g. a note) is kept.
+ */
+export function mergeProgress(existing, incoming) {
+  const ratings = { ...existing.ratings };
+  for (const [id, r] of Object.entries(incoming.ratings || {})) ratings[id] = { ...ratings[id], ...r };
+  return {
+    read: [...new Set([...(existing.read || []), ...(incoming.read || [])])],
+    ratings,
+  };
+}
