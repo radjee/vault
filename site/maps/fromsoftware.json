@@ -1,0 +1,520 @@
+{
+  "id": "fromsoftware",
+  "title": "FromSoftware",
+  "badge": "Beta",
+  "noun": {
+    "one": "title",
+    "many": "titles"
+  },
+  "readWord": "done",
+  "tickLabel": "I have played or read this",
+  "partsLabel": "Expansions",
+  "intro": "Thirty years of FromSoftware: King's Field and Armored Core, the Souls games, Bloodborne, Sekiro and Elden Ring, the studio's other games, and what was made around them. Diamonds are games, circles books and comics; a line runs from a title to one that follows from it.",
+  "howTo": "Diamonds are games, circles books and comics. A line runs from a title to one that follows it: a sequel, a spiritual successor, a remake, or something made from a game. A game's card lists its expansions.",
+  "kinds": [
+    {
+      "id": "game",
+      "name": "Games",
+      "one": "game",
+      "many": "games",
+      "shape": "diamond"
+    },
+    {
+      "id": "book",
+      "name": "Books & comics",
+      "one": "book or comic",
+      "many": "books and comics"
+    }
+  ],
+  "theme": {
+    "accent": "#e0913f",
+    "accentInk": "#170b02",
+    "bg": "#0b0a09",
+    "bg2": "#151311",
+    "line": "#252220",
+    "line2": "#36312c",
+    "text": "#ece6dc",
+    "muted": "#a59d90",
+    "faint": "#7d756a",
+    "glowA": "#e0913f16",
+    "glowB": "#8a7f6f10",
+    "display": "serif",
+    "texture": "none"
+  },
+  "branches": [
+    {
+      "id": "souls",
+      "name": "King's Field to Elden Ring",
+      "color": "#e0913f",
+      "description": "The dark fantasy line: King's Field, the Souls games, Bloodborne, Sekiro and Elden Ring."
+    },
+    {
+      "id": "ac",
+      "name": "Armored Core",
+      "color": "#6fb3d9",
+      "description": "The mech series."
+    },
+    {
+      "id": "other",
+      "name": "Other games",
+      "color": "#a9a08f",
+      "description": "A selection of the studio's other games."
+    },
+    {
+      "id": "tabletop",
+      "name": "Tabletop",
+      "color": "#b98fd0",
+      "description": "Licensed board and card games."
+    },
+    {
+      "id": "comics",
+      "name": "Comics",
+      "color": "#e5d37a",
+      "description": "Licensed comic series."
+    }
+  ],
+  "bands": [
+    {
+      "id": "early",
+      "name": "King's Field and Armored Core",
+      "from": 1994,
+      "to": 2008
+    },
+    {
+      "id": "souls",
+      "name": "The Souls games",
+      "from": 2009,
+      "to": 2016
+    },
+    {
+      "id": "after",
+      "name": "After Dark Souls",
+      "from": 2017,
+      "to": 2021
+    },
+    {
+      "id": "elden",
+      "name": "Elden Ring and after",
+      "from": 2022,
+      "to": null
+    }
+  ],
+  "items": [
+    {
+      "id": "kf1",
+      "title": "King's Field",
+      "creator": "FromSoftware",
+      "year": 1994,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "Played in first person; the earliest game in FromSoftware's list."
+    },
+    {
+      "id": "kf2",
+      "title": "King's Field II",
+      "creator": "FromSoftware",
+      "year": 1995,
+      "branch": "souls",
+      "kind": "game",
+      "influences": ["kf1"]
+    },
+    {
+      "id": "kf3",
+      "title": "King's Field III",
+      "creator": "FromSoftware",
+      "year": 1996,
+      "branch": "souls",
+      "kind": "game",
+      "influences": ["kf2"]
+    },
+    {
+      "id": "kf4",
+      "title": "King's Field IV",
+      "creator": "FromSoftware",
+      "year": 2001,
+      "branch": "souls",
+      "kind": "game",
+      "influences": ["kf3"]
+    },
+    {
+      "id": "shadow-tower",
+      "title": "Shadow Tower",
+      "creator": "FromSoftware",
+      "year": 1998,
+      "branch": "souls",
+      "kind": "game"
+    },
+    {
+      "id": "ac1",
+      "title": "Armored Core",
+      "creator": "FromSoftware",
+      "year": 1997,
+      "branch": "ac",
+      "kind": "game",
+      "blurb": "Build your own mech, then take mercenary jobs: the start of the studio's longest series."
+    },
+    {
+      "id": "ac2",
+      "title": "Armored Core 2",
+      "creator": "FromSoftware",
+      "year": 2000,
+      "branch": "ac",
+      "kind": "game",
+      "influences": ["ac1"]
+    },
+    {
+      "id": "ac3",
+      "title": "Armored Core 3",
+      "creator": "FromSoftware",
+      "year": 2002,
+      "branch": "ac",
+      "kind": "game",
+      "blurb": "A new start for the series' story."
+    },
+    {
+      "id": "ac4",
+      "title": "Armored Core 4",
+      "creator": "FromSoftware",
+      "year": 2006,
+      "branch": "ac",
+      "kind": "game",
+      "blurb": "Another new start."
+    },
+    {
+      "id": "ac-for-answer",
+      "title": "Armored Core: For Answer",
+      "creator": "FromSoftware",
+      "year": 2008,
+      "branch": "ac",
+      "kind": "game",
+      "influences": ["ac4"]
+    },
+    {
+      "id": "ac5",
+      "title": "Armored Core V",
+      "creator": "FromSoftware",
+      "year": 2012,
+      "branch": "ac",
+      "kind": "game",
+      "blurb": "The start of a third continuity."
+    },
+    {
+      "id": "ac-verdict-day",
+      "title": "Armored Core: Verdict Day",
+      "creator": "FromSoftware",
+      "year": 2013,
+      "branch": "ac",
+      "kind": "game",
+      "influences": ["ac5"]
+    },
+    {
+      "id": "ac6",
+      "title": "Armored Core VI: Fires of Rubicon",
+      "creator": "FromSoftware",
+      "year": 2023,
+      "branch": "ac",
+      "kind": "game",
+      "blurb": "Another continuity, ten years after Verdict Day."
+    },
+    {
+      "id": "echo-night",
+      "title": "Echo Night",
+      "creator": "FromSoftware",
+      "year": 1998,
+      "branch": "other",
+      "kind": "game"
+    },
+    {
+      "id": "otogi-myth-of-demons",
+      "title": "Otogi: Myth of Demons",
+      "creator": "FromSoftware",
+      "year": 2002,
+      "branch": "other",
+      "kind": "game",
+      "blurb": "Later named as one of the inspirations for Demon's Souls."
+    },
+    {
+      "id": "metal-wolf-chaos",
+      "title": "Metal Wolf Chaos",
+      "creator": "FromSoftware",
+      "year": 2004,
+      "branch": "other",
+      "kind": "game"
+    },
+    {
+      "id": "chromehounds",
+      "title": "Chromehounds",
+      "creator": "FromSoftware",
+      "year": 2006,
+      "branch": "other",
+      "kind": "game"
+    },
+    {
+      "id": "ninja-blade",
+      "title": "Ninja Blade",
+      "creator": "FromSoftware",
+      "year": 2009,
+      "branch": "other",
+      "kind": "game"
+    },
+    {
+      "id": "demons-souls",
+      "title": "Demon's Souls",
+      "creator": "FromSoftware",
+      "year": 2009,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "Five connected worlds around a hub, the Nexus. Seen as a spiritual successor to King's Field, and as the start of the Souls games.",
+      "influences": ["kf4"]
+    },
+    {
+      "id": "ds1",
+      "title": "Dark Souls",
+      "creator": "FromSoftware",
+      "year": 2011,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "A spiritual successor to Demon's Souls, and the first of its own series.",
+      "influences": ["demons-souls"],
+      "parts": [
+        {
+          "title": "Artorias of the Abyss",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "id": "ds2",
+      "title": "Dark Souls II",
+      "creator": "FromSoftware",
+      "year": 2014,
+      "branch": "souls",
+      "kind": "game",
+      "influences": ["ds1"],
+      "parts": [
+        {
+          "title": "Crown of the Sunken King",
+          "year": 2014
+        },
+        {
+          "title": "Crown of the Old Iron King",
+          "year": 2014
+        },
+        {
+          "title": "Crown of the Ivory King",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "id": "ds2-sotfs",
+      "title": "Dark Souls II: Scholar of the First Sin",
+      "creator": "FromSoftware",
+      "year": 2015,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "Dark Souls II again, with its expansions and changes.",
+      "influences": ["ds2"]
+    },
+    {
+      "id": "bloodborne",
+      "title": "Bloodborne",
+      "creator": "FromSoftware",
+      "year": 2015,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "A Hunter in the Gothic city of Yharnam, whose people suffer from a disease of the blood.",
+      "parts": [
+        {
+          "title": "The Old Hunters",
+          "year": 2015
+        }
+      ]
+    },
+    {
+      "id": "ds3",
+      "title": "Dark Souls III",
+      "creator": "FromSoftware",
+      "year": 2016,
+      "branch": "souls",
+      "kind": "game",
+      "influences": ["ds2"],
+      "parts": [
+        {
+          "title": "Ashes of Ariandel",
+          "year": 2016
+        },
+        {
+          "title": "The Ringed City",
+          "year": 2017
+        }
+      ]
+    },
+    {
+      "id": "d-racin",
+      "title": "Déraciné",
+      "creator": "FromSoftware",
+      "year": 2018,
+      "branch": "other",
+      "kind": "game",
+      "blurb": "Made for PlayStation VR."
+    },
+    {
+      "id": "ds-remastered",
+      "title": "Dark Souls: Remastered",
+      "year": 2018,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "The first Dark Souls, remastered.",
+      "influences": ["ds1"]
+    },
+    {
+      "id": "sekiro",
+      "title": "Sekiro: Shadows Die Twice",
+      "creator": "FromSoftware",
+      "year": 2019,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "An action-adventure in a shinobi's Japan."
+    },
+    {
+      "id": "demons-souls-remake",
+      "title": "Demon's Souls (remake)",
+      "creator": "Bluepoint Games & Japan Studio",
+      "year": 2020,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "A remake for PlayStation 5, made by other studios.",
+      "influences": ["demons-souls"]
+    },
+    {
+      "id": "elden-ring",
+      "title": "Elden Ring",
+      "creator": "FromSoftware",
+      "year": 2022,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "An open world, with worldbuilding by George R. R. Martin and the story by Hidetaka Miyazaki.",
+      "parts": [
+        {
+          "title": "Shadow of the Erdtree",
+          "year": 2024
+        },
+        {
+          "title": "Tarnished Pack",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "nightreign",
+      "title": "Elden Ring Nightreign",
+      "creator": "FromSoftware",
+      "year": 2025,
+      "branch": "souls",
+      "kind": "game",
+      "blurb": "A multiplayer spin-off of Elden Ring.",
+      "influences": ["elden-ring"],
+      "parts": [
+        {
+          "title": "The Forsaken Hollows",
+          "year": 2025
+        }
+      ]
+    },
+    {
+      "id": "bloodborne-card-game",
+      "title": "Bloodborne: The Card Game",
+      "creator": "CoolMiniOrNot",
+      "year": 2016,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A licensed card game based on Bloodborne's Chalice Dungeons.",
+      "influences": ["bloodborne"]
+    },
+    {
+      "id": "ds-board-game",
+      "title": "Dark Souls: The Board Game",
+      "creator": "Steamforged Games",
+      "year": 2017,
+      "branch": "tabletop",
+      "kind": "game",
+      "blurb": "A miniatures exploration board game based on the Dark Souls games, funded by crowdfunding."
+    },
+    {
+      "id": "ds-comic",
+      "title": "Dark Souls (comic)",
+      "creator": "Titan Comics",
+      "year": 2016,
+      "branch": "comics",
+      "kind": "book",
+      "blurb": "A comic series from Titan Comics, launched alongside Dark Souls III.",
+      "influences": ["ds3"]
+    },
+    {
+      "id": "bloodborne-comic",
+      "title": "Bloodborne (comic)",
+      "creator": "Ales Kot · Titan Comics",
+      "year": 2018,
+      "branch": "comics",
+      "kind": "book",
+      "blurb": "Four standalone volumes written by Ales Kot.",
+      "influences": ["bloodborne"]
+    },
+    {
+      "id": "bloodborne-comic-5",
+      "title": "Bloodborne (comic), volume 5",
+      "creator": "Cullen Bunn · Titan Comics",
+      "year": 2022,
+      "branch": "comics",
+      "kind": "book",
+      "blurb": "A fifth volume, written by Cullen Bunn.",
+      "influences": ["bloodborne-comic"]
+    }
+  ],
+  "trails": [
+    {
+      "id": "start-here",
+      "name": "Start here",
+      "start": true,
+      "description": "Four games that are each a way in, in the order they came out.",
+      "items": ["ds1", "bloodborne", "sekiro", "elden-ring"]
+    },
+    {
+      "id": "lineage",
+      "name": "From King's Field to Elden Ring",
+      "description": "The line of dark fantasy games, through its spiritual successors.",
+      "items": ["kf1", "kf4", "demons-souls", "ds1", "ds2", "ds3", "elden-ring"]
+    },
+    {
+      "id": "dark-souls",
+      "name": "The Dark Souls trilogy",
+      "description": "The three games, in order.",
+      "items": ["ds1", "ds2", "ds3"]
+    },
+    {
+      "id": "armored-core",
+      "name": "Armored Core",
+      "description": "The numbered games and their follow-ups, in release order. Several start a new continuity.",
+      "items": ["ac1", "ac2", "ac3", "ac4", "ac-for-answer", "ac5", "ac-verdict-day", "ac6"]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. FromSoftware, Dark Souls, Bloodborne, Sekiro, Elden Ring and Armored Core are trademarks of their owners; this map is not affiliated with or endorsed by them.",
+    "Years and expansions are from Wikipedia's FromSoftware article; remakes, comics and tabletop games from the articles on each series. Blurbs are our own. The studio has made dozens of games: this map keeps the dark fantasy line, Armored Core, and a few others."
+  ],
+  "offMap": [
+    {
+      "title": "The Duskbloods, Armored Core: Prisoner's Vigil",
+      "note": "announced for 2027"
+    },
+    {
+      "title": "Elden Ring manga, art and design books",
+      "note": "not yet checked against a source"
+    },
+    {
+      "title": "Most Armored Core follow-ups, Another Century's Episode, Lost Kingdoms, Tenchu and others",
+      "note": "left out for size"
+    }
+  ]
+}

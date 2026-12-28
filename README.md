@@ -15,7 +15,8 @@ Maps: **Programming languages** (gold star chart), **Electronic music** (neon, c
 scanlines) and **Arkham Horror: The Card Game** (every box, campaign and investigator, split by kind;
 built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** group holds three more:
 **Warhammer 40,000** and **Age of Sigmar**, each split into games and books; 40k also has a lore timeline,
-reached with its Releases / Lore switch. **World of Warcraft** covers the strategy games, every expansion and the novels.
+reached with its Releases / Lore switch. **World of Warcraft** covers the strategy games, every expansion and the novels. **FromSoftware** covers King's Field and
+Armored Core, the Souls games, Bloodborne, Sekiro and Elden Ring with their expansions, and the comics and tabletop games.
 
 ## Run it
 
