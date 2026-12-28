@@ -291,7 +291,9 @@ const mapCard = (m) =>
   );
 
 async function renderIndex(isCurrent, groupId) {
-  const index = await load("maps/index.json");
+  const full = await load("maps/index.json");
+  // Maps marked "hidden" (a universe's lore timeline) are reached through their map's switch, not a card.
+  const index = { ...full, maps: full.maps.filter((m) => !m.hidden) };
   if (!isCurrent()) return; // a newer navigation started while this one loaded
   current = null;
   search.hidden = true;
@@ -352,7 +354,8 @@ async function renderIndex(isCurrent, groupId) {
         ...groups.filter((g) => index.maps.some((m) => m.group === g.id)).map(groupCard),
         ...index.maps.filter((m) => !m.group).map(mapCard),
       ]),
-      backupSection(new Set(index.maps.map((m) => m.id))),
+      // Every map counts for a backup, hidden ones too (a lore timeline has no card but can have ticks).
+      backupSection(new Set(full.maps.map((m) => m.id))),
     ),
   );
 }
@@ -397,7 +400,7 @@ async function renderMap(route, isCurrent) {
   current.linked = new Map(linkedIds.map((id, n) => [id, linkedMaps[n]]).filter(([, m]) => m));
   current.linkedIds = linkedIds;
   search.hidden = false;
-  document.title = `${map.title} · Vault`;
+  document.title = isLore(map) ? `${map.title} · Lore · Vault` : `${map.title} · Vault`;
 
   // Re-rendering replaces every node, so remember what had focus and put it back.
   const active = document.activeElement;
@@ -479,6 +482,28 @@ function buildMapView() {
         `${done} of ${total} ${noun.many} ${readWord}`,
       ),
     ),
+    // A universe with both timelines: one title, and a switch between its releases and its lore.
+    companion &&
+      isLore(companion) !== isLore(fullMap) &&
+      h(
+        "div",
+        { class: "timeline-switch", role: "group", "aria-label": "Timeline" },
+        [
+          ["Releases", isLore(fullMap) ? companion : fullMap],
+          ["Lore", isLore(fullMap) ? fullMap : companion],
+        ].map(([label, m]) =>
+          h(
+            "a",
+            {
+              class: "pill",
+              href: routeToHash({ mapId: m.id }),
+              "aria-pressed": String(m === fullMap),
+              "data-focus": `timeline:${label}`,
+            },
+            label,
+          ),
+        ),
+      ),
     h(
       "div",
       { class: "trail-row", role: "group", "aria-label": "Trail" },
@@ -488,12 +513,10 @@ function buildMapView() {
         "Whole map",
       ),
       startTrail && trailPill(startTrail),
+      // Two release maps can be companions too: then it's a plain link.
       companion &&
-        h(
-          "a",
-          { class: "pill companion", href: routeToHash({ mapId: companion.id }) },
-          isLore(companion) ? "Lore timeline →" : isLore(fullMap) ? "Release timeline →" : `${companion.title} →`,
-        ),
+        isLore(companion) === isLore(fullMap) &&
+        h("a", { class: "pill companion", href: routeToHash({ mapId: companion.id }) }, `${companion.title} →`),
       trails.length > 0 &&
         h(
           "details",

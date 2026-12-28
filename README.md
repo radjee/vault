@@ -14,8 +14,8 @@ Pages sites under the same account (`<user>.github.io/…`) could read these not
 Maps: **Programming languages** (gold star chart), **Electronic music** (neon, condensed type,
 scanlines) and **Arkham Horror: The Card Game** (every box, campaign and investigator, split by kind;
 built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** group holds three more:
-**Warhammer 40,000** and **Age of Sigmar**, each split into games and books, and **Warhammer 40,000: the lore**, a
-first lore map (a trial) linked to the 40k map. **World of Warcraft** covers the strategy games, every expansion and the novels.
+**Warhammer 40,000** and **Age of Sigmar**, each split into games and books; 40k also has a lore timeline,
+reached with its Releases / Lore switch. **World of Warcraft** covers the strategy games, every expansion and the novels.
 
 ## Run it
 
@@ -44,7 +44,9 @@ A lore map is a universe's in-world history instead of its release history. Set 
   in-world label.
 - `toldIn: [{ "map": "<mapId>", "id": "<itemId>" }]` lists the titles that tell the event, on other maps. The card
   shows them as links, with a ✓ for ones you've ticked.
-- `companion: "<mapId>"` links a lore map and its release map both ways ("Lore timeline →" / "Release timeline →").
+- `companion: "<mapId>"` links a lore map and its release map both ways: both show the universe's one title with a
+  **Releases / Lore** switch under it. Give the lore map the same `title`, and mark its `index.json` entry
+  `"hidden": true` so it has no card of its own.
   On the release map, a title's card lists the events it tells once you've ticked it.
 
 Spoilers: an event with `toldIn` stays hidden (grey, titled "Hidden event", not found by search) until you tick one of

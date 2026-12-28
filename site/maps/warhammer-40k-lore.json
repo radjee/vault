@@ -1,7 +1,6 @@
 {
   "id": "warhammer-40k-lore",
-  "title": "Warhammer 40,000: the lore",
-  "badge": "Trial",
+  "title": "Warhammer 40,000",
   "axis": "lore",
   "companion": "warhammer-40k",
   "noun": {
