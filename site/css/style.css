@@ -739,6 +739,12 @@ select {
 .rels a {
   text-decoration: none;
 }
+.timeline-switch {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+
 .star.spoiler .title {
   font-style: italic;
   color: var(--muted);

@@ -115,9 +115,10 @@ export function validateIndex(index) {
     if (mapIds.has(m.id)) problems.push(`duplicate map id "${m.id}"`);
     mapIds.add(m.id);
     if (m.group != null && !groupIds.has(m.group)) problems.push(`map "${m.id}" is in unknown group "${m.group}"`);
+    if (m.hidden != null && typeof m.hidden !== "boolean") problems.push(`map "${m.id}" hidden must be true or false`);
   }
   for (const g of groups) {
-    if (!(index.maps || []).some((m) => m.group === g.id)) problems.push(`group "${g.id}" has no maps`);
+    if (!(index.maps || []).some((m) => m.group === g.id && !m.hidden)) problems.push(`group "${g.id}" has no maps`);
   }
   return problems;
 }

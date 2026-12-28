@@ -255,20 +255,16 @@ test("every older Arkham campaign lists its six mythos packs", async ({ page }) 
 test.describe("map groups (Warhammer)", () => {
   test("the index shows the group as one card listing its maps", async ({ page }) => {
     await page.goto("./");
-    const card = page.getByRole("link", { name: /Warhammer.*3 maps|3 maps.*Warhammer/s });
+    const card = page.getByRole("link", { name: /Warhammer.*2 maps|2 maps.*Warhammer/s });
     await expect(card).toBeVisible();
-    await expect(card.locator(".group-maps li")).toHaveText([
-      "Warhammer 40,000",
-      "Warhammer 40,000: the lore",
-      "Age of Sigmar",
-    ]);
+    await expect(card.locator(".group-maps li")).toHaveText(["Warhammer 40,000", "Age of Sigmar"]);
     // grouped maps are not repeated as their own cards on the index
     await expect(page.locator(".card", { hasText: "Tabletop editions, video games and novels" })).toHaveCount(0);
   });
 
   test("the group page lists its maps, and a map's breadcrumb leads back to it", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("link", { name: /3 maps/ }).click();
+    await page.getByRole("link", { name: /2 maps/ }).click();
     await expect(page).toHaveURL(/#\/\?g=warhammer$/);
     await expect(page.getByRole("heading", { level: 1, name: "Warhammer" })).toBeVisible();
     await page.getByRole("link", { name: /Age of Sigmar/ }).click();
@@ -519,7 +515,7 @@ test.describe("ratings when storage misbehaves", () => {
   });
 });
 
-test.describe("lore maps (Warhammer 40,000 trial)", () => {
+test.describe("lore maps (Warhammer 40,000)", () => {
   test("events stay hidden, grey and unsearchable until a title that tells them is ticked", async ({ page }) => {
     await page.goto("./#/warhammer-40k-lore?s=horus-falls");
     const star = page.locator('.star[data-id="horus-falls"]');
@@ -562,14 +558,42 @@ test.describe("lore maps (Warhammer 40,000 trial)", () => {
     await expect(page.locator('.star[data-id="calth"] .title')).toHaveText("Hidden event");
   });
 
-  test("the lore map and the release map link to each other", async ({ page }) => {
+  test("one title, and a Releases / Lore switch between the two timelines", async ({ page }) => {
     await page.goto("./#/warhammer-40k-lore");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Warhammer 40,000: the lore");
-    await expect(page.locator(".band .years").first()).toHaveText("About two centuries, to early M31");
-    await page.getByRole("link", { name: "Release timeline →" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Warhammer 40,000");
-    await page.getByRole("link", { name: "Lore timeline →" }).click();
+    await expect(page).toHaveTitle("Warhammer 40,000 · Lore · Vault");
+    await expect(page.locator(".band .years").first()).toHaveText("About two centuries, to early M31");
+    const sw = page.getByRole("group", { name: "Timeline" });
+    await expect(sw.getByRole("link", { name: "Lore" })).toHaveAttribute("aria-pressed", "true");
+    await sw.getByRole("link", { name: "Releases" }).click();
+    await expect(page).toHaveURL(/#\/warhammer-40k$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Warhammer 40,000");
+    await expect(page).toHaveTitle("Warhammer 40,000 · Vault");
+    await expect(sw.getByRole("link", { name: "Releases" })).toHaveAttribute("aria-pressed", "true");
+    await sw.getByRole("link", { name: "Lore" }).click();
     await expect(page).toHaveURL(/#\/warhammer-40k-lore$/);
+  });
+
+  test("the lore timeline has no card of its own on the index", async ({ page }) => {
+    await page.goto("./#/?g=warhammer");
+    await expect(page.locator(".card")).toHaveCount(2);
+    await expect(page.locator('.card[href="#/warhammer-40k-lore"]')).toHaveCount(0);
+  });
+
+  test("a backup with ticks on a lore timeline loads, though it has no card", async ({ page }) => {
+    await page.goto("./");
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "b.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({ vault: 1, maps: { "warhammer-40k-lore": { read: ["calth"] } } })),
+    });
+    await expect(page.getByRole("status")).toHaveText(/^Read 1 tick and 0 ratings for 1 map/);
+    expect(await page.evaluate(() => localStorage.getItem("vault:v1:warhammer-40k-lore:read"))).toBe('["calth"]');
+  });
+
+  test("maps without a lore timeline show no switch", async ({ page }) => {
+    await page.goto("./#/age-of-sigmar");
+    await expect(page.getByRole("group", { name: "Timeline" })).toHaveCount(0);
   });
 
   test("the Heresy trail runs in story order, and hidden events show no trail number", async ({ page }) => {

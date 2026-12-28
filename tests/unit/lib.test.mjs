@@ -386,3 +386,15 @@ test("an event is a spoiler until you tick a title that tells it", () => {
   assert.equal(isSpoiler(ev, new Map([["w", new Set(["b"])]])), false);
   assert.equal(isSpoiler({}, new Map()), false, "an event with no sources is never hidden");
 });
+
+test("validateIndex: a hidden map doesn't keep a group alive, and hidden must be a boolean", () => {
+  const text = validateIndex({
+    groups: [{ id: "wh", title: "WH" }],
+    maps: [
+      { id: "lore", group: "wh", hidden: true },
+      { id: "b", hidden: "yes" },
+    ],
+  }).join("\n");
+  assert.match(text, /group "wh" has no maps/);
+  assert.match(text, /map "b" hidden must be true or false/);
+});
