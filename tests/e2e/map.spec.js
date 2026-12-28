@@ -815,12 +815,17 @@ test.describe("all the lore, side by side (FromSoftware)", () => {
     // a short window, so the All lore page scrolls on desktop too
     await page.setViewportSize({ width: page.viewportSize().width, height: 360 });
     await page.goto("./#/fromsoftware/lore");
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    await expect(page.locator(".crossings li")).toHaveCount(2);
+    await expect
+      .poll(() => page.evaluate(() => (window.scrollTo(0, document.body.scrollHeight), window.scrollY)))
+      .toBeGreaterThan(100);
     const releases = page.getByRole("group", { name: "Timeline" }).getByRole("link", { name: "Releases" });
     await releases.focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#\/fromsoftware$/);
+    // wait for the releases to be drawn: the old switch had a Releases link too
+    await expect(page.locator(".star").first()).toBeVisible();
+    await expect(page.locator(".lore-column")).toHaveCount(0);
     await expect(page.getByRole("group", { name: "Timeline" }).getByRole("link", { name: "Releases" })).toBeFocused();
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
