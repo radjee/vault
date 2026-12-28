@@ -61,6 +61,14 @@
       "title": "FromSoftware",
       "subtitle": "King's Field and Armored Core to the Souls games and Elden Ring, with the comics and tabletop games.",
       "accent": "#e0913f"
+    },
+    {
+      "id": "dark-souls-lore",
+      "hidden": true,
+      "kicker": "20 events · 1 trail",
+      "title": "Dark Souls",
+      "subtitle": "The story of the three Dark Souls games, in story order.",
+      "accent": "#e0913f"
     }
   ],
   "groups": [

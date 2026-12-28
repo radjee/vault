@@ -1,0 +1,389 @@
+{
+  "id": "dark-souls-lore",
+  "title": "Dark Souls",
+  "axis": "lore",
+  "companion": "fromsoftware",
+  "badge": "Beta",
+  "noun": {
+    "one": "event",
+    "many": "events"
+  },
+  "readWord": "known",
+  "tickLabel": "I know this part of the story",
+  "intro": "The story of the three Dark Souls games in story order, from the Age of Ancients on. Each event links to the game that tells it, and stays hidden until you tick that game on the FromSoftware map, or press Show spoilers.",
+  "howTo": "Eras run top to bottom in story order. Open an event to see which game tells it. Hidden events show once you tick that game.",
+  "theme": {
+    "accent": "#e0913f",
+    "accentInk": "#170b02",
+    "bg": "#0b0a09",
+    "bg2": "#151311",
+    "line": "#252220",
+    "line2": "#36312c",
+    "text": "#ece6dc",
+    "muted": "#a59d90",
+    "faint": "#7d756a",
+    "glowA": "#e0913f16",
+    "glowB": "#8a7f6f10",
+    "display": "serif",
+    "texture": "none"
+  },
+  "branches": [
+    {
+      "id": "flame",
+      "name": "The flame",
+      "color": "#e0913f",
+      "description": "The First Flame, and linking it or letting it fade."
+    },
+    {
+      "id": "lords",
+      "name": "Lords and gods",
+      "color": "#e5d37a",
+      "description": "Gwyn, his allies and those who come after."
+    },
+    {
+      "id": "undead",
+      "name": "The undead",
+      "color": "#a9a08f",
+      "description": "The cursed, and the player's journeys."
+    },
+    {
+      "id": "abyss",
+      "name": "The Abyss and the dark",
+      "color": "#8f7fd0",
+      "description": "The Abyss and the dark."
+    }
+  ],
+  "bands": [
+    {
+      "id": "ancients",
+      "name": "Before the fire",
+      "when": "The Age of Ancients"
+    },
+    {
+      "id": "fire",
+      "name": "The Age of Fire",
+      "when": "Before the first game"
+    },
+    {
+      "id": "lordran",
+      "name": "Lordran",
+      "when": "Dark Souls"
+    },
+    {
+      "id": "drangleic",
+      "name": "Drangleic",
+      "when": "Dark Souls II"
+    },
+    {
+      "id": "lothric",
+      "name": "Lothric",
+      "when": "Dark Souls III"
+    }
+  ],
+  "items": [
+    {
+      "id": "age-of-ancients",
+      "title": "The Age of Ancients",
+      "band": "ancients",
+      "order": 1,
+      "branch": "flame",
+      "blurb": "An unchanging world, ruled by Everlasting Dragons.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "first-flame",
+      "title": "The First Flame",
+      "band": "ancients",
+      "order": 2,
+      "branch": "flame",
+      "blurb": "A fire appears and brings difference into the world: heat and cold, life and death, light and dark.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "lord-souls",
+      "title": "The Lord Souls",
+      "band": "ancients",
+      "order": 3,
+      "branch": "lords",
+      "blurb": "Gwyn, the Witch of Izalith, Gravelord Nito and the Furtive Pygmy find powerful souls in the flame. The Pygmy's is the Dark Soul.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "war-on-dragons",
+      "title": "The war on the dragons",
+      "band": "fire",
+      "order": 1,
+      "branch": "lords",
+      "blurb": "Gwyn, the Witch, Nito and the dragon Seath overthrow the dragons, and the Age of Fire begins.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "gwyn-links",
+      "title": "Gwyn links the fire",
+      "band": "fire",
+      "order": 3,
+      "branch": "flame",
+      "blurb": "As the flame fades, Gwyn sacrifices himself to keep it burning.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "oolacile",
+      "title": "The Abyss in Oolacile",
+      "band": "fire",
+      "order": 2,
+      "branch": "abyss",
+      "blurb": "Knight Artorias goes to face the Abyss and falls to Manus, Father of the Abyss. Later legends say he stopped it.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ],
+      "when": "In Dark Souls' past (Artorias of the Abyss)"
+    },
+    {
+      "id": "darksign",
+      "title": "The Darksign",
+      "band": "lordran",
+      "order": 1,
+      "branch": "undead",
+      "blurb": "Long after, humans marked by the Darksign rise again after death, until they lose their minds and go hollow.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "bells",
+      "title": "The Bells of Awakening",
+      "band": "lordran",
+      "order": 2,
+      "branch": "undead",
+      "blurb": "A cursed undead escapes an asylum, travels to Lordran and rings the Bells of Awakening.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "anor-londo",
+      "title": "Anor Londo",
+      "band": "lordran",
+      "order": 3,
+      "branch": "lords",
+      "blurb": "In the city of the gods, Gwynevere asks the undead to succeed Gwyn and gather the Lord Souls. Darkstalker Kaathe argues for the Age of Dark instead.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "kiln-ds1",
+      "title": "The Kiln of the First Flame",
+      "band": "lordran",
+      "order": 4,
+      "branch": "flame",
+      "blurb": "The undead defeats Gwyn, now a soulless husk, then links the fire or lets it die.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds1"
+        }
+      ]
+    },
+    {
+      "id": "giants",
+      "title": "The war with the giants",
+      "band": "drangleic",
+      "order": 1,
+      "branch": "lords",
+      "blurb": "Queen Nashandra deceives King Vendrick into an invasion of the giants' land across the sea. The giants strike back and ruin Drangleic; Vendrick shuts himself away.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds2"
+        }
+      ],
+      "when": "Before Dark Souls II"
+    },
+    {
+      "id": "seek-the-king",
+      "title": "Seek the King",
+      "band": "drangleic",
+      "order": 2,
+      "branch": "undead",
+      "blurb": "A cursed undead comes to Drangleic. The Emerald Herald sends them for four Great Souls, then to the king.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds2"
+        }
+      ]
+    },
+    {
+      "id": "lost-crowns",
+      "title": "The Lost Crowns",
+      "band": "drangleic",
+      "order": 3,
+      "branch": "abyss",
+      "blurb": "Three more daughters of Manus, and the crowns of three old kings. A fourth crown, joining the three, cures the curse of undeath.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds2"
+        }
+      ],
+      "when": "Dark Souls II's expansions"
+    },
+    {
+      "id": "throne-of-want",
+      "title": "The Throne of Want",
+      "band": "drangleic",
+      "order": 4,
+      "branch": "flame",
+      "blurb": "Nashandra turns out to be a fragment of Manus. The undead defeats her and takes the throne; whether the fire is linked stays unclear.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds2"
+        }
+      ]
+    },
+    {
+      "id": "aldia",
+      "title": "Aldia's other way",
+      "band": "drangleic",
+      "order": 5,
+      "branch": "flame",
+      "blurb": "Vendrick's brother Aldia offers a path out of the cycle of light and dark: leave the throne.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds2-sotfs"
+        }
+      ],
+      "when": "Scholar of the First Sin"
+    },
+    {
+      "id": "lords-of-cinder",
+      "title": "The Lords of Cinder wake",
+      "band": "lothric",
+      "order": 1,
+      "branch": "flame",
+      "blurb": "Prince Lothric refuses to link the fire. A bell wakes the past Lords of Cinder, and most leave their thrones.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds3"
+        }
+      ]
+    },
+    {
+      "id": "ashen-one",
+      "title": "The Ashen One",
+      "band": "lothric",
+      "order": 2,
+      "branch": "undead",
+      "blurb": "An Unkindled who once failed to link the fire is raised to bring the Lords back: the Abyss Watchers, Yhorm, Aldrich and Lothric.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds3"
+        }
+      ]
+    },
+    {
+      "id": "soul-of-cinder",
+      "title": "The Soul of Cinder",
+      "band": "lothric",
+      "order": 3,
+      "branch": "flame",
+      "blurb": "At the Kiln, the Ashen One defeats a manifestation of all who linked the fire before, then rekindles it, lets it fade, or takes it.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds3"
+        }
+      ]
+    },
+    {
+      "id": "ariandel",
+      "title": "The Painted World of Ariandel",
+      "band": "lothric",
+      "order": 4,
+      "branch": "undead",
+      "blurb": "A decaying painted world that some want burned for a new one. Sister Friede stands in the way.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds3"
+        }
+      ],
+      "when": "Ashes of Ariandel"
+    },
+    {
+      "id": "ringed-city",
+      "title": "The Ringed City",
+      "band": "lothric",
+      "order": 5,
+      "branch": "lords",
+      "blurb": "At the end of the world, ruined kingdoms from different eras have come together. The Ashen One defeats Gael, who sought the blood of the Dark Soul, and gives it to the painter for a new world.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "ds3"
+        }
+      ],
+      "when": "The Ringed City"
+    }
+  ],
+  "trails": [
+    {
+      "id": "the-flame",
+      "name": "The flame, linked and fading",
+      "description": "Each time the fire is linked, or its fate is left open.",
+      "items": ["first-flame", "gwyn-links", "kiln-ds1", "throne-of-want", "soul-of-cinder"]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Dark Souls and FromSoftware are trademarks of their owners; this map is not affiliated with or endorsed by them.",
+    "Events come from the Setting and Plot sections of Wikipedia's articles on each game; blurbs are our own. The games leave much open, and the gaps between them are never given in years: eras follow the games, and events within an era follow the order the articles tell them. An expansion's events sit with its game, except Artorias of the Abyss, which the article sends into the past; where it falls against Gwyn's sacrifice isn't said."
+  ],
+  "offMap": [
+    {
+      "title": "Fan readings of item descriptions",
+      "note": "much of the lore comes from these; not on the map without a source"
+    }
+  ]
+}

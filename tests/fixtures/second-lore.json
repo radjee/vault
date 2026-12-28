@@ -1,0 +1,19 @@
+{
+  "id": "second-lore",
+  "title": "Second game",
+  "axis": "lore",
+  "companion": "fromsoftware",
+  "noun": { "one": "event", "many": "events" },
+  "branches": [{ "id": "b", "name": "Story", "color": "#e0913f" }],
+  "bands": [{ "id": "only", "name": "The only era" }],
+  "items": [
+    {
+      "id": "fixture-event",
+      "title": "A fixture event",
+      "band": "only",
+      "order": 1,
+      "branch": "b",
+      "toldIn": [{ "map": "fromsoftware", "id": "ds3" }]
+    }
+  ]
+}

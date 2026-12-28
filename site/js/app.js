@@ -17,6 +17,7 @@ import {
   mergeProgress,
   MAX_NOTE,
   isLore,
+  companionIds,
   itemWhen,
   bandSpan,
   isSpoiler,
@@ -369,12 +370,19 @@ async function renderMap(route, isCurrent) {
   if (!isCurrent()) return; // a newer navigation started while this one loaded
   // Maps this one links to (the titles that tell its events, its companion timeline), for their titles and ticks.
   const linkedIds = [
-    ...new Set([...map.items.flatMap((i) => (i.toldIn || []).map((t) => t.map)), map.companion]),
+    ...new Set([...map.items.flatMap((i) => (i.toldIn || []).map((t) => t.map)), ...companionIds(map)]),
   ].filter((id) => id && id !== map.id);
-  const linkedMaps = await Promise.all(
-    linkedIds.map((id) => load(`maps/${encodeURIComponent(id)}.json`).catch(() => null)),
-  );
+  const loadAll = (ids) => Promise.all(ids.map((id) => load(`maps/${encodeURIComponent(id)}.json`).catch(() => null)));
+  const linkedMaps = await loadAll(linkedIds);
   if (!isCurrent()) return;
+  // A lore map also needs its release map's other lore timelines, for the switch.
+  const release = isLore(map) ? linkedMaps[linkedIds.indexOf(companionIds(map)[0])] : null;
+  const siblings = release ? companionIds(release).filter((id) => id !== map.id && !linkedIds.includes(id)) : [];
+  if (siblings.length) {
+    linkedMaps.push(...(await loadAll(siblings)));
+    linkedIds.push(...siblings);
+    if (!isCurrent()) return;
+  }
   const problems = validateMap(map);
   if (problems.length) console.warn(`Map "${map.id}" has data problems:\n- ${problems.join("\n- ")}`);
 
@@ -444,7 +452,19 @@ function buildMapView() {
   const readByMap = new Map([[fullMap.id, readSet], ...current.linkedIds.map((id) => [id, loadRead(id)])]);
   const hideSpoilers = isLore(fullMap) && !spoilersShown();
   const secret = (item) => hideSpoilers && isSpoiler(item, readByMap);
-  const companion = fullMap.companion && current.linked.get(fullMap.companion);
+  // The universe's two kinds of timeline: its release map, and its lore maps (one or several).
+  const releaseMap = isLore(fullMap) ? current.linked.get(companionIds(fullMap)[0]) || null : fullMap;
+  const loreMaps = releaseMap
+    ? companionIds(releaseMap)
+        .map((id) => (id === fullMap.id ? fullMap : current.linked.get(id)))
+        .filter((m) => m && isLore(m))
+    : [];
+  // A release map's companion that is also a release map gets a plain link.
+  const plainCompanions = isLore(fullMap)
+    ? []
+    : companionIds(fullMap)
+        .map((id) => current.linked.get(id))
+        .filter((m) => m && !isLore(m));
   const total = map.items.length;
   const done = countRead(map.items, readSet);
 
@@ -473,6 +493,11 @@ function buildMapView() {
           href: routeToHash({ mapId: null, group: current.group.id }),
           text: `${current.group.title} /`,
         }),
+      // A lore timeline of one game in a bigger map: the crumbs lead back to that map.
+      isLore(fullMap) &&
+        releaseMap &&
+        releaseMap.title !== fullMap.title &&
+        h("a", { class: "label", href: routeToHash({ mapId: releaseMap.id }), text: `${releaseMap.title} /` }),
       h("h1", { text: map.title }),
       map.badge && h("span", { class: "badge", text: map.badge }),
       h(
@@ -483,14 +508,15 @@ function buildMapView() {
       ),
     ),
     // A universe with both timelines: one title, and a switch between its releases and its lore.
-    companion &&
-      isLore(companion) !== isLore(fullMap) &&
+    releaseMap &&
+      loreMaps.length > 0 &&
       h(
         "div",
         { class: "timeline-switch", role: "group", "aria-label": "Timeline" },
         [
-          ["Releases", isLore(fullMap) ? companion : fullMap],
-          ["Lore", isLore(fullMap) ? fullMap : companion],
+          ["Releases", releaseMap],
+          // One lore map with the universe's own title is just "Lore"; one game's lore says which game.
+          ...loreMaps.map((m) => [m.title === releaseMap.title ? "Lore" : `${m.title} lore`, m]),
         ].map(([label, m]) =>
           h(
             "a",
@@ -514,9 +540,9 @@ function buildMapView() {
       ),
       startTrail && trailPill(startTrail),
       // Two release maps can be companions too: then it's a plain link.
-      companion &&
-        isLore(companion) === isLore(fullMap) &&
-        h("a", { class: "pill companion", href: routeToHash({ mapId: companion.id }) }, `${companion.title} →`),
+      ...plainCompanions.map((m) =>
+        h("a", { class: "pill companion", href: routeToHash({ mapId: m.id }) }, `${m.title} →`),
+      ),
       trails.length > 0 &&
         h(
           "details",
@@ -753,7 +779,7 @@ function buildMapView() {
   );
 
   /* panel */
-  const panel = buildPanel(selected, { byId, branchById, groups, noun, readWord, secret, readByMap, companion });
+  const panel = buildPanel(selected, { byId, branchById, groups, noun, readWord, secret, readByMap, loreMaps });
 
   /* about */
   const about =
@@ -781,7 +807,7 @@ function buildMapView() {
   return h("div", { class: "wrap" }, hero, toolbar, key, h("div", { class: "layout" }, field, panel), about);
 }
 
-function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, readByMap, companion }) {
+function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, readByMap, loreMaps }) {
   const { map, readSet } = current;
   if (!item) {
     return h(
@@ -864,10 +890,13 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
     );
   }
   // On a release map: the lore events this title tells, once you've ticked it (or show spoilers).
-  const events =
-    companion && isLore(companion) && !isLore(map)
-      ? companion.items.filter((e) => (e.toldIn || []).some((t) => t.map === map.id && t.id === item.id))
-      : [];
+  const events = isLore(map)
+    ? []
+    : loreMaps.flatMap((lm) =>
+        lm.items
+          .filter((e) => (e.toldIn || []).some((t) => t.map === map.id && t.id === item.id))
+          .map((e) => [lm.id, e.id]),
+      );
   const eventsSection =
     events.length > 0 &&
     (readSet.has(item.id) || spoilersShown()
@@ -876,7 +905,7 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, re
           h(
             "div",
             { class: "rels" },
-            events.map((e) => crossChip(companion.id, e.id)),
+            events.map(([lmId, eId]) => crossChip(lmId, eId)),
           ),
         ]
       : h("p", {

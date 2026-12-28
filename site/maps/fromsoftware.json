@@ -2,6 +2,7 @@
   "id": "fromsoftware",
   "title": "FromSoftware",
   "badge": "Beta",
+  "companion": ["dark-souls-lore"],
   "noun": {
     "one": "title",
     "many": "titles"

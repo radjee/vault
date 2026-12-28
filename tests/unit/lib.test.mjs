@@ -398,3 +398,24 @@ test("validateIndex: a hidden map doesn't keep a group alive, and hidden must be
   assert.match(text, /group "wh" has no maps/);
   assert.match(text, /map "b" hidden must be true or false/);
 });
+
+test("validateMap: a release map may list several companions, a lore map only one", () => {
+  const base = {
+    id: "m",
+    title: "M",
+    branches: [{ id: "b", name: "B", color: "#123456" }],
+    bands: [{ id: "e", name: "E", from: 1 }],
+    items: [{ id: "i", title: "I", year: 1, branch: "b" }],
+  };
+  assert.deepEqual(validateMap({ ...base, companion: ["lore-a", "lore-b"] }), []);
+  assert.match(validateMap({ ...base, companion: [] }).join("\n"), /companion must be/);
+  assert.match(validateMap({ ...base, companion: ["Bad Id"] }).join("\n"), /companion must be/);
+  const lore = {
+    ...base,
+    axis: "lore",
+    bands: [{ id: "e", name: "E" }],
+    items: [{ id: "i", title: "I", band: "e", order: 1, branch: "b" }],
+  };
+  assert.deepEqual(validateMap({ ...lore, companion: "rel" }), []);
+  assert.match(validateMap({ ...lore, companion: ["rel", "other"] }).join("\n"), /companion must be/);
+});
