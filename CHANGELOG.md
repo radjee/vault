@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Lore maps: a universe's in-world history by era, each event linked to the titles that tell it, hidden until you
+  tick one of them (or show spoilers). First trial: Warhammer 40,000, from the Great Crusade through the Horus Heresy and
+  beyond (#15).
 - Your score and note: give any title 1–5 stars and a note, kept in this browser and shown on the map. Save
   every map's ticks and ratings to a file from the front page, and load them back (#11).
 - New map: World of Warcraft (25 games, 32 books): the strategy games, every expansion, other games and the

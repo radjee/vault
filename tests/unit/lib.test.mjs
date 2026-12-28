@@ -18,6 +18,10 @@ import {
   readBackup,
   mergeProgress,
   MAX_NOTE,
+  isLore,
+  itemWhen,
+  bandSpan,
+  isSpoiler,
 } from "../../site/js/lib.js";
 
 test("routes round-trip", () => {
@@ -298,4 +302,87 @@ test("mergeProgress adds ticks and lets the file's ratings win", () => {
     mergeProgress({ ratings: { a: { score: 2, note: "mine" } } }, { ratings: { a: { score: 5 } } }).ratings,
     { a: { score: 5, note: "mine" } },
   );
+});
+
+const loreMap = () => ({
+  id: "lore-test",
+  title: "Lore",
+  axis: "lore",
+  companion: "languages",
+  branches: [{ id: "x", name: "X", color: "#112233" }],
+  bands: [
+    { id: "old", name: "Old days", when: "M30" },
+    { id: "new", name: "New days" },
+  ],
+  items: [
+    { id: "b", title: "Second", band: "old", order: 2, branch: "x", when: "M30.5" },
+    { id: "a", title: "First", band: "old", order: 1, branch: "x", toldIn: [{ map: "languages", id: "c" }] },
+    { id: "c", title: "Later", band: "new", order: 1, branch: "x" },
+  ],
+});
+
+test("a lore map is valid, and groups by era and order", () => {
+  const map = loreMap();
+  assert.deepEqual(validateMap(map), []);
+  assert.ok(isLore(map));
+  assert.deepEqual(
+    groupByBand(map).map((g) => [g.band.id, g.items.map((i) => i.id)]),
+    [
+      ["old", ["a", "b"]],
+      ["new", ["c"]],
+    ],
+  );
+});
+
+test("lore validation catches years, missing eras and bad told-in links", () => {
+  const map = loreMap();
+  map.axis = "lore";
+  map.bands[1].from = 1990;
+  map.items[0].year = 2000;
+  delete map.items[1].order;
+  map.items[2].band = "nope";
+  map.items.push({ id: "d", title: "D", band: "old", order: 3, branch: "x", toldIn: [{ map: "Bad Map" }] });
+  map.companion = "Not A Slug";
+  const text = validateMap(map).join("\n");
+  assert.match(text, /lore era "new" uses its order in the list, not from\/to/);
+  assert.match(text, /lore item "b" uses band and order, not year or date/);
+  assert.match(text, /lore item "a" needs a number "order"/);
+  assert.match(text, /lore item "c" needs a known era/);
+  assert.match(text, /item "d" toldIn entries need a map id and an item id/);
+  assert.match(text, /map.companion must be another map's id/);
+  assert.match(validateMap({ ...loreMap(), axis: "sideways" }).join("\n"), /map.axis must be/);
+});
+
+test("a release map can't place items by band", () => {
+  const text = validateMap({
+    id: "r",
+    title: "R",
+    branches: [{ id: "x", name: "X", color: "#112233" }],
+    bands: [{ id: "all", name: "All", from: 2000 }],
+    items: [{ id: "a", title: "A", year: 2001, branch: "x", band: "all" }],
+  }).join("\n");
+  assert.match(text, /only lore maps place items by band/);
+});
+
+test("when labels and era spans", () => {
+  assert.equal(itemWhen({ when: "M31" }), "M31");
+  assert.equal(itemWhen({ year: 2006 }), 2006);
+  assert.equal(itemWhen({}), null);
+  assert.equal(bandSpan({ from: 1987, to: 1997 }), "1987–1997");
+  assert.equal(bandSpan({ from: 2017 }), "2017–now");
+  assert.equal(bandSpan({ when: "M30–M31" }), "M30–M31");
+  assert.equal(bandSpan({}), null);
+});
+
+test("an event is a spoiler until you tick a title that tells it", () => {
+  const ev = {
+    toldIn: [
+      { map: "w", id: "a" },
+      { map: "w", id: "b" },
+    ],
+  };
+  assert.equal(isSpoiler(ev, new Map()), true);
+  assert.equal(isSpoiler(ev, new Map([["w", new Set(["x"])]])), true);
+  assert.equal(isSpoiler(ev, new Map([["w", new Set(["b"])]])), false);
+  assert.equal(isSpoiler({}, new Map()), false, "an event with no sources is never hidden");
 });

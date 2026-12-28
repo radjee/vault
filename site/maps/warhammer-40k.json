@@ -2,6 +2,7 @@
   "id": "warhammer-40k",
   "title": "Warhammer 40,000",
   "badge": "Beta",
+  "companion": "warhammer-40k-lore",
   "noun": {
     "one": "title",
     "many": "titles"
