@@ -160,9 +160,10 @@ test.describe("kinds (games // books)", () => {
   test("switching kind keeps a star that fits and drops one that doesn't", async ({ page }) => {
     await page.goto("./#/kinds-test?s=b1");
     const kinds = page.getByRole("group", { name: "Show" });
-    await kinds.getByRole("link", { name: /Books/ }).click();
+    // Pressed by keyboard: on a phone the open card (a bottom sheet) can cover the switch until the page scrolls.
+    await kinds.getByRole("link", { name: /Books/ }).press("Enter");
     await expect(page).toHaveURL(/s=b1/);
-    await kinds.getByRole("link", { name: /Games/ }).click();
+    await kinds.getByRole("link", { name: /Games/ }).press("Enter");
     await expect(page).not.toHaveURL(/s=/);
   });
 
