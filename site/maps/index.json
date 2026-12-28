@@ -54,6 +54,13 @@
       "title": "World of Warcraft",
       "subtitle": "The strategy games, World of Warcraft and every expansion, and the novels.",
       "accent": "#58c4dd"
+    },
+    {
+      "id": "fromsoftware",
+      "kicker": "35 titles · 4 trails",
+      "title": "FromSoftware",
+      "subtitle": "King's Field and Armored Core to the Souls games and Elden Ring, with the comics and tabletop games.",
+      "accent": "#e0913f"
     }
   ],
   "groups": [

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New map: FromSoftware (30 video games, 2 tabletop games, 3 comics): King's Field and Armored Core, the Souls games, Bloodborne,
+  Sekiro and Elden Ring with their expansions, other games, and the comics and tabletop games. The first step of #14.
 - A universe with a lore timeline keeps one title, with a Releases / Lore switch under it; the lore timeline no
   longer has its own card on the index or a "Trial" badge.
 - Lore maps: a universe's in-world history by era, each event linked to the titles that tell it, hidden until you

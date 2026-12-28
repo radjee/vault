@@ -296,6 +296,21 @@ test.describe("map groups (Warhammer)", () => {
   });
 });
 
+test("the FromSoftware map splits into games and books, and a game lists its expansions", async ({ page }) => {
+  await page.goto("./#/fromsoftware");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("FromSoftware");
+  await expect(page.getByRole("group", { name: "Show" }).getByRole("link")).toHaveText([
+    "All35",
+    "Games32",
+    "Books & comics3",
+  ]);
+  await expect(page.getByRole("group", { name: "Timeline" })).toHaveCount(0);
+  await page.goto("./#/fromsoftware?s=ds3");
+  await expect(page.locator(".panel")).toContainText("The Ringed City");
+  await page.goto("./#/fromsoftware?t=lineage");
+  await expect(page.locator(".star .order")).toHaveCount(7);
+});
+
 test("the Warcraft map splits into games and books, and its expansions run in order", async ({ page }) => {
   await page.goto("./#/warcraft");
   await expect(page.getByRole("group", { name: "Show" }).getByRole("link")).toHaveText(["All57", "Games25", "Books32"]);
