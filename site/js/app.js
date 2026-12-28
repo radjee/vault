@@ -10,6 +10,12 @@ import {
   themeToStyle,
   safeColor,
   viewForKind,
+  cleanRatings,
+  withRating,
+  makeBackup,
+  readBackup,
+  mergeProgress,
+  MAX_NOTE,
 } from "./lib.js";
 
 const hexOrNull = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : null);
@@ -17,7 +23,7 @@ const hexOrNull = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : null);
 const main = document.getElementById("main");
 const search = document.getElementById("search");
 const cache = new Map();
-let current = null; // { map, readSet, hiddenBranches, query, route }
+let current = null; // { map, group, readSet, ratings, hiddenBranches, query, route }
 let redrawLinks = () => {};
 
 /* ---------- tiny DOM helper ---------- */
@@ -61,17 +67,120 @@ const storeKey = (mapId) => `vault:v1:${mapId}:read`;
 function loadRead(mapId) {
   try {
     const list = JSON.parse(localStorage.getItem(storeKey(mapId)) || "[]");
-    return new Set(Array.isArray(list) ? list.filter((x) => typeof x === "string") : []);
+    return new Set(Array.isArray(list) ? list.filter((x) => typeof x === "string" && /^[a-z0-9-]+$/.test(x)) : []);
   } catch {
     return new Set();
   }
 }
+/** Returns false when the browser refused to store it (storage full or blocked). */
 function saveRead(mapId, set) {
   try {
-    localStorage.setItem(storeKey(mapId), JSON.stringify([...set]));
+    if (set.size) localStorage.setItem(storeKey(mapId), JSON.stringify([...set]));
+    else localStorage.removeItem(storeKey(mapId));
+    return true;
   } catch {
-    /* storage full or blocked: ticks just won't persist */
+    return false;
   }
+}
+
+// Personal scores and notes, per map: { [itemId]: { score?, note? } }.
+const ratingsKey = (mapId) => `vault:v1:${mapId}:ratings`;
+function loadRatings(mapId) {
+  try {
+    return cleanRatings(JSON.parse(localStorage.getItem(ratingsKey(mapId)) || "{}"));
+  } catch {
+    return {};
+  }
+}
+/** Returns false when the browser refused to store it (storage full or blocked). */
+function saveRatings(mapId, ratings) {
+  try {
+    if (Object.keys(ratings).length) localStorage.setItem(ratingsKey(mapId), JSON.stringify(ratings));
+    else localStorage.removeItem(ratingsKey(mapId));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Set when the last tick or score couldn't be stored; the card shows NOT_SAVED until a save works again.
+let lastSaveFailed = false;
+const NOT_SAVED = "Not saved: this browser's storage is full or blocked. Save a backup file and free some space.";
+
+/** Every map's saved ticks and ratings in this browser, for a backup file. */
+function allProgress() {
+  const maps = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const m = /^vault:v1:([a-z0-9-]+):(read|ratings)$/.exec(localStorage.key(i) || "");
+    if (m) maps[m[1]] = { read: [...loadRead(m[1])], ratings: loadRatings(m[1]) };
+  }
+  for (const [id, p] of Object.entries(maps)) if (!p.read.length && !Object.keys(p.ratings).length) delete maps[id];
+  return maps;
+}
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function exportProgress(status) {
+  const day = new Date().toISOString().slice(0, 10);
+  const maps = allProgress();
+  if (!Object.keys(maps).length) {
+    status.textContent = "Nothing to save yet: tick or score a title on any map first.";
+    return;
+  }
+  const blob = new Blob([JSON.stringify(makeBackup(maps, day), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = h("a", { href: url, download: `vault-backup-${day}.json` });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = `Saved ${plural(Object.keys(maps).length, "map", "maps")} to vault-backup-${day}.json.`;
+}
+
+async function importProgress(file, status, knownMapIds) {
+  if (!file) return;
+  if (file.size > 1_000_000) {
+    status.textContent = "That file is too big to be a Vault backup.";
+    return;
+  }
+  let incoming;
+  try {
+    incoming = readBackup(await file.text());
+  } catch (err) {
+    status.textContent = err.message;
+    return;
+  }
+  // Only maps the Vault has: a file can't fill storage with made-up ones.
+  for (const mapId of Object.keys(incoming)) if (!knownMapIds.has(mapId)) delete incoming[mapId];
+  let ticks = 0;
+  let scores = 0;
+  // All or nothing: if the browser refuses any write, put every key back as it was.
+  const keys = Object.keys(incoming).flatMap((id) => [storeKey(id), ratingsKey(id)]);
+  const before = new Map(keys.map((k) => [k, localStorage.getItem(k)]));
+  let ok = true;
+  for (const [mapId, p] of Object.entries(incoming)) {
+    const merged = mergeProgress({ read: [...loadRead(mapId)], ratings: loadRatings(mapId) }, p);
+    ok = saveRead(mapId, new Set(merged.read)) && saveRatings(mapId, merged.ratings);
+    if (!ok) break;
+    ticks += p.read.length;
+    scores += Object.keys(p.ratings).length;
+  }
+  if (!ok) {
+    for (const [k, v] of before) {
+      try {
+        if (v == null) localStorage.removeItem(k);
+        else localStorage.setItem(k, v);
+      } catch {
+        /* putting back an old value only shrinks or keeps the size */
+      }
+    }
+    status.textContent = "Couldn't load the file: this browser's storage is full or blocked. Nothing was changed.";
+    return;
+  }
+  const n = Object.keys(incoming).length;
+  status.textContent = n
+    ? `Read ${plural(ticks, "tick", "ticks")} and ${plural(scores, "rating", "ratings")} for ${plural(n, "map", "maps")} from the file, and added them to what was here.`
+    : "That backup has no ticks or ratings for maps in this Vault.";
 }
 
 /* ---------- theme ---------- */
@@ -119,6 +228,37 @@ async function render() {
 }
 
 /* ---------- index ---------- */
+/** Save or load every map's ticks and ratings as a file, so they survive a cleared browser. */
+function backupSection(knownMapIds) {
+  const status = h("p", { class: "small backup-status", role: "status" });
+  const file = h("input", {
+    type: "file",
+    accept: ".json,application/json",
+    hidden: true,
+    "aria-label": "Backup file to load",
+    onchange: async (e) => {
+      await importProgress(e.target.files[0], status, knownMapIds);
+      e.target.value = "";
+    },
+  });
+  return h(
+    "section",
+    { class: "about backup" },
+    h("h2", { text: "Your ticks and ratings" }),
+    h("p", {
+      text: "They are kept in this browser only. Save them to a file to keep them safe, or to move them to another browser. Loading a file adds to what is here.",
+    }),
+    h(
+      "div",
+      { class: "backup-actions" },
+      h("button", { class: "pill", type: "button", onclick: () => exportProgress(status) }, "Save to a file"),
+      h("button", { class: "pill", type: "button", onclick: () => file.click() }, "Load from a file"),
+      file,
+    ),
+    status,
+  );
+}
+
 const mapCard = (m) =>
   h(
     "a",
@@ -190,6 +330,7 @@ async function renderIndex(isCurrent, groupId) {
         ...groups.filter((g) => index.maps.some((m) => m.group === g.id)).map(groupCard),
         ...index.maps.filter((m) => !m.group).map(mapCard),
       ]),
+      backupSection(new Set(index.maps.map((m) => m.id))),
     ),
   );
 }
@@ -209,7 +350,14 @@ async function renderMap(route, isCurrent) {
   if (!sameMap) {
     const entry = (index.maps || []).find((m) => m.id === map.id);
     const group = entry?.group ? (index.groups || []).find((g) => g.id === entry.group) || null : null;
-    current = { map, group, readSet: loadRead(map.id), hiddenBranches: new Set(), query: "" };
+    current = {
+      map,
+      group,
+      readSet: loadRead(map.id),
+      ratings: loadRatings(map.id),
+      hiddenBranches: new Set(),
+      query: "",
+    };
     search.value = "";
     applyTheme(map.theme);
   }
@@ -460,6 +608,7 @@ function buildMapView() {
             const order = trailOrder.get(item.id);
             const itemKind = kindById.get(item.kind);
             const isRead = readSet.has(item.id);
+            const score = current.ratings[item.id]?.score;
             return h(
               "button",
               {
@@ -479,6 +628,7 @@ function buildMapView() {
                   itemKind?.one || itemKind?.name,
                   branch?.name,
                   isRead && readWord,
+                  score && `your score ${score} of 5`,
                 ]
                   .filter(Boolean)
                   .join(", "),
@@ -486,6 +636,7 @@ function buildMapView() {
               },
               h("span", { class: "glyph" }),
               order && h("span", { class: "order", text: String(order) }),
+              score && h("span", { class: "score", "aria-hidden": "true", text: `★${score}` }),
               h(
                 "span",
                 { class: "title" },
@@ -551,7 +702,10 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
           class: "small",
           text: `A ✦ marks a ${noun.one} whose place on the map is argued; its card says why.`,
         }),
-        h("p", { class: "small", text: `Your ticks are kept in this browser only.` }),
+        h("p", {
+          class: "small",
+          text: "Your ticks, scores and notes are kept in this browser only. Save them to a file from the Vault's front page.",
+        }),
       ),
     );
   }
@@ -621,15 +775,19 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
           "data-focus": "tick",
           "aria-pressed": String(isRead),
           onclick: () => {
-            if (readSet.has(item.id)) readSet.delete(item.id);
-            else readSet.add(item.id);
-            saveRead(map.id, readSet);
+            // Re-read first, so a backup loaded in another tab isn't overwritten by this tab's old copy.
+            const fresh = loadRead(map.id);
+            if (fresh.has(item.id)) fresh.delete(item.id);
+            else fresh.add(item.id);
+            lastSaveFailed = !saveRead(map.id, fresh);
+            current.readSet = fresh;
             render();
           },
         },
         h("span", { class: "box", text: isRead ? "✓" : "" }),
         isRead ? `Marked as ${readWord}` : map.tickLabel || `Mark as ${readWord}`,
       ),
+      buildRating(item),
       item.parts &&
         item.parts.length > 0 && [
           h("h3", {
@@ -665,6 +823,59 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
     ),
   );
   return panel;
+}
+
+/** Your score (1–5, click again to clear) and a note, for one title. Kept in this browser. */
+function buildRating(item) {
+  const { map } = current;
+  const mine = current.ratings[item.id] || {};
+  const status = h("p", { class: "small save-status", role: "status", text: lastSaveFailed ? NOT_SAVED : "" });
+  const save = (patch) => {
+    // Re-read first, so a backup loaded in another tab isn't overwritten by this tab's old copy.
+    current.ratings = withRating(loadRatings(map.id), item.id, patch);
+    lastSaveFailed = !saveRatings(map.id, current.ratings);
+    status.textContent = lastSaveFailed ? NOT_SAVED : "";
+  };
+  const noteId = `note-${item.id}`;
+  return h(
+    "div",
+    { class: "rating" },
+    h("span", { class: "label", id: `score-label-${item.id}`, text: "Your score" }),
+    h(
+      "div",
+      { class: "score-buttons", role: "group", "aria-labelledby": `score-label-${item.id}` },
+      [1, 2, 3, 4, 5].map((n) =>
+        h(
+          "button",
+          {
+            type: "button",
+            class: ["score-btn", mine.score >= n && "on"].filter(Boolean).join(" "),
+            "data-focus": `score:${n}`,
+            "aria-pressed": String(mine.score === n),
+            "aria-label": `${n} of 5`,
+            title: mine.score === n ? "Click again to clear" : `${n} of 5`,
+            onclick: () => {
+              save({ score: mine.score === n ? null : n });
+              render();
+            },
+          },
+          "★",
+        ),
+      ),
+    ),
+    h("label", { class: "label", for: noteId, text: "Your note" }),
+    h("textarea", {
+      id: noteId,
+      class: "note",
+      rows: "3",
+      maxlength: String(MAX_NOTE),
+      placeholder: "What did you think?",
+      // Saved as you type; no re-render, so the cursor stays put.
+      oninput: (e) => save({ note: e.target.value }),
+      text: mine.note || "",
+    }),
+    status,
+  );
 }
 
 /** The singular name of an item's kind ("Book"), if the map has kinds. */

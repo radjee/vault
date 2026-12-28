@@ -160,9 +160,10 @@ test.describe("kinds (games // books)", () => {
   test("switching kind keeps a star that fits and drops one that doesn't", async ({ page }) => {
     await page.goto("./#/kinds-test?s=b1");
     const kinds = page.getByRole("group", { name: "Show" });
-    await kinds.getByRole("link", { name: /Books/ }).click();
+    // Pressed by keyboard: on a phone the open card (a bottom sheet) can cover the switch until the page scrolls.
+    await kinds.getByRole("link", { name: /Books/ }).press("Enter");
     await expect(page).toHaveURL(/s=b1/);
-    await kinds.getByRole("link", { name: /Games/ }).click();
+    await kinds.getByRole("link", { name: /Games/ }).press("Enter");
     await expect(page).not.toHaveURL(/s=/);
   });
 
@@ -321,4 +322,195 @@ test("the Warcraft map splits into games and books, and its expansions run in or
     "wow-the-war-within",
     "wow-midnight",
   ]);
+});
+
+test.describe("your score and note", () => {
+  test("rate, change and clear a score; it shows on the star and survives a reload", async ({ page }) => {
+    await page.goto("./#/languages?s=c");
+    const scores = page.getByRole("group", { name: "Your score" });
+    await scores.getByRole("button", { name: "4 of 5", exact: true }).click();
+    await expect(scores.getByRole("button", { name: "4 of 5", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('.star[data-id="c"] .score')).toHaveText("★4");
+    await expect(page.locator('.star[data-id="c"]')).toHaveAttribute("aria-label", /your score 4 of 5/);
+    await page.reload();
+    await expect(page.locator('.star[data-id="c"] .score')).toHaveText("★4");
+    await scores.getByRole("button", { name: "2 of 5", exact: true }).click();
+    await expect(page.locator('.star[data-id="c"] .score')).toHaveText("★2");
+    // clicking the chosen score again clears it
+    await scores.getByRole("button", { name: "2 of 5", exact: true }).click();
+    await expect(page.locator('.star[data-id="c"] .score')).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator('.star[data-id="c"] .score')).toHaveCount(0);
+  });
+
+  test("a note is saved as you type and survives a reload", async ({ page }) => {
+    await page.goto("./#/languages?s=c");
+    await page.getByLabel("Your note").fill("Learned it from K&R.");
+    await page.reload();
+    await expect(page.getByLabel("Your note")).toHaveValue("Learned it from K&R.");
+    await page.getByLabel("Your note").fill("");
+    await page.reload();
+    await expect(page.getByLabel("Your note")).toHaveValue("");
+    expect(await page.evaluate(() => localStorage.getItem("vault:v1:languages:ratings"))).toBeNull();
+  });
+
+  test("a note being typed is kept when a score is clicked", async ({ page }) => {
+    await page.goto("./#/languages?s=c");
+    await page.getByLabel("Your note").fill("half a tho");
+    await page.getByRole("button", { name: "3 of 5", exact: true }).click();
+    await expect(page.getByLabel("Your note")).toHaveValue("half a tho");
+  });
+
+  test("saving with nothing ticked or scored says so", async ({ page }) => {
+    await page.goto("./");
+    await page.getByRole("button", { name: "Save to a file" }).click();
+    await expect(page.getByRole("status")).toHaveText(/^Nothing to save yet/);
+  });
+
+  test("scores work by keyboard and keep focus", async ({ page }) => {
+    await page.goto("./#/languages?s=c");
+    await page.getByRole("button", { name: "3 of 5", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "3 of 5", exact: true })).toBeFocused();
+    await expect(page.getByRole("button", { name: "3 of 5", exact: true })).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+test.describe("saving and loading ticks and ratings", () => {
+  test("save to a file downloads every map's ticks and ratings", async ({ page }) => {
+    await page.goto("./#/languages?s=c");
+    await page.getByRole("button", { name: /I have|Mark as/ }).click();
+    await page.getByRole("button", { name: "5 of 5", exact: true }).click();
+    await page.goto("./");
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Save to a file" }).click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(/^vault-backup-\d{4}-\d{2}-\d{2}\.json$/);
+    const data = JSON.parse(await (await download.createReadStream()).toArray().then((b) => Buffer.concat(b)));
+    expect(data.vault).toBe(1);
+    expect(data.maps.languages).toEqual({ read: ["c"], ratings: { c: { score: 5 } } });
+    await expect(page.getByRole("status")).toHaveText(/^Saved 1 map to vault-backup-/);
+  });
+
+  test("load from a file adds to what is here", async ({ page }) => {
+    await page.goto("./#/languages?s=c");
+    await page.getByRole("button", { name: "2 of 5", exact: true }).click();
+    await page.goto("./");
+    const backup = {
+      vault: 1,
+      exportedAt: "2026-12-28",
+      maps: { languages: { read: ["rust"], ratings: { rust: { score: 5, note: "fast" }, c: { score: 4 } } } },
+    };
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "vault-backup.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(backup)),
+    });
+    await expect(page.getByRole("status")).toHaveText(
+      "Read 1 tick and 2 ratings for 1 map from the file, and added them to what was here.",
+    );
+    await page.goto("./#/languages?s=rust");
+    await expect(page.locator('.star[data-id="rust"] .score')).toHaveText("★5");
+    await expect(page.locator('.star[data-id="rust"]')).toHaveClass(/\bread\b/);
+    // the file's score wins over the one that was here
+    await expect(page.locator('.star[data-id="c"] .score')).toHaveText("★4");
+    await expect(page.getByLabel("Your note")).toHaveValue("fast");
+  });
+
+  test("a file that isn't a backup is refused with a message", async ({ page }) => {
+    await page.goto("./");
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "notes.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"hello": "world"}'),
+    });
+    await expect(page.getByRole("status")).toHaveText("This isn't a Vault backup file.");
+  });
+});
+
+test.describe("ratings when storage misbehaves", () => {
+  // Make writes to keys starting with sessionStorage "full" fail, as when the browser's storage is full.
+  const fillStorage = (page) =>
+    page.addInitScript(() => {
+      const real = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        const full = sessionStorage.getItem("full");
+        if (full && String(k).startsWith(full)) {
+          throw new DOMException("full", "QuotaExceededError");
+        }
+        return real.call(this, k, v);
+      };
+    });
+
+  test("a note that can't be stored says so", async ({ page }) => {
+    await fillStorage(page);
+    await page.goto("./#/languages?s=c");
+    await page.evaluate(() => sessionStorage.setItem("full", "vault:"));
+    await page.getByLabel("Your note").fill("important thought");
+    await expect(page.locator(".save-status")).toHaveText(/^Not saved/);
+    await page.getByRole("button", { name: "4 of 5", exact: true }).click();
+    await expect(page.locator(".save-status")).toHaveText(/^Not saved/);
+  });
+
+  test("a file that can't be stored changes nothing and says so", async ({ page }) => {
+    await fillStorage(page);
+    await page.goto("./#/languages?s=c");
+    await page.getByRole("button", { name: "2 of 5", exact: true }).click();
+    await page.goto("./");
+    // the first map in the file saves, the second can't: the first must be put back
+    await page.evaluate(() => sessionStorage.setItem("full", "vault:v1:electronic"));
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "b.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({
+          vault: 1,
+          maps: { languages: { read: ["rust"], ratings: { c: { score: 5 } } }, electronic: { read: ["house"] } },
+        }),
+      ),
+    });
+    await expect(page.getByRole("status")).toHaveText(/^Couldn't load the file.*Nothing was changed\.$/);
+    const stored = await page.evaluate(() => ({
+      ratings: localStorage.getItem("vault:v1:languages:ratings"),
+      read: localStorage.getItem("vault:v1:languages:read"),
+      electronic: localStorage.getItem("vault:v1:electronic:read"),
+    }));
+    expect(stored).toEqual({ ratings: '{"c":{"score":2}}', read: null, electronic: null });
+  });
+
+  test("a file can only load maps the Vault has", async ({ page }) => {
+    await page.goto("./");
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "b.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({ vault: 1, maps: { "ghost-map": { read: ["a"] }, zz1: { read: ["b"] } } })),
+    });
+    await expect(page.getByRole("status")).toHaveText("That backup has no ticks or ratings for maps in this Vault.");
+    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  });
+
+  test("a load in another tab isn't undone by this tab's next click", async ({ page, context }) => {
+    await page.goto("./#/languages?s=rust");
+    const other = await context.newPage();
+    await other.goto("./");
+    await other.locator('input[type="file"]').setInputFiles({
+      name: "b.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({ vault: 1, maps: { languages: { read: ["c"], ratings: { c: { score: 5, note: "kept" } } } } }),
+      ),
+    });
+    await expect(other.getByRole("status")).toHaveText(/^Read 1 tick/);
+    await page.getByRole("button", { name: "3 of 5", exact: true }).click();
+    await page.getByRole("button", { name: /I have|Mark as/ }).click();
+    const stored = await page.evaluate(() => ({
+      read: JSON.parse(localStorage.getItem("vault:v1:languages:read")).sort(),
+      ratings: JSON.parse(localStorage.getItem("vault:v1:languages:ratings")),
+    }));
+    expect(stored).toEqual({
+      read: ["c", "rust"],
+      ratings: { c: { score: 5, note: "kept" }, rust: { score: 3 } },
+    });
+  });
 });

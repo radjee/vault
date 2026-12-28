@@ -2,7 +2,14 @@
 
 Timeline maps of a field: what came first, what branched from what, and where to start.
 Each map is one JSON file with its own look. Plain HTML, CSS and JavaScript: no build step, no
-external requests, no tracking. Readers' ticks are kept in their own browser (`localStorage`).
+external requests, no tracking. Readers' ticks, scores (1–5) and notes are kept in their own browser (`localStorage`):
+`vault:v1:<mapId>:read` holds a list of ticked ids, `vault:v1:<mapId>:ratings` holds
+`{ "<itemId>": { "score": 4, "note": "…" } }`. Nothing leaves the browser. The front page can save all of it to a
+file (`{ "vault": 1, "exportedAt": "…", "maps": { "<mapId>": { "read": [], "ratings": {} } } }`) and load such a
+file back; loading adds ticks, and for each title the file's score and note win (a field the file doesn't have
+is kept). A file can only load maps this Vault has, and if the browser refuses any write (storage full or blocked)
+nothing is changed. Note for privacy: browser storage is shared by every page on the same origin, so other GitHub
+Pages sites under the same account (`<user>.github.io/…`) could read these notes; a custom domain avoids that.
 
 Maps: **Programming languages** (gold star chart), **Electronic music** (neon, condensed type,
 scanlines) and **Arkham Horror: The Card Game** (every box, campaign and investigator, split by kind;

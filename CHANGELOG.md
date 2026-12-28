@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Your score and note: give any title 1–5 stars and a note, kept in this browser and shown on the map. Save
+  every map's ticks and ratings to a file from the front page, and load them back (#11).
 - New map: World of Warcraft (25 games, 32 books): the strategy games, every expansion, other games and the
   novels. Years from Wikipedia, authors from Open Library.
 - Map groups: several maps can sit under one card on the index, with a group page and a breadcrumb
