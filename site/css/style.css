@@ -739,6 +739,17 @@ select {
 .rels a {
   text-decoration: none;
 }
+.star.spoiler .title {
+  font-style: italic;
+  color: var(--muted);
+}
+.star.spoiler .glyph {
+  opacity: 0.45;
+}
+.chip .ticked {
+  color: var(--accent);
+}
+
 .star .score {
   position: absolute;
   top: 0;

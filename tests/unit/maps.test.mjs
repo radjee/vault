@@ -32,3 +32,29 @@ for (const file of files) {
     }
   });
 }
+
+test("links between maps point at maps and items that exist", async () => {
+  const maps = new Map();
+  for (const file of files) {
+    const map = JSON.parse(await readFile(new URL(file, dir), "utf8"));
+    maps.set(map.id, map);
+  }
+  const problems = [];
+  for (const map of maps.values()) {
+    if (map.companion) {
+      const other = maps.get(map.companion);
+      if (!other) problems.push(`${map.id}: companion "${map.companion}" is not a map`);
+      else if (other.companion !== map.id) problems.push(`${map.id}: "${other.id}" doesn't name it as its companion`);
+    }
+    for (const item of map.items) {
+      for (const t of item.toldIn || []) {
+        const other = maps.get(t.map);
+        if (!other) problems.push(`${map.id}/${item.id}: told in unknown map "${t.map}"`);
+        else if (!other.items.some((i) => i.id === t.id)) {
+          problems.push(`${map.id}/${item.id}: told in "${t.map}/${t.id}", which isn't on that map`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});

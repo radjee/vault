@@ -32,6 +32,14 @@
       "accent": "#d4553f"
     },
     {
+      "id": "warhammer-40k-lore",
+      "group": "warhammer",
+      "kicker": "17 events · 1 trail",
+      "title": "Warhammer 40,000: the lore",
+      "subtitle": "The story in its own order, from the Great Crusade through the Horus Heresy and beyond.",
+      "accent": "#c8a55a"
+    },
+    {
       "id": "age-of-sigmar",
       "group": "warhammer",
       "kicker": "26 titles · 4 trails",
@@ -51,7 +59,7 @@
     {
       "id": "warhammer",
       "title": "Warhammer",
-      "subtitle": "Two settings from Games Workshop: the 41st millennium and the Mortal Realms. Games and books for each.",
+      "subtitle": "Two settings from Games Workshop: the 41st millennium and the Mortal Realms. Games and books for each, and a first lore timeline.",
       "accent": "#d4553f"
     }
   ]

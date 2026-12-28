@@ -255,16 +255,20 @@ test("every older Arkham campaign lists its six mythos packs", async ({ page }) 
 test.describe("map groups (Warhammer)", () => {
   test("the index shows the group as one card listing its maps", async ({ page }) => {
     await page.goto("./");
-    const card = page.getByRole("link", { name: /Warhammer.*2 maps|2 maps.*Warhammer/s });
+    const card = page.getByRole("link", { name: /Warhammer.*3 maps|3 maps.*Warhammer/s });
     await expect(card).toBeVisible();
-    await expect(card.locator(".group-maps li")).toHaveText(["Warhammer 40,000", "Age of Sigmar"]);
+    await expect(card.locator(".group-maps li")).toHaveText([
+      "Warhammer 40,000",
+      "Warhammer 40,000: the lore",
+      "Age of Sigmar",
+    ]);
     // grouped maps are not repeated as their own cards on the index
     await expect(page.locator(".card", { hasText: "Tabletop editions, video games and novels" })).toHaveCount(0);
   });
 
   test("the group page lists its maps, and a map's breadcrumb leads back to it", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("link", { name: /2 maps/ }).click();
+    await page.getByRole("link", { name: /3 maps/ }).click();
     await expect(page).toHaveURL(/#\/\?g=warhammer$/);
     await expect(page.getByRole("heading", { level: 1, name: "Warhammer" })).toBeVisible();
     await page.getByRole("link", { name: /Age of Sigmar/ }).click();
@@ -512,5 +516,84 @@ test.describe("ratings when storage misbehaves", () => {
       read: ["c", "rust"],
       ratings: { c: { score: 5, note: "kept" }, rust: { score: 3 } },
     });
+  });
+});
+
+test.describe("lore maps (Warhammer 40,000 trial)", () => {
+  test("events stay hidden, grey and unsearchable until a title that tells them is ticked", async ({ page }) => {
+    await page.goto("./#/warhammer-40k-lore?s=horus-falls");
+    const star = page.locator('.star[data-id="horus-falls"]');
+    await expect(star).toHaveClass(/\bspoiler\b/);
+    await expect(star.locator(".title")).toHaveText("Hidden event");
+    await expect(star).toHaveAttribute("style", /--c: #888888/);
+    const card = page.getByRole("complementary", { name: "Hidden event details" });
+    await expect(card).toContainText("False Gods");
+    await expect(card).not.toContainText("Chaos cult");
+    // typing a hidden event's title doesn't find it
+    await page.getByRole("searchbox").fill("Horus falls");
+    await expect(star).toHaveClass(/\bhidden\b/);
+    // an event no title tells is never hidden
+    await expect(page.locator('.star[data-id="necrons-wake"] .title')).toHaveText("The Necrons wake");
+  });
+
+  test("ticking the book on the release map reveals the event", async ({ page }) => {
+    await page.goto("./#/warhammer-40k?s=false-gods");
+    await expect(page.getByText("It tells an event on the lore timeline; tick it to see it.")).toBeVisible();
+    await page.getByRole("button", { name: /I have played or read this/ }).click();
+    await page.getByRole("link", { name: "Horus falls" }).click();
+    await expect(page).toHaveURL(/#\/warhammer-40k-lore\?s=horus-falls$/);
+    await expect(page.getByRole("heading", { level: 2, name: "Horus falls" })).toBeVisible();
+    await expect(page.locator(".panel")).toContainText("Chaos cult");
+    await expect(page.locator(".panel .chip", { hasText: "False Gods" }).locator(".ticked")).toBeVisible();
+    // other events stay hidden
+    await expect(page.locator('.star[data-id="calth"] .title')).toHaveText("Hidden event");
+  });
+
+  test("Show spoilers reveals every event, and is remembered", async ({ page }) => {
+    await page.goto("./#/warhammer-40k-lore");
+    const toggle = page.getByRole("button", { name: "Show spoilers" });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(page.getByRole("button", { name: "Show spoilers" })).toBeFocused();
+    await expect(page.locator(".star.spoiler")).toHaveCount(0);
+    await page.reload();
+    await expect(page.locator('.star[data-id="calth"] .title')).toHaveText("The attack on Calth");
+    await page.getByRole("button", { name: "Show spoilers" }).click();
+    await expect(page.locator('.star[data-id="calth"] .title')).toHaveText("Hidden event");
+  });
+
+  test("the lore map and the release map link to each other", async ({ page }) => {
+    await page.goto("./#/warhammer-40k-lore");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Warhammer 40,000: the lore");
+    await expect(page.locator(".band .years").first()).toHaveText("About two centuries, to early M31");
+    await page.getByRole("link", { name: "Release timeline →" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Warhammer 40,000");
+    await page.getByRole("link", { name: "Lore timeline →" }).click();
+    await expect(page).toHaveURL(/#\/warhammer-40k-lore$/);
+  });
+
+  test("the Heresy trail runs in story order, and hidden events show no trail number", async ({ page }) => {
+    await page.goto("./#/warhammer-40k-lore?t=heresy");
+    await expect(page.locator(".star.spoiler .order")).toHaveCount(0);
+    await page.getByRole("button", { name: "Show spoilers" }).click();
+    await expect(page.locator('.star[data-id="horus-warmaster"] .order')).toHaveText("1");
+    await expect(page.locator('.star[data-id="horus-slain"] .order')).toHaveText("10");
+  });
+
+  test("a search stays blind to hidden events when the map redraws", async ({ page }) => {
+    await page.goto("./#/warhammer-40k-lore");
+    await page.getByRole("searchbox").fill("Calth");
+    // toggling a branch in the key redraws every star with the search still in the box
+    await page.getByRole("button", { name: "Key", exact: true }).click();
+    await page.getByRole("button", { name: "The wider galaxy" }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue("Calth");
+    await expect(page.locator('.star[data-id="calth"]')).toHaveClass(/\bhidden\b/);
+  });
+
+  test("a ticked title is announced as ticked in a Told in link", async ({ page }) => {
+    await page.goto("./#/warhammer-40k?s=know-no-fear");
+    await page.getByRole("button", { name: /I have played or read this/ }).click();
+    await page.goto("./#/warhammer-40k-lore?s=calth");
+    await expect(page.locator(".panel").getByRole("link", { name: "Know No Fear (ticked)" })).toBeVisible();
   });
 });

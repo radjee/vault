@@ -13,9 +13,9 @@ Pages sites under the same account (`<user>.github.io/…`) could read these not
 
 Maps: **Programming languages** (gold star chart), **Electronic music** (neon, condensed type,
 scanlines) and **Arkham Horror: The Card Game** (every box, campaign and investigator, split by kind;
-built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** group holds two more:
-**Warhammer 40,000** and **Age of Sigmar**, each split into games and books.
-**World of Warcraft** covers the strategy games, every expansion and the novels.
+built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** group holds three more:
+**Warhammer 40,000** and **Age of Sigmar**, each split into games and books, and **Warhammer 40,000: the lore**, a
+first lore map (a trial) linked to the 40k map. **World of Warcraft** covers the strategy games, every expansion and the novels.
 
 ## Run it
 
@@ -33,6 +33,23 @@ npm run test:e2e   # browser tests, phone + desktop
 1. Copy `site/maps/languages.json` to `site/maps/<id>.json` and set `"id": "<id>"`.
 2. Add an entry to `site/maps/index.json` (`kicker` must say the right item and trail counts).
 3. `npm test` tells you exactly what is wrong with the data.
+
+### Lore maps
+
+A lore map is a universe's in-world history instead of its release history. Set `"axis": "lore"`, and:
+
+- `bands` are eras in story order: `{ "id", "name", "when"? }`, where `when` is a label such as `"Early M31"` (no
+  `from`/`to`).
+- Each item names its era in `band` and its place in it with a number `order` (no `year`); `when` is an optional
+  in-world label.
+- `toldIn: [{ "map": "<mapId>", "id": "<itemId>" }]` lists the titles that tell the event, on other maps. The card
+  shows them as links, with a ✓ for ones you've ticked.
+- `companion: "<mapId>"` links a lore map and its release map both ways ("Lore timeline →" / "Release timeline →").
+  On the release map, a title's card lists the events it tells once you've ticked it.
+
+Spoilers: an event with `toldIn` stays hidden (grey, titled "Hidden event", not found by search) until you tick one of
+the titles that tell it, or press **Show spoilers** (remembered in `vault:v1:spoilers`). `npm test` checks that every
+`toldIn` and `companion` points at a map and an item that exist, and that companions name each other.
 
 ### Groups
 

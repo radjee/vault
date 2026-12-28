@@ -1,0 +1,355 @@
+{
+  "id": "warhammer-40k-lore",
+  "title": "Warhammer 40,000: the lore",
+  "badge": "Trial",
+  "axis": "lore",
+  "companion": "warhammer-40k",
+  "noun": {
+    "one": "event",
+    "many": "events"
+  },
+  "readWord": "known",
+  "tickLabel": "I know this part of the story",
+  "intro": "The history of the 41st millennium in story order, not release order: from the Great Crusade through the Horus Heresy and beyond. Each event links to the books and games that tell it. Events from titles you haven't ticked on the release map stay hidden until you do, or until you press Show spoilers.",
+  "howTo": "Eras run down the page in story order. Each event says which titles tell it; tick those on the release map to reveal it.",
+  "theme": {
+    "accent": "#c8a55a",
+    "accentInk": "#160f04",
+    "bg": "#0a0908",
+    "bg2": "#14110f",
+    "line": "#241e1a",
+    "line2": "#352c26",
+    "text": "#ebe3d6",
+    "muted": "#a69a8a",
+    "faint": "#6f6559",
+    "glowA": "#c8a55a14",
+    "glowB": "#d4553f10",
+    "display": "serif",
+    "texture": "stars"
+  },
+  "branches": [
+    {
+      "id": "imperium",
+      "name": "The Emperor and the Imperium",
+      "color": "#c8a55a",
+      "description": "The Emperor, his Crusade and his Imperium."
+    },
+    {
+      "id": "loyalists",
+      "name": "Loyalists",
+      "color": "#6aa6e8",
+      "description": "Those who stay loyal when the Heresy begins."
+    },
+    {
+      "id": "traitors",
+      "name": "Horus and the traitors",
+      "color": "#d4553f",
+      "description": "Horus, the traitor Legions and Chaos."
+    },
+    {
+      "id": "galaxy",
+      "name": "The wider galaxy",
+      "color": "#a3a3b8",
+      "description": "Events beyond the Imperium's own wars."
+    }
+  ],
+  "bands": [
+    {
+      "id": "crusade",
+      "name": "The Great Crusade",
+      "when": "About two centuries, to early M31"
+    },
+    {
+      "id": "heresy",
+      "name": "The Horus Heresy",
+      "when": "Early M31"
+    },
+    {
+      "id": "siege",
+      "name": "The Siege of Terra",
+      "when": "The end of the Heresy"
+    },
+    {
+      "id": "m41",
+      "name": "The 41st millennium",
+      "when": "About 10,000 years later"
+    },
+    {
+      "id": "rift",
+      "name": "After the 41st millennium"
+    }
+  ],
+  "items": [
+    {
+      "id": "great-crusade",
+      "title": "The Great Crusade",
+      "band": "crusade",
+      "order": 1,
+      "branch": "imperium",
+      "blurb": "The Emperor's Legions of Space Marines carry the new Imperium across the galaxy. In about two centuries the Crusade reaches worlds more than 50,000 light years from Sol.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "horus-rising"
+        }
+      ]
+    },
+    {
+      "id": "lorgar-censured",
+      "title": "Lorgar is censured",
+      "band": "crusade",
+      "order": 2,
+      "branch": "traitors",
+      "blurb": "Decades before the rebellion, the Word Bearers worship the Emperor as a god. He humiliates Lorgar and the whole Legion for it, and two of Lorgar's closest lieutenants, secretly loyal to Chaos, begin to turn him.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "the-first-heretic"
+        }
+      ]
+    },
+    {
+      "id": "horus-warmaster",
+      "title": "Horus is made Warmaster",
+      "band": "crusade",
+      "order": 3,
+      "branch": "imperium",
+      "blurb": "In the 203rd year of the Crusade the Emperor makes Horus commander of all its forces, and returns to Terra to work in secret on a project not even Horus knows about.",
+      "when": "Early M31",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "horus-rising"
+        }
+      ]
+    },
+    {
+      "id": "horus-falls",
+      "title": "Horus falls",
+      "band": "heresy",
+      "order": 1,
+      "branch": "traitors",
+      "blurb": "Wounded by a Chaos-tainted weapon, Horus is taken against Imperial doctrine to a temple known for healing. It is the seat of a Chaos cult, and he is turned.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "false-gods"
+        }
+      ]
+    },
+    {
+      "id": "magnus-warning",
+      "title": "Magnus's warning",
+      "band": "heresy",
+      "order": 2,
+      "branch": "imperium",
+      "blurb": "Magnus learns through sorcery that Horus will betray the Emperor, and tries to warn him through sorcery too. The intrusion lets daemons into the webway beneath the Imperial Palace.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "a-thousand-sons"
+        },
+        {
+          "map": "warhammer-40k",
+          "id": "the-master-of-mankind"
+        }
+      ]
+    },
+    {
+      "id": "isstvan-iii",
+      "title": "The betrayal of Isstvan III",
+      "band": "heresy",
+      "order": 3,
+      "branch": "traitors",
+      "blurb": "The first open move of the Heresy: the parts of four Legions that Horus can't turn are ambushed during a planetary invasion.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "galaxy-in-flames"
+        }
+      ]
+    },
+    {
+      "id": "eisenstein",
+      "title": "The flight of the Eisenstein",
+      "band": "heresy",
+      "order": 4,
+      "branch": "loyalists",
+      "blurb": "Loyal survivors of Isstvan III escape on a Death Guard frigate and cross the galaxy to warn Terra.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "the-flight-of-the-eisenstein"
+        }
+      ]
+    },
+    {
+      "id": "calth",
+      "title": "The attack on Calth",
+      "band": "heresy",
+      "order": 5,
+      "branch": "traitors",
+      "blurb": "The Word Bearers make a surprise assault on Calth, a world of Ultramar, the Ultramarines' home.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "know-no-fear"
+        }
+      ]
+    },
+    {
+      "id": "webway-war",
+      "title": "The war in the webway",
+      "band": "heresy",
+      "order": 6,
+      "branch": "imperium",
+      "blurb": "Beneath the Imperial Palace, the Emperor, the Custodian Guard, the Sisters of Silence and the Mechanicum fight to hold the webway's gates nearest Terra.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "the-master-of-mankind"
+        }
+      ]
+    },
+    {
+      "id": "solar-war",
+      "title": "The Solar War",
+      "band": "siege",
+      "order": 1,
+      "branch": "traitors",
+      "blurb": "The Siege of Terra begins with a vast void war in the Solar System, as Horus fights through Dorn's defences on its planets and moons.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "the-solar-war"
+        }
+      ]
+    },
+    {
+      "id": "time-stops",
+      "title": "Time stops on Terra",
+      "band": "siege",
+      "order": 2,
+      "branch": "traitors",
+      "blurb": "The warp halts time on Terra. With Guilliman's fleet hours away, Horus lowers his flagship's shields to lure the Emperor aboard.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "end-and-the-death-1"
+        }
+      ]
+    },
+    {
+      "id": "horus-slain",
+      "title": "Horus is slain",
+      "band": "siege",
+      "order": 3,
+      "branch": "imperium",
+      "blurb": "On the bridge of the Vengeful Spirit, Horus mortally wounds the Emperor, who destroys him body and soul. Time resumes, and the dying Emperor is carried back to Terra.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "end-and-the-death-3"
+        }
+      ]
+    },
+    {
+      "id": "sabbat-worlds",
+      "title": "The Sabbat Worlds Crusade",
+      "band": "m41",
+      "order": 1,
+      "branch": "imperium",
+      "blurb": "The Tanith First, an Imperial Guard regiment under Colonel-Commissar Ibram Gaunt, fights through the long Sabbat Worlds Crusade.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "first-and-only"
+        }
+      ]
+    },
+    {
+      "id": "necrons-wake",
+      "title": "The Necrons wake",
+      "band": "m41",
+      "order": 2,
+      "branch": "galaxy",
+      "blurb": "After millions of years in stasis, the Necrons wake in vaults on planets across the galaxy and set out to rebuild their old empire."
+    },
+    {
+      "id": "galaxy-split",
+      "title": "The galaxy is split in two",
+      "band": "rift",
+      "order": 1,
+      "branch": "galaxy",
+      "blurb": "An enlarged Eye of Terror splits the galaxy in half.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "ed-8th-edition"
+        }
+      ]
+    },
+    {
+      "id": "guilliman-returns",
+      "title": "Guilliman returns",
+      "band": "rift",
+      "order": 2,
+      "branch": "imperium",
+      "blurb": "The Primarch Roboute Guilliman returns to lead the Imperium as its Lord Commander.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "ed-8th-edition"
+        }
+      ]
+    },
+    {
+      "id": "indomitus",
+      "title": "The Indomitus Crusade",
+      "band": "rift",
+      "order": 3,
+      "branch": "imperium",
+      "blurb": "Guilliman sets out to reclaim the Imperium's devastated worlds.",
+      "toldIn": [
+        {
+          "map": "warhammer-40k",
+          "id": "ed-8th-edition"
+        }
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "id": "heresy",
+      "name": "The Horus Heresy, start to end",
+      "start": true,
+      "description": "Ten events of the Heresy, in story order.",
+      "items": [
+        "horus-warmaster",
+        "horus-falls",
+        "magnus-warning",
+        "isstvan-iii",
+        "eisenstein",
+        "calth",
+        "webway-war",
+        "solar-war",
+        "time-stops",
+        "horus-slain"
+      ]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Warhammer 40,000 is a trademark of Games Workshop; this map is not affiliated with or endorsed by Games Workshop.",
+    "A trial of lore maps: a small set of events, each summarised in our own words from Wikipedia's plot summaries of the books that tell it and its account of the 8th edition's story. In-world dates are kept to what those sources state. Era names stay visible; they are the names of the book series."
+  ],
+  "offMap": [
+    {
+      "title": "The Age of Strife, the Unification Wars, the Scouring, the Golden Throne",
+      "note": "not yet tied to a title on the release map"
+    },
+    {
+      "title": "Most of the Heresy's 64 books",
+      "note": "the trail picks the landmarks"
+    }
+  ]
+}

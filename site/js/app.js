@@ -16,6 +16,10 @@ import {
   readBackup,
   mergeProgress,
   MAX_NOTE,
+  isLore,
+  itemWhen,
+  bandSpan,
+  isSpoiler,
 } from "./lib.js";
 
 const hexOrNull = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : null);
@@ -183,6 +187,24 @@ async function importProgress(file, status, knownMapIds) {
     : "That backup has no ticks or ratings for maps in this Vault.";
 }
 
+// Lore maps hide events told in titles you haven't ticked, unless you choose to see spoilers (one setting for all).
+const SPOILER_KEY = "vault:v1:spoilers";
+function spoilersShown() {
+  try {
+    return localStorage.getItem(SPOILER_KEY) === "show";
+  } catch {
+    return false;
+  }
+}
+function setSpoilersShown(on) {
+  try {
+    if (on) localStorage.setItem(SPOILER_KEY, "show");
+    else localStorage.removeItem(SPOILER_KEY);
+  } catch {
+    /* blocked storage: the choice lasts until the page reloads */
+  }
+}
+
 /* ---------- theme ---------- */
 function applyTheme(theme) {
   const root = document.documentElement;
@@ -342,6 +364,14 @@ async function renderMap(route, isCurrent) {
     load("maps/index.json").catch(() => ({ maps: [] })),
   ]);
   if (!isCurrent()) return; // a newer navigation started while this one loaded
+  // Maps this one links to (the titles that tell its events, its companion timeline), for their titles and ticks.
+  const linkedIds = [
+    ...new Set([...map.items.flatMap((i) => (i.toldIn || []).map((t) => t.map)), map.companion]),
+  ].filter((id) => id && id !== map.id);
+  const linkedMaps = await Promise.all(
+    linkedIds.map((id) => load(`maps/${encodeURIComponent(id)}.json`).catch(() => null)),
+  );
+  if (!isCurrent()) return;
   const problems = validateMap(map);
   if (problems.length) console.warn(`Map "${map.id}" has data problems:\n- ${problems.join("\n- ")}`);
 
@@ -364,6 +394,8 @@ async function renderMap(route, isCurrent) {
   const kinds = map.kinds || [];
   if (route.kind && (kinds.length < 2 || !kinds.some((k) => k.id === route.kind))) route = { ...route, kind: null };
   current.route = route;
+  current.linked = new Map(linkedIds.map((id, n) => [id, linkedMaps[n]]).filter(([, m]) => m));
+  current.linkedIds = linkedIds;
   search.hidden = false;
   document.title = `${map.title} · Vault`;
 
@@ -404,6 +436,12 @@ function buildMapView() {
   const noun =
     kind && kind.one ? { one: kind.one, many: kind.many || kind.one } : map.noun || { one: "item", many: "items" };
   const readWord = map.readWord || "read";
+  // Ticks on this map and on the maps it links to decide which lore events are still spoilers.
+  // Every linked map's ticks count, even for a map that failed to load (its ticks are still in this browser).
+  const readByMap = new Map([[fullMap.id, readSet], ...current.linkedIds.map((id) => [id, loadRead(id)])]);
+  const hideSpoilers = isLore(fullMap) && !spoilersShown();
+  const secret = (item) => hideSpoilers && isSpoiler(item, readByMap);
+  const companion = fullMap.companion && current.linked.get(fullMap.companion);
   const total = map.items.length;
   const done = countRead(map.items, readSet);
 
@@ -450,6 +488,12 @@ function buildMapView() {
         "Whole map",
       ),
       startTrail && trailPill(startTrail),
+      companion &&
+        h(
+          "a",
+          { class: "pill companion", href: routeToHash({ mapId: companion.id }) },
+          isLore(companion) ? "Lore timeline →" : isLore(fullMap) ? "Release timeline →" : `${companion.title} →`,
+        ),
       trails.length > 0 &&
         h(
           "details",
@@ -561,6 +605,22 @@ function buildMapView() {
       "Key",
     ),
     kindSwitch,
+    isLore(fullMap) &&
+      h(
+        "button",
+        {
+          class: "pill",
+          type: "button",
+          "data-focus": "spoilers",
+          "aria-pressed": String(!hideSpoilers),
+          title: "Events told in titles you haven't ticked are hidden until you show spoilers",
+          onclick: () => {
+            setSpoilersShown(hideSpoilers);
+            render();
+          },
+        },
+        "Show spoilers",
+      ),
     h("span", { class: "spacer" }),
     h(
       "select",
@@ -596,7 +656,7 @@ function buildMapView() {
           "div",
           { class: "band-head" },
           h("h2", { class: "label", text: band.name }),
-          h("span", { class: "years", text: `${band.from}–${band.to ?? "now"}` }),
+          h("span", { class: "years", text: bandSpan(band) || "" }),
           h("span", { class: "tally", text: `${countRead(items, readSet)}/${items.length}` }),
         ),
         h(
@@ -604,7 +664,10 @@ function buildMapView() {
           { class: "stars" },
           items.map((item) => {
             const branch = branchById.get(item.branch);
-            const hidden = current.hiddenBranches.has(item.branch) || !matchesQuery(item, current.query);
+            const isSecret = secret(item);
+            // A hidden event never matches a search, so its title can't be found by typing it.
+            const misses = isSecret ? current.query.trim() !== "" : !matchesQuery(item, current.query);
+            const hidden = current.hiddenBranches.has(item.branch) || misses;
             const order = trailOrder.get(item.id);
             const itemKind = kindById.get(item.kind);
             const isRead = readSet.has(item.id);
@@ -612,38 +675,53 @@ function buildMapView() {
             return h(
               "button",
               {
-                class: ["star", isRead && "read", hidden && "hidden", trail && !order && "dimmed"]
+                class: [
+                  "star",
+                  isRead && "read",
+                  hidden && "hidden",
+                  trail && !order && "dimmed",
+                  isSecret && "spoiler",
+                ]
                   .filter(Boolean)
                   .join(" "),
                 type: "button",
                 "data-id": item.id,
                 "data-focus": `star:${item.id}`,
                 "data-shape": itemKind?.shape || null,
-                "--c": safeColor(branch?.color),
+                // A hidden event's colour would give away its side, so it's grey until revealed.
+                "--c": isSecret ? "#888888" : safeColor(branch?.color),
                 "aria-current": String(selected === item),
-                "aria-label": [
-                  item.title,
-                  item.creator,
-                  item.year,
-                  itemKind?.one || itemKind?.name,
-                  branch?.name,
-                  isRead && readWord,
-                  score && `your score ${score} of 5`,
-                ]
+                "aria-label": (isSecret
+                  ? ["Hidden event", "told in a title you haven't ticked"]
+                  : [item.title, item.creator, itemWhen(item)]
+                )
+                  .concat([
+                    itemKind?.one || itemKind?.name,
+                    branch?.name,
+                    isRead && readWord,
+                    score && `your score ${score} of 5`,
+                  ])
                   .filter(Boolean)
                   .join(", "),
                 onclick: () => go({ star: selected === item ? null : item.id }),
               },
               h("span", { class: "glyph" }),
-              order && h("span", { class: "order", text: String(order) }),
+              order && !isSecret && h("span", { class: "order", text: String(order) }),
               score && h("span", { class: "score", "aria-hidden": "true", text: `★${score}` }),
               h(
                 "span",
                 { class: "title" },
-                item.title,
-                item.note && h("span", { class: "contested", title: "Placement is argued; see why", text: " ✦" }),
+                isSecret ? "Hidden event" : item.title,
+                !isSecret &&
+                  item.note &&
+                  h("span", { class: "contested", title: "Placement is argued; see why", text: " ✦" }),
               ),
-              h("span", { class: "meta", text: [item.creator, item.year].filter(Boolean).join(" · ") }),
+              h("span", {
+                class: "meta",
+                text: isSecret
+                  ? "Tick a title that tells it"
+                  : [item.creator, itemWhen(item)].filter(Boolean).join(" · "),
+              }),
             );
           }),
         ),
@@ -652,7 +730,7 @@ function buildMapView() {
   );
 
   /* panel */
-  const panel = buildPanel(selected, { byId, branchById, groups, noun, readWord });
+  const panel = buildPanel(selected, { byId, branchById, groups, noun, readWord, secret, readByMap, companion });
 
   /* about */
   const about =
@@ -680,7 +758,7 @@ function buildMapView() {
   return h("div", { class: "wrap" }, hero, toolbar, key, h("div", { class: "layout" }, field, panel), about);
 }
 
-function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
+function buildPanel(item, { byId, branchById, groups, noun, readWord, secret, readByMap, companion }) {
   const { map, readSet } = current;
   if (!item) {
     return h(
@@ -711,6 +789,77 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
   }
   const branch = branchById.get(item.branch);
   const band = groups.find((g) => g.items.includes(item))?.band;
+
+  // Chips to titles on other maps: the books and games that tell a lore event, or the events a title tells.
+  const crossChip = (mapId, id, { ticked } = {}) => {
+    const other = current.linked.get(mapId);
+    const it = other?.items.find((i) => i.id === id);
+    const color = other?.branches.find((b) => b.id === it?.branch)?.color;
+    return h(
+      "a",
+      { class: "chip", href: routeToHash({ mapId, star: id }), "--c": safeColor(color) },
+      h("span", { class: "dot" }),
+      it ? it.title : id,
+      ticked && [
+        h("span", { class: "ticked", "aria-hidden": "true", text: " ✓" }),
+        h("span", { class: "visually-hidden", text: " (ticked)" }),
+      ],
+    );
+  };
+  const toldIn = (item.toldIn || []).length > 0 && [
+    h("h3", { class: "label", text: "Told in" }),
+    h(
+      "div",
+      { class: "rels" },
+      item.toldIn.map((t) => crossChip(t.map, t.id, { ticked: readByMap.get(t.map)?.has(t.id) })),
+    ),
+  ];
+  if (secret(item)) {
+    // A spoiler: say where it's told, and nothing about what happens.
+    return h(
+      "aside",
+      { class: "panel open spoiler", "aria-label": "Hidden event details", "--c": "#888888" },
+      h(
+        "div",
+        { class: "panel-head" },
+        h("span", { class: "label", text: band?.name || "" }),
+        h("h2", { text: "Hidden event" }),
+        h(
+          "button",
+          { class: "pill close", type: "button", "aria-label": "Close", onclick: () => go({ star: null }) },
+          "✕",
+        ),
+      ),
+      h(
+        "div",
+        { class: "panel-body" },
+        h("p", {
+          text: "This event is told in titles you haven't ticked yet. Tick one of them, or press Show spoilers, to read it.",
+        }),
+        toldIn,
+      ),
+    );
+  }
+  // On a release map: the lore events this title tells, once you've ticked it (or show spoilers).
+  const events =
+    companion && isLore(companion) && !isLore(map)
+      ? companion.items.filter((e) => (e.toldIn || []).some((t) => t.map === map.id && t.id === item.id))
+      : [];
+  const eventsSection =
+    events.length > 0 &&
+    (readSet.has(item.id) || spoilersShown()
+      ? [
+          h("h3", { class: "label", text: "In the lore timeline" }),
+          h(
+            "div",
+            { class: "rels" },
+            events.map((e) => crossChip(companion.id, e.id)),
+          ),
+        ]
+      : h("p", {
+          class: "small",
+          text: `It tells ${events.length === 1 ? "an event" : `${events.length} events`} on the lore timeline; tick it to see ${events.length === 1 ? "it" : "them"}.`,
+        }));
   const isRead = readSet.has(item.id);
   const ledTo = map.items.filter((other) => (other.influences || []).includes(item.id));
   const rel = (list) =>
@@ -730,7 +879,7 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
             "--c": safeColor(branchById.get(other.branch)?.color),
           },
           h("span", { class: "dot" }),
-          other.title,
+          secret(other) ? "Hidden event" : other.title,
         ),
       ),
     );
@@ -754,7 +903,7 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
             .join(" · "),
         }),
       ),
-      h("span", { class: "label", text: [item.creator, item.year].filter(Boolean).join(" · ") }),
+      h("span", { class: "label", text: [item.creator, itemWhen(item)].filter(Boolean).join(" · ") }),
       h("h2", { text: item.title }),
       h(
         "button",
@@ -802,6 +951,8 @@ function buildPanel(item, { byId, branchById, groups, noun, readWord }) {
             ),
           ),
         ],
+      toldIn,
+      eventsSection,
       influences.length > 0 && [h("h3", { class: "label", text: map.relations?.from || "Came from" }), rel(influences)],
       ledTo.length > 0 && [h("h3", { class: "label", text: map.relations?.to || "Led to" }), rel(ledTo)],
       item.links &&
@@ -936,8 +1087,9 @@ search.addEventListener("input", () => {
   current.query = search.value;
   for (const el of main.querySelectorAll(".star")) {
     const item = current.map.items.find((i) => i.id === el.dataset.id);
-    const hidden = current.hiddenBranches.has(item.branch) || !matchesQuery(item, current.query);
-    el.classList.toggle("hidden", hidden);
+    // A hidden lore event never matches a search: matching would give away its title.
+    const misses = el.classList.contains("spoiler") ? current.query.trim() !== "" : !matchesQuery(item, current.query);
+    el.classList.toggle("hidden", current.hiddenBranches.has(item.branch) || misses);
   }
   redrawLinks();
 });

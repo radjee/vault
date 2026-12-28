@@ -38,8 +38,34 @@ export function bandForYear(bands, year) {
  * Group a map's items by band. Within a band: by year, then by exact `date` where given
  * (so a box and what came in it sit together), then in the map's kind order, then by title.
  */
+/** A lore map runs on in-world eras (bands by id, items by `order`) instead of release years. */
+export const isLore = (map) => map.axis === "lore";
+
+/** When an item happens, for display: an in-world label ("M31") or its release year. */
+export const itemWhen = (item) => item.when ?? item.year ?? null;
+
+/** A band's span, for display: "1987–1997", "2017–now", or a lore era's own label. */
+export const bandSpan = (band) => band.when ?? (band.from != null ? `${band.from}–${band.to ?? "now"}` : null);
+
+/**
+ * Is this lore event a spoiler for you? Yes when it says which titles tell it and you have ticked none of them.
+ * `readByMap` maps a map id to the Set of ticked item ids on that map.
+ */
+export function isSpoiler(item, readByMap) {
+  const told = item.toldIn || [];
+  return told.length > 0 && !told.some((t) => readByMap.get(t.map)?.has(t.id));
+}
+
 export function groupByBand(map) {
   const kindOrder = new Map((map.kinds || []).map((k, n) => [k.id, n]));
+  if (isLore(map)) {
+    return map.bands.map((band) => ({
+      band,
+      items: map.items
+        .filter((item) => item.band === band.id)
+        .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title)),
+    }));
+  }
   return map.bands.map((band) => ({
     band,
     items: map.items
@@ -163,10 +189,16 @@ export function validateMap(map) {
   };
   need(typeof map.id === "string" && /^[a-z0-9-]+$/.test(map.id), "map.id must be a lowercase slug");
   need(typeof map.title === "string" && map.title, "map.title is required");
+  const lore = isLore(map);
   for (const key of ["branches", "bands", "items"]) {
     need(Array.isArray(map[key]) && map[key].length > 0, `map.${key} must be a non-empty array`);
   }
   if (problems.length) return problems;
+  need(map.axis == null || map.axis === "release" || map.axis === "lore", 'map.axis must be "release" or "lore"');
+  need(
+    map.companion == null || (typeof map.companion === "string" && /^[a-z0-9-]+$/.test(map.companion)),
+    "map.companion must be another map's id",
+  );
 
   const ids = (list, what) => {
     const seen = new Set();
@@ -180,7 +212,7 @@ export function validateMap(map) {
   const branchIds = ids(map.branches, "branch");
   const itemIds = ids(map.items, "item");
   ids(map.trails || [], "trail");
-  ids(map.bands, "band");
+  const bandIds = ids(map.bands, "band");
   const kindIds = ids(map.kinds || [], "kind");
   need(!map.kinds || map.kinds.length >= 2, "a map with kinds needs at least two");
   if (map.relations != null) {
@@ -213,6 +245,12 @@ export function validateMap(map) {
     need(/^#[0-9a-fA-F]{6}$/.test(b.color || ""), `branch "${b.id}" needs a #rrggbb color`);
   }
   map.bands.forEach((band, i) => {
+    need(typeof band.name === "string" && band.name, `band "${band.id}" needs a name`);
+    need(band.when == null || (typeof band.when === "string" && band.when), `band "${band.id}" when must be text`);
+    if (lore) {
+      need(band.from == null && band.to == null, `lore era "${band.id}" uses its order in the list, not from/to`);
+      return;
+    }
     need(Number.isInteger(band.from), `band "${band.name}" needs an integer "from"`);
     need(band.to == null || band.to >= band.from, `band "${band.name}" ends before it starts`);
     const next = map.bands[i + 1];
@@ -224,15 +262,30 @@ export function validateMap(map) {
   });
   for (const item of map.items) {
     need(item.title, `item "${item.id}" needs a title`);
-    need(Number.isInteger(item.year), `item "${item.id}" needs an integer year`);
-    if (item.date != null) {
+    need(item.when == null || (typeof item.when === "string" && item.when), `item "${item.id}" when must be text`);
+    for (const t of item.toldIn || []) {
+      need(
+        t && /^[a-z0-9-]+$/.test(t.map || "") && /^[a-z0-9-]+$/.test(t.id || ""),
+        `item "${item.id}" toldIn entries need a map id and an item id`,
+      );
+    }
+    need(item.toldIn == null || Array.isArray(item.toldIn), `item "${item.id}" toldIn must be a list`);
+    if (lore) {
+      need(bandIds.has(item.band), `lore item "${item.id}" needs a known era in "band"`);
+      need(Number.isFinite(item.order), `lore item "${item.id}" needs a number "order"`);
+      need(item.year == null && item.date == null, `lore item "${item.id}" uses band and order, not year or date`);
+    } else {
+      need(item.band == null, `item "${item.id}" has a band; only lore maps place items by band`);
+    }
+    if (!lore) need(Number.isInteger(item.year), `item "${item.id}" needs an integer year`);
+    if (!lore && item.date != null) {
       need(
         /^\d{4}(-\d{2}(-\d{2})?)?$/.test(item.date) && Number(item.date.slice(0, 4)) === item.year,
         `item "${item.id}" date must be YYYY, YYYY-MM or YYYY-MM-DD in its year`,
       );
     }
     need(branchIds.has(item.branch), `item "${item.id}" has unknown branch "${item.branch}"`);
-    need(bandForYear(map.bands, item.year), `item "${item.id}" (${item.year}) falls outside every band`);
+    if (!lore) need(bandForYear(map.bands, item.year), `item "${item.id}" (${item.year}) falls outside every band`);
     if (kindIds.size)
       need(kindIds.has(item.kind), `item "${item.id}" needs a kind (one of ${[...kindIds].join(", ")})`);
     else need(item.kind == null, `item "${item.id}" has a kind but the map lists no kinds`);
