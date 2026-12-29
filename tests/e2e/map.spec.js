@@ -640,7 +640,7 @@ test.describe("a game's lore inside a bigger map (Dark Souls)", () => {
   test("the FromSoftware map switches to the Dark Souls lore, which leads back", async ({ page }) => {
     await page.goto("./#/fromsoftware");
     const sw = page.getByRole("group", { name: "Timeline" });
-    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Elden Ring lore"]);
+    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Elden Ring lore", "All lore"]);
     await expect(sw.getByRole("link", { name: "Releases" })).toHaveAttribute("aria-pressed", "true");
     await sw.getByRole("link", { name: "Dark Souls lore" }).click();
     await expect(page).toHaveURL(/#\/dark-souls-lore$/);
@@ -661,7 +661,7 @@ test.describe("a game's lore inside a bigger map (Dark Souls)", () => {
     await page.goto("./#/dark-souls-lore");
     await expect(page.locator('.star[data-id="ringed-city"] .title')).toHaveText("Hidden event");
     await page.goto("./#/fromsoftware?s=ds3");
-    await expect(page.getByText("It tells 5 events on the lore timeline; tick it to see them.")).toBeVisible();
+    await expect(page.getByText("It tells 5 events in Dark Souls lore; tick it to see them.")).toBeVisible();
     await page.getByRole("button", { name: /I have played or read this/ }).click();
     await page.locator(".panel").getByRole("link", { name: "The Ringed City" }).click();
     await expect(page).toHaveURL(/#\/dark-souls-lore\?s=ringed-city$/);
@@ -683,16 +683,18 @@ test.describe("a map with two lore timelines (fixture)", () => {
   test("each lore page lists every lore timeline in its switch", async ({ page }) => {
     await page.goto("./#/second-lore");
     const sw = page.getByRole("group", { name: "Timeline" });
-    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Second game lore"]);
+    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Second game lore", "All lore"]);
     await expect(sw.getByRole("link", { name: "Second game lore" })).toHaveAttribute("aria-pressed", "true");
     await sw.getByRole("link", { name: "Dark Souls lore" }).click();
     await expect(page).toHaveURL(/#\/dark-souls-lore$/);
-    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Second game lore"]);
+    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Second game lore", "All lore"]);
   });
 
   test("a game's card lists its events from every lore timeline", async ({ page }) => {
     await page.goto("./#/fromsoftware?s=ds3");
-    await expect(page.getByText("It tells 6 events on the lore timeline; tick it to see them.")).toBeVisible();
+    await expect(
+      page.getByText("It tells 6 events in Dark Souls lore and Second game lore; tick it to see them."),
+    ).toBeVisible();
     await page.getByRole("button", { name: /I have played or read this/ }).click();
     await expect(page.locator(".panel").getByRole("link", { name: "A fixture event" })).toBeVisible();
     await expect(page.locator(".panel").getByRole("link", { name: "The Ringed City" })).toBeVisible();
@@ -717,12 +719,124 @@ test.describe("the Elden Ring lore", () => {
 
   test("ticking Nightreign reveals only its events", async ({ page }) => {
     await page.goto("./#/fromsoftware?s=nightreign");
-    await expect(page.getByText("It tells 5 events on the lore timeline; tick it to see them.")).toBeVisible();
+    await expect(page.getByText("It tells 5 events in Elden Ring lore; tick it to see them.")).toBeVisible();
     await page.getByRole("button", { name: /I have played or read this/ }).click();
     await page.locator(".panel").getByRole("link", { name: "Dawn" }).click();
     await expect(page).toHaveURL(/#\/elden-ring-lore\?s=dawn$/);
     await expect(page.getByRole("heading", { level: 2, name: "Dawn" })).toBeVisible();
     await expect(page.locator('.star[data-id="shattering"] .title')).toHaveText("Hidden event");
+  });
+});
+
+test.describe("all the lore, side by side (FromSoftware)", () => {
+  const tick = (page, ids) =>
+    page.evaluate((ids) => localStorage.setItem("vault:v1:fromsoftware:read", JSON.stringify(ids)), ids);
+
+  test("All lore shows each game's lore in its own column, era by era", async ({ page }) => {
+    await page.goto("./#/fromsoftware");
+    await page.getByRole("group", { name: "Timeline" }).getByRole("link", { name: "All lore" }).click();
+    await expect(page).toHaveURL(/#\/fromsoftware\/lore$/);
+    await expect(page).toHaveTitle("FromSoftware · All lore · Vault");
+    await expect(page.getByRole("link", { name: "All lore" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("link", { name: "Releases", exact: true })).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".lore-column h2")).toHaveText(["Dark Souls lore →", "Elden Ring lore →"]);
+    const ds = page.getByRole("region", { name: "Dark Souls lore" });
+    await expect(ds.locator(".lore-era h3").first()).toHaveText("Before the fire · The Age of Ancients");
+    await expect(ds.locator(".chip")).toHaveCount(20);
+    await expect(page.getByRole("searchbox")).toBeHidden();
+  });
+
+  test("events stay hidden and grey until their game is ticked", async ({ page }) => {
+    await page.goto("./#/fromsoftware/lore");
+    const ds = page.getByRole("region", { name: "Dark Souls lore" });
+    await expect(ds.locator(".chip", { hasText: "Hidden event" })).toHaveCount(20);
+    await expect(ds.locator(".chip").first()).toHaveAttribute("style", /--c: #888888/);
+    await expect(ds).toContainText("20 events · 0 you can read");
+    await tick(page, ["ds1"]);
+    await page.reload();
+    await expect(ds).toContainText("20 events · 10 you can read");
+    await ds.getByRole("link", { name: "The Abyss in Oolacile" }).click();
+    await expect(page).toHaveURL(/#\/dark-souls-lore\?s=oolacile$/);
+  });
+
+  test("the links between games say why only once both events can be read", async ({ page }) => {
+    await page.goto("./#/fromsoftware/lore");
+    const meet = page.getByRole("region", { name: "Where the timelines meet" });
+    await expect(meet.locator("li")).toHaveCount(2);
+    await expect(meet).not.toContainText("Artorias");
+    await expect(meet.locator(".chip").first()).toHaveText("Elden Ring: Hidden event");
+    // one side ticked is not enough
+    await tick(page, ["nightreign"]);
+    await page.reload();
+    await expect(meet).not.toContainText("Artorias");
+    await tick(page, ["nightreign", "ds1"]);
+    await page.reload();
+    const first = meet.locator("li").first();
+    await expect(first.locator(".chip")).toHaveText(["Elden Ring: The Dreglord", "Dark Souls: The Abyss in Oolacile"]);
+    await expect(first).toContainText("Knight Artorias");
+    // the Ringed City is told in Dark Souls III, still unticked
+    await expect(meet.locator("li").nth(1)).not.toContainText("Demon Prince");
+    await page.getByRole("button", { name: "Show spoilers" }).click();
+    await expect(meet.locator("li").nth(1)).toContainText("Demon Prince");
+  });
+
+  test("an event's card shows where it meets another game, from either side", async ({ page }) => {
+    await page.goto("./");
+    await tick(page, ["nightreign", "ds1"]);
+    await page.goto("./#/elden-ring-lore?s=straghess");
+    const panel = page.locator(".panel");
+    await expect(panel.getByRole("heading", { level: 3, name: "In another game" })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Dark Souls: The Abyss in Oolacile" })).toBeVisible();
+    await expect(panel).toContainText("Knight Artorias");
+    // Dark Souls III isn't ticked: the other link names nothing
+    await expect(panel.getByRole("link", { name: "Dark Souls: Hidden event" })).toHaveAttribute(
+      "style",
+      /--c: #888888/,
+    );
+    await expect(panel).not.toContainText("Demon Prince");
+    // and back the other way, though Dark Souls' data says nothing of it
+    await panel.getByRole("link", { name: "Dark Souls: The Abyss in Oolacile" }).click();
+    await expect(page).toHaveURL(/#\/dark-souls-lore\?s=oolacile$/);
+    await expect(page.locator(".panel").getByRole("link", { name: "Elden Ring: The Dreglord" })).toBeVisible();
+  });
+
+  test("a game's card groups its story under its lore, with a way in", async ({ page }) => {
+    await page.goto("./");
+    await tick(page, ["ds1"]);
+    await page.goto("./#/fromsoftware?s=ds1");
+    const story = page.locator(".panel .story");
+    await expect(page.locator(".panel").getByRole("heading", { level: 3, name: "Its story" })).toBeVisible();
+    await expect(story.locator(".chip").first()).toHaveText("The Age of Ancients");
+    await story.getByRole("link", { name: "Open Dark Souls lore →" }).click();
+    await expect(page).toHaveURL(/#\/dark-souls-lore$/);
+  });
+
+  test("switching timelines starts at the top and keeps focus on the switch", async ({ page }) => {
+    // a short window, so the All lore page scrolls on desktop too
+    await page.setViewportSize({ width: page.viewportSize().width, height: 360 });
+    await page.goto("./#/fromsoftware/lore");
+    await expect(page.locator(".crossings li")).toHaveCount(2);
+    await expect
+      .poll(() => page.evaluate(() => (window.scrollTo(0, document.body.scrollHeight), window.scrollY)))
+      .toBeGreaterThan(100);
+    const releases = page.getByRole("group", { name: "Timeline" }).getByRole("link", { name: "Releases" });
+    await releases.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#\/fromsoftware$/);
+    // wait for the releases to be drawn: the old switch had a Releases link too
+    await expect(page.locator(".star").first()).toBeVisible();
+    await expect(page.locator(".lore-column")).toHaveCount(0);
+    await expect(page.getByRole("group", { name: "Timeline" }).getByRole("link", { name: "Releases" })).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("a map with one lore timeline has no All lore page", async ({ page }) => {
+    await page.goto("./#/warhammer-40k");
+    await expect(page.getByRole("group", { name: "Timeline" }).getByRole("link")).toHaveText(["Releases", "Lore"]);
+    await page.goto("./#/warhammer-40k/lore");
+    await expect(page).toHaveTitle("Warhammer 40,000 · Vault");
+    await expect(page.locator(".star").first()).toBeVisible();
+    await expect(page.locator(".lore-column")).toHaveCount(0);
   });
 });
 

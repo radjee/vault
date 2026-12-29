@@ -22,14 +22,17 @@ import {
   itemWhen,
   bandSpan,
   isSpoiler,
+  crossLinks,
+  crossesFor,
 } from "../../site/js/lib.js";
 
 test("routes round-trip", () => {
   for (const r of [
-    { mapId: "languages", trail: null, star: null, kind: null },
-    { mapId: "languages", trail: "start-here", star: null, kind: null },
-    { mapId: "languages", trail: "c-family", star: "rust", kind: null },
-    { mapId: "w40k", trail: "start", star: "x", kind: "book" },
+    { mapId: "languages", trail: null, star: null, kind: null, view: null },
+    { mapId: "languages", trail: "start-here", star: null, kind: null, view: null },
+    { mapId: "languages", trail: "c-family", star: "rust", kind: null, view: null },
+    { mapId: "w40k", trail: "start", star: "x", kind: "book", view: null },
+    { mapId: "fromsoftware", trail: null, star: null, kind: null, view: "lore" },
   ]) {
     assert.deepEqual(parseRoute(routeToHash(r)), r);
   }
@@ -44,6 +47,8 @@ test("routes round-trip", () => {
   assert.equal(routeToHash({ mapId: null, group: "warhammer" }), "#/?g=warhammer");
   assert.equal(routeToHash({ mapId: null }), "#/");
   assert.equal(parseRoute("#main"), null, "in-page anchors are not routes");
+  assert.equal(routeToHash({ mapId: "fromsoftware", view: "lore" }), "#/fromsoftware/lore");
+  assert.equal(parseRoute("#/fromsoftware/other").view, null, "only /lore is a view");
 });
 
 test("safeColor only lets #rrggbb through", () => {
@@ -418,4 +423,42 @@ test("validateMap: a release map may list several companions, a lore map only on
   };
   assert.deepEqual(validateMap({ ...lore, companion: "rel" }), []);
   assert.match(validateMap({ ...lore, companion: ["rel", "other"] }).join("\n"), /companion must be/);
+});
+
+test("validateMap: crosses link a lore event to another map's event, with a reason", () => {
+  const lore = {
+    id: "a-lore",
+    title: "A",
+    axis: "lore",
+    branches: [{ id: "b", name: "B", color: "#123456" }],
+    bands: [{ id: "e", name: "E" }],
+    items: [{ id: "i", title: "I", band: "e", order: 1, branch: "b" }],
+  };
+  const withCrosses = (crosses) => ({ ...lore, items: [{ ...lore.items[0], crosses }] });
+  assert.deepEqual(validateMap(withCrosses([{ map: "b-lore", id: "x", why: "Someone comes back." }])), []);
+  assert.match(validateMap(withCrosses([{ map: "b-lore", id: "x" }])).join("\n"), /need a "why"/);
+  assert.match(validateMap(withCrosses([{ map: "b-lore", id: "x", why: "  " }])).join("\n"), /need a "why"/);
+  assert.match(validateMap(withCrosses([{ map: "a-lore", id: "i", why: "w" }])).join("\n"), /another map's id/);
+  assert.match(validateMap(withCrosses([{ map: "Bad", id: "x", why: "w" }])).join("\n"), /another map's id/);
+  assert.match(validateMap(withCrosses({ map: "b-lore", id: "x", why: "w" })).join("\n"), /crosses must be a list/);
+  const release = {
+    id: "r",
+    title: "R",
+    branches: lore.branches,
+    bands: [{ id: "e", name: "E", from: 1 }],
+    items: [{ id: "i", title: "I", year: 1, branch: "b", crosses: [{ map: "b-lore", id: "x", why: "w" }] }],
+  };
+  assert.match(validateMap(release).join("\n"), /only lore events link across games/);
+});
+
+test("crossLinks gathers each link once, from either side; crossesFor gives the other end", () => {
+  const a = { id: "a", items: [{ id: "x", crosses: [{ map: "b", id: "y", why: "same" }] }, { id: "z" }] };
+  // the same link written on both sides counts once
+  const b = { id: "b", items: [{ id: "y", crosses: [{ map: "a", id: "x", why: "same" }] }] };
+  const links = crossLinks([a, b]);
+  assert.deepEqual(links, [{ a: { map: "a", id: "x" }, b: { map: "b", id: "y" }, why: "same" }]);
+  assert.deepEqual(crossesFor(links, "b", "y"), [{ other: { map: "a", id: "x" }, why: "same" }]);
+  assert.deepEqual(crossesFor(links, "a", "x"), [{ other: { map: "b", id: "y" }, why: "same" }]);
+  assert.deepEqual(crossesFor(links, "a", "z"), []);
+  assert.deepEqual(crossLinks([{ id: "c", items: [{ id: "q" }] }]), []);
 });

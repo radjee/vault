@@ -49,6 +49,14 @@ test("links between maps point at maps and items that exist", async () => {
       }
     }
     for (const item of map.items) {
+      for (const c of item.crosses || []) {
+        const other = maps.get(c.map);
+        if (!other || other.axis !== "lore")
+          problems.push(`${map.id}/${item.id}: crosses to "${c.map}", not a lore map`);
+        else if (!other.items.some((i) => i.id === c.id)) {
+          problems.push(`${map.id}/${item.id}: crosses to "${c.map}/${c.id}", which isn't on that map`);
+        }
+      }
       for (const t of item.toldIn || []) {
         const other = maps.get(t.map);
         if (!other) problems.push(`${map.id}/${item.id}: told in unknown map "${t.map}"`);

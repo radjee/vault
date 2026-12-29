@@ -17,7 +17,7 @@ built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** grou
 **Warhammer 40,000** and **Age of Sigmar**, each split into games and books; 40k also has a lore timeline,
 reached with its Releases / Lore switch. **World of Warcraft** covers the strategy games, every expansion and the novels. **FromSoftware** covers King's Field and
 Armored Core, the Souls games, Bloodborne, Sekiro and Elden Ring with their expansions, and the comics and tabletop games, with lore
-timelines for Dark Souls and Elden Ring.
+timelines for Dark Souls and Elden Ring, an **All lore** page with both side by side, and the places where they meet.
 
 ## Run it
 
@@ -49,16 +49,21 @@ A lore map is a universe's in-world history instead of its release history. Set 
 - `companion: "<mapId>"` links a lore map and its release map both ways: both show the universe's one title with a
   **Releases / Lore** switch under it. Give the lore map the same `title`, and mark its `index.json` entry
   `"hidden": true` so it has no card of its own.
-  On the release map, a title's card lists the events it tells once you've ticked it.
+  On the release map, a title's card lists the events it tells under **Its story**, by lore timeline, once you've
+  ticked it.
 - A release map can have several lore timelines, one per game: list them, `companion: ["<loreId>", …]`, and give each
   lore map `companion: "<releaseId>"` and its game's title. The switch then reads **Releases / Dark Souls lore / …**,
-  and the lore page's breadcrumb leads back to the release map.
+  and the lore page's breadcrumb leads back to the release map. With two or more, the switch adds **All lore**
+  (`#/<releaseId>/lore`): every lore timeline side by side, era by era, and the links between them.
+- `crosses: [{ "map": "<loreId>", "id": "<itemId>", "why": "…" }]` links a lore event to an event on another lore
+  timeline (a character who comes back, say). Write it once, on either event; both cards show it under
+  **In another game**. Its `why` stays hidden until both events can be read.
 - Lore events can have `influences` too: a line from an event to what it leads to. A line touching a hidden event is
   grey. Lore events take no score or note; ticks still work.
 
 Spoilers: an event with `toldIn` stays hidden (grey, titled "Hidden event", not found by search) until you tick one of
 the titles that tell it, or press **Show spoilers** (remembered in `vault:v1:spoilers`). `npm test` checks that every
-`toldIn` and `companion` points at a map and an item that exist, and that companions name each other.
+`toldIn`, `crosses` and `companion` points at a map and an item that exist, and that companions name each other.
 
 ### Groups
 

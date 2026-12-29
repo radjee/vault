@@ -7,7 +7,7 @@ export function parseRoute(hash) {
   const raw = (hash || "").replace(/^#\/?/, "");
   const [path, query = ""] = raw.split("?");
   const params = new URLSearchParams(query);
-  const mapId = path.split("/").filter(Boolean)[0] || null;
+  const [mapId = null, sub] = path.split("/").filter(Boolean);
   // The index can be narrowed to one group of maps: "#/?g=warhammer".
   if (!mapId) return { mapId: null, trail: null, star: null, kind: null, group: params.get("g") || null };
   return {
@@ -15,18 +15,20 @@ export function parseRoute(hash) {
     trail: params.get("t") || null,
     star: params.get("s") || null,
     kind: params.get("k") || null,
+    // "#/fromsoftware/lore": every lore timeline of that map, side by side.
+    view: sub === "lore" ? "lore" : null,
   };
 }
 
 /** Build a hash from a route; the inverse of parseRoute. */
-export function routeToHash({ mapId, trail, star, kind, group }) {
+export function routeToHash({ mapId, trail, star, kind, group, view }) {
   if (!mapId) return group ? `#/?g=${encodeURIComponent(group)}` : "#/";
   const params = new URLSearchParams();
   if (kind) params.set("k", kind);
   if (trail) params.set("t", trail);
   if (star) params.set("s", star);
   const q = params.toString();
-  return `#/${encodeURIComponent(mapId)}${q ? `?${q}` : ""}`;
+  return `#/${encodeURIComponent(mapId)}${view === "lore" ? "/lore" : ""}${q ? `?${q}` : ""}`;
 }
 
 /** Which band a year belongs to; bands have `from` and optional `to` (open-ended). */
@@ -58,6 +60,37 @@ export function isSpoiler(item, readByMap) {
   const told = item.toldIn || [];
   return told.length > 0 && !told.some((t) => readByMap.get(t.map)?.has(t.id));
 }
+
+/**
+ * The links between lore timelines: an event on one that meets an event on another (a character
+ * who comes back, say). Each is written once, on either event, as `crosses: [{map, id, why}]`.
+ * Returns [{a: {map, id}, b: {map, id}, why}] for the given lore maps, each link once.
+ */
+export function crossLinks(loreMaps) {
+  const out = [];
+  const seen = new Set();
+  for (const m of loreMaps) {
+    for (const item of m.items) {
+      for (const c of item.crosses || []) {
+        const key = [`${m.id}/${item.id}`, `${c.map}/${c.id}`].sort().join(" ");
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ a: { map: m.id, id: item.id }, b: { map: c.map, id: c.id }, why: c.why });
+      }
+    }
+  }
+  return out;
+}
+
+/** The cross links that touch one event, each as {other: {map, id}, why}. */
+export const crossesFor = (links, mapId, id) =>
+  links.flatMap((l) =>
+    l.a.map === mapId && l.a.id === id
+      ? [{ other: l.b, why: l.why }]
+      : l.b.map === mapId && l.b.id === id
+        ? [{ other: l.a, why: l.why }]
+        : [],
+  );
 
 export function groupByBand(map) {
   const kindOrder = new Map((map.kinds || []).map((k, n) => [k.id, n]));
@@ -279,6 +312,17 @@ export function validateMap(map) {
       );
     }
     need(item.toldIn == null || Array.isArray(item.toldIn), `item "${item.id}" toldIn must be a list`);
+    if (item.crosses != null) {
+      need(lore, `item "${item.id}" has crosses; only lore events link across games`);
+      need(Array.isArray(item.crosses), `item "${item.id}" crosses must be a list`);
+      for (const c of Array.isArray(item.crosses) ? item.crosses : []) {
+        need(
+          c && SLUG.test(c.map || "") && SLUG.test(c.id || "") && c.map !== map.id,
+          `item "${item.id}" crosses entries need another map's id and an item id`,
+        );
+        need(c && typeof c.why === "string" && c.why.trim(), `item "${item.id}" crosses entries need a "why"`);
+      }
+    }
     if (lore) {
       need(bandIds.has(item.band), `lore item "${item.id}" needs a known era in "band"`);
       need(Number.isFinite(item.order), `lore item "${item.id}" needs a number "order"`);
