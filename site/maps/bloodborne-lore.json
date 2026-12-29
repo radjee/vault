@@ -170,7 +170,7 @@
       "band": "hunt",
       "order": 1,
       "branch": "hunters",
-      "blurb": "An outsider, looking for something called \"Paleblood\", is given a blood transfusion in Yharnam. When they come to, it is a night of the Hunt.",
+      "blurb": "A newcomer, looking for something called \"Paleblood\", is given a blood transfusion in Yharnam. When they come to, it is a night of the Hunt.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -275,7 +275,7 @@
       "band": "nightmare",
       "order": 1,
       "branch": "hunters",
-      "blurb": "The Hunter crosses into a nightmare that holds hunters who could not stop killing. Many have become beasts themselves.",
+      "blurb": "The Hunter crosses into a nightmare that holds hunters whose thirst for blood took them over. Many have become beasts themselves.",
       "toldIn": [
         {
           "map": "fromsoftware",
