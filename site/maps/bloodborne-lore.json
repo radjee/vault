@@ -14,7 +14,7 @@
   },
   "readWord": "known",
   "tickLabel": "I know this part of the story",
-  "intro": "The story of Bloodborne and The Old Hunters in story order, from Byrgenwerth to the end of the night. Each event links to the game that tells it, and stays hidden until you tick it on the FromSoftware map, or press Show spoilers.",
+  "intro": "The story of Bloodborne and The Old Hunters, in the order its sources tell it, from Byrgenwerth to the end of the night. Each event links to the game that tells it, and stays hidden until you tick it on the FromSoftware map, or press Show spoilers.",
   "howTo": "Eras run top to bottom in story order, and a line runs from an event to what it leads to. Open an event to see which game tells it. Hidden events show once you tick that game.",
   "theme": {
     "accent": "#c2444a",
@@ -81,7 +81,7 @@
       "band": "before",
       "order": 1,
       "branch": "great",
-      "blurb": "Scholars of the College of Byrgenwerth learn of the Great Ones, eldritch beings, and of the old blood, which seems to cure any illness.",
+      "blurb": "At the College of Byrgenwerth, scholars come upon two things: the Great Ones, beings from beyond, and the old blood, a cure that looks like it works on every sickness.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -95,7 +95,7 @@
       "band": "before",
       "order": 2,
       "branch": "church",
-      "blurb": "Breakaways from Byrgenwerth found the Healing Church and use the old blood to spread blood ministration through Yharnam.",
+      "blurb": "People who broke away from Byrgenwerth set up the Healing Church. Its blood ministration, healing with the old blood, takes hold across Yharnam.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -110,7 +110,7 @@
       "band": "before",
       "order": 3,
       "branch": "beasts",
-      "blurb": "Blood ministration is tied to a plague that turns people into beasts. Hunters are sent out to kill the infected.",
+      "blurb": "With the blood comes a plague: those who catch it become beasts. Yharnam answers with Hunters, who kill them.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -162,7 +162,6 @@
           "id": "bloodborne"
         }
       ],
-      "influences": ["great-ones"],
       "when": "Told in The Old Hunters"
     },
     {
@@ -171,7 +170,7 @@
       "band": "hunt",
       "order": 1,
       "branch": "hunters",
-      "blurb": "A Hunter comes to Yharnam seeking \"Paleblood\", takes a blood transfusion, and wakes on a night of the Hunt.",
+      "blurb": "An outsider, looking for something called \"Paleblood\", is given a blood transfusion in Yharnam. When they come to, it is a night of the Hunt.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -216,7 +215,7 @@
       "band": "hunt",
       "order": 4,
       "branch": "great",
-      "blurb": "At Byrgenwerth the Hunter kills Rom, a spider-like being. Its death shows the blood moon and the hand of the Great Ones.",
+      "blurb": "At Byrgenwerth the Hunter kills Rom, a being like a spider. With Rom dead, the blood moon appears, and with it the influence of the Great Ones.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -231,7 +230,7 @@
       "band": "hunt",
       "order": 5,
       "branch": "great",
-      "blurb": "Signs of Queen Yharnam and her child Mergo lead to Yahar'gul, where the Hunter defeats the One Reborn.",
+      "blurb": "The Hunter finds signs of Queen Yharnam, her child Mergo and the Nightmare of Mensis. In the hidden village of Yahar'gul, they defeat the One Reborn.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -246,7 +245,7 @@
       "band": "hunt",
       "order": 6,
       "branch": "church",
-      "blurb": "In the Nightmare of Mensis the Hunter kills Micolash, the School's leader, and Mergo's Wet Nurse, and the nightmare ends.",
+      "blurb": "Inside the Nightmare of Mensis, the School's head, Micolash, falls to the Hunter, and so does Mergo's Wet Nurse. With them gone, the nightmare is over.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -261,7 +260,7 @@
       "band": "hunt",
       "order": 7,
       "branch": "hunters",
-      "blurb": "Back in the Dream, Gehrman offers release. Accept and wake at sunrise; refuse and take his place for the Moon Presence; or, having eaten three umbilical cords, kill the Moon Presence and be reborn a Great One.",
+      "blurb": "Back in the Dream, Gehrman offers release. Accept and wake at sunrise; refuse, beat him, and be bound to the Dream by its master, the Moon Presence; or, having eaten three umbilical cords, kill the Moon Presence and be reborn a Great One.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -276,7 +275,7 @@
       "band": "nightmare",
       "order": 1,
       "branch": "hunters",
-      "blurb": "The Hunter enters a nightmare that imprisons hunters lost to bloodlust, many of them turned to beasts.",
+      "blurb": "The Hunter crosses into a nightmare that holds hunters who could not stop killing. Many have become beasts themselves.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -306,7 +305,7 @@
       "band": "nightmare",
       "order": 3,
       "branch": "great",
-      "blurb": "On the hamlet's shore lies the curse's source: the child of Kos, born after Kos died. Slain, its spirit leaves Kos' corpse and the curse of the Nightmare ends.",
+      "blurb": "On the hamlet's shore lies the curse's source: the child of Kos, born after Kos died. Once the child is dead, its spirit goes free of the corpse, and the Nightmare's curse is lifted.",
       "toldIn": [
         {
           "map": "fromsoftware",
@@ -326,7 +325,7 @@
   ],
   "about": [
     "An unofficial fan guide. Bloodborne and FromSoftware are trademarks of their owners; this map is not affiliated with or endorsed by them.",
-    "Events come from the Synopsis of Wikipedia's article on Bloodborne and the setting section of its article on Yharnam; blurbs are our own. The articles give no years: eras follow the game, and events within an era follow the order the articles tell them. The Fishing Hamlet's story is told in The Old Hunters, but it happened long before, so it sits before the Hunt.",
+    "Events come from the Synopsis of Wikipedia's article on Bloodborne and the setting section of its article on Yharnam; blurbs are our own. The articles give no years: eras follow the game, and events within an era follow the order the articles tell them. The Fishing Hamlet's story is told in The Old Hunters; the articles don't date it, and its place before the Hunt, after the Church's split, is our guess.",
     "The Old Hunters sits after the base game here; the article doesn't say when in the night it happens. It is part of Bloodborne on the FromSoftware map, so ticking Bloodborne also shows its events. Lines follow the order the articles tell events in; they don't always mean one event caused the next.",
     "Bloodborne's world is its own: the sources we used name no link to Dark Souls or Elden Ring."
   ],
