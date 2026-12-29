@@ -17,7 +17,7 @@ built from ArkhamDB's data with `scripts/build-arkham.py`). A **Warhammer** grou
 **Warhammer 40,000** and **Age of Sigmar**, each split into games and books; 40k also has a lore timeline,
 reached with its Releases / Lore switch. **World of Warcraft** covers the strategy games, every expansion and the novels. **FromSoftware** covers King's Field and
 Armored Core, the Souls games, Bloodborne, Sekiro and Elden Ring with their expansions, and the comics and tabletop games, with lore
-timelines for Dark Souls and Elden Ring, an **All lore** page with both side by side, and the places where they meet.
+timelines for Dark Souls, Elden Ring and Bloodborne, an **All lore** page with them side by side, and the places where they meet.
 
 ## Run it
 

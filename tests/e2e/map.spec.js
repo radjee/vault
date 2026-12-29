@@ -640,7 +640,13 @@ test.describe("a game's lore inside a bigger map (Dark Souls)", () => {
   test("the FromSoftware map switches to the Dark Souls lore, which leads back", async ({ page }) => {
     await page.goto("./#/fromsoftware");
     const sw = page.getByRole("group", { name: "Timeline" });
-    await expect(sw.getByRole("link")).toHaveText(["Releases", "Dark Souls lore", "Elden Ring lore", "All lore"]);
+    await expect(sw.getByRole("link")).toHaveText([
+      "Releases",
+      "Dark Souls lore",
+      "Elden Ring lore",
+      "Bloodborne lore",
+      "All lore",
+    ]);
     await expect(sw.getByRole("link", { name: "Releases" })).toHaveAttribute("aria-pressed", "true");
     await sw.getByRole("link", { name: "Dark Souls lore" }).click();
     await expect(page).toHaveURL(/#\/dark-souls-lore$/);
@@ -728,6 +734,45 @@ test.describe("the Elden Ring lore", () => {
   });
 });
 
+test.describe("the Bloodborne lore", () => {
+  test("is reached from the FromSoftware map, with The Old Hunters as its own era", async ({ page }) => {
+    await page.goto("./#/fromsoftware");
+    await page.getByRole("group", { name: "Timeline" }).getByRole("link", { name: "Bloodborne lore" }).click();
+    await expect(page).toHaveURL(/#\/bloodborne-lore$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bloodborne");
+    await expect(page.locator(".crumbs a")).toHaveText(["Vault /", "FromSoftware /"]);
+    await expect(page.locator(".band h2")).toHaveText([
+      "Before the Hunt",
+      "The night of the Hunt",
+      "The Hunter's Nightmare",
+    ]);
+    await expect(page.locator(".star")).toHaveCount(16);
+    await expect(page.locator(".star.spoiler")).toHaveCount(16);
+  });
+
+  test("ticking Bloodborne reveals its events, The Old Hunters' too", async ({ page }) => {
+    await page.goto("./#/fromsoftware?s=bloodborne");
+    await expect(page.getByText("It tells 16 events in Bloodborne lore; tick it to see them.")).toBeVisible();
+    await page.getByRole("button", { name: /I have played or read this/ }).click();
+    await page.locator(".panel").getByRole("link", { name: "Lady Maria" }).click();
+    await expect(page).toHaveURL(/#\/bloodborne-lore\?s=maria$/);
+    await expect(page.getByRole("heading", { level: 2, name: "Lady Maria" })).toBeVisible();
+    await expect(page.locator(".star.spoiler")).toHaveCount(0);
+    // the other games' lore stays hidden
+    await page.goto("./#/elden-ring-lore");
+    await expect(page.locator('.star[data-id="marika"] .title')).toHaveText("Hidden event");
+  });
+
+  test("its lore sits beside the others on All lore, and meets neither", async ({ page }) => {
+    await page.goto("./#/fromsoftware/lore");
+    const bb = page.getByRole("region", { name: "Bloodborne lore" });
+    await expect(bb.locator(".chip")).toHaveCount(16);
+    await expect(bb).toContainText("16 events · 0 you can read");
+    const meet = page.getByRole("region", { name: "Where the timelines meet" });
+    await expect(meet).not.toContainText("Bloodborne");
+  });
+});
+
 test.describe("all the lore, side by side (FromSoftware)", () => {
   const tick = (page, ids) =>
     page.evaluate((ids) => localStorage.setItem("vault:v1:fromsoftware:read", JSON.stringify(ids)), ids);
@@ -739,7 +784,11 @@ test.describe("all the lore, side by side (FromSoftware)", () => {
     await expect(page).toHaveTitle("FromSoftware · All lore · Vault");
     await expect(page.getByRole("link", { name: "All lore" })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("link", { name: "Releases", exact: true })).toHaveAttribute("aria-pressed", "false");
-    await expect(page.locator(".lore-column h2")).toHaveText(["Dark Souls lore →", "Elden Ring lore →"]);
+    await expect(page.locator(".lore-column h2")).toHaveText([
+      "Dark Souls lore →",
+      "Elden Ring lore →",
+      "Bloodborne lore →",
+    ]);
     const ds = page.getByRole("region", { name: "Dark Souls lore" });
     await expect(ds.locator(".lore-era h3").first()).toHaveText("Before the fire · The Age of Ancients");
     await expect(ds.locator(".chip")).toHaveCount(20);
