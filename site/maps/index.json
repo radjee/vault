@@ -77,6 +77,14 @@
       "title": "Elden Ring",
       "subtitle": "The story of Elden Ring, its expansion and Nightreign, in story order.",
       "accent": "#d9b45a"
+    },
+    {
+      "id": "bloodborne-lore",
+      "hidden": true,
+      "kicker": "16 events · 1 trail",
+      "title": "Bloodborne",
+      "subtitle": "The story of Bloodborne and The Old Hunters, in story order.",
+      "accent": "#c2444a"
     }
   ],
   "groups": [

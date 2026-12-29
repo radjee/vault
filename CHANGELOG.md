@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New lore timeline: Bloodborne (16 events in three eras: before the Hunt, the night of the Hunt, and The Old Hunters'
+  Hunter's Nightmare), reached from the FromSoftware map and shown on its All lore page (#14).
 - FromSoftware's lore together: an **All lore** page shows the Dark Souls and Elden Ring timelines side by side, and
   where they meet. Two sourced links so far: Nightreign's The Forsaken Hollows brings back Artorias and the Demon
   Prince from Dark Souls. Each event's card shows its links under "In another game", and a game's card now groups

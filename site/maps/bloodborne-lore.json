@@ -1,0 +1,343 @@
+{
+  "id": "bloodborne-lore",
+  "title": "Bloodborne",
+  "axis": "lore",
+  "companion": "fromsoftware",
+  "badge": "Beta",
+  "noun": {
+    "one": "event",
+    "many": "events"
+  },
+  "relations": {
+    "from": "Follows from",
+    "to": "Leads to"
+  },
+  "readWord": "known",
+  "tickLabel": "I know this part of the story",
+  "intro": "The story of Bloodborne and The Old Hunters in story order, from Byrgenwerth to the end of the night. Each event links to the game that tells it, and stays hidden until you tick it on the FromSoftware map, or press Show spoilers.",
+  "howTo": "Eras run top to bottom in story order, and a line runs from an event to what it leads to. Open an event to see which game tells it. Hidden events show once you tick that game.",
+  "theme": {
+    "accent": "#c2444a",
+    "accentInk": "#1a0507",
+    "bg": "#0b090a",
+    "bg2": "#151113",
+    "line": "#251c1f",
+    "line2": "#382a2e",
+    "text": "#ece4e2",
+    "muted": "#a59a98",
+    "faint": "#7c7270",
+    "glowA": "#c2444a16",
+    "glowB": "#6f7d8a10",
+    "display": "serif",
+    "texture": "none"
+  },
+  "branches": [
+    {
+      "id": "church",
+      "name": "The Healing Church",
+      "color": "#c9a76a",
+      "description": "The Church, its scholars and its schools."
+    },
+    {
+      "id": "great",
+      "name": "The Great Ones",
+      "color": "#7f95c9",
+      "description": "The eldritch beings and what is done to reach them."
+    },
+    {
+      "id": "beasts",
+      "name": "The plague of beasts",
+      "color": "#c2444a",
+      "description": "The plague and the city it ruins."
+    },
+    {
+      "id": "hunters",
+      "name": "The Hunters",
+      "color": "#a9a08f",
+      "description": "The player's night and the hunters before them."
+    }
+  ],
+  "bands": [
+    {
+      "id": "before",
+      "name": "Before the Hunt",
+      "when": "Before the game"
+    },
+    {
+      "id": "hunt",
+      "name": "The night of the Hunt",
+      "when": "Bloodborne"
+    },
+    {
+      "id": "nightmare",
+      "name": "The Hunter's Nightmare",
+      "when": "The Old Hunters"
+    }
+  ],
+  "items": [
+    {
+      "id": "great-ones",
+      "title": "Byrgenwerth finds the Great Ones",
+      "band": "before",
+      "order": 1,
+      "branch": "great",
+      "blurb": "Scholars of the College of Byrgenwerth learn of the Great Ones, eldritch beings, and of the old blood, which seems to cure any illness.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ]
+    },
+    {
+      "id": "healing-church",
+      "title": "The Healing Church",
+      "band": "before",
+      "order": 2,
+      "branch": "church",
+      "blurb": "Breakaways from Byrgenwerth found the Healing Church and use the old blood to spread blood ministration through Yharnam.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["great-ones"]
+    },
+    {
+      "id": "beast-plague",
+      "title": "The plague of beasts",
+      "band": "before",
+      "order": 3,
+      "branch": "beasts",
+      "blurb": "Blood ministration is tied to a plague that turns people into beasts. Hunters are sent out to kill the infected.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["healing-church"]
+    },
+    {
+      "id": "old-yharnam",
+      "title": "Old Yharnam burns",
+      "band": "before",
+      "order": 4,
+      "branch": "beasts",
+      "blurb": "An outbreak of the plague leaves the oldest part of the city burned and abandoned; newer Yharnam is built on top of it.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["beast-plague"]
+    },
+    {
+      "id": "choir-mensis",
+      "title": "The Choir and the School of Mensis",
+      "band": "before",
+      "order": 5,
+      "branch": "church",
+      "blurb": "The Church's upper ranks fall to infighting. The Choir, a secret branch, seeks contact with the Great Ones, and the School of Mensis runs the hidden village of Yahar'gul.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["healing-church"]
+    },
+    {
+      "id": "kos-hamlet",
+      "title": "The Fishing Hamlet",
+      "band": "before",
+      "order": 6,
+      "branch": "great",
+      "blurb": "Byrgenwerth's scholars find the corpse of Kos, a Great One, and experiment on the people of a fishing hamlet. The hamlet's curse sends blood-drunk hunters into a nightmare.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["great-ones"],
+      "when": "Told in The Old Hunters"
+    },
+    {
+      "id": "paleblood",
+      "title": "Seeking Paleblood",
+      "band": "hunt",
+      "order": 1,
+      "branch": "hunters",
+      "blurb": "A Hunter comes to Yharnam seeking \"Paleblood\", takes a blood transfusion, and wakes on a night of the Hunt.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["beast-plague"]
+    },
+    {
+      "id": "hunters-dream",
+      "title": "The Hunter's Dream",
+      "band": "hunt",
+      "order": 2,
+      "branch": "hunters",
+      "blurb": "The Hunter travels between Yharnam and the Hunter's Dream, a realm kept by Gehrman, an old Hunter.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["paleblood"]
+    },
+    {
+      "id": "cathedral",
+      "title": "The Grand Cathedral",
+      "band": "hunt",
+      "order": 3,
+      "branch": "church",
+      "blurb": "The Healing Church's grand cathedral gives the Hunter a vision that points to Byrgenwerth.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["hunters-dream"]
+    },
+    {
+      "id": "rom",
+      "title": "Rom and the blood moon",
+      "band": "hunt",
+      "order": 4,
+      "branch": "great",
+      "blurb": "At Byrgenwerth the Hunter kills Rom, a spider-like being. Its death shows the blood moon and the hand of the Great Ones.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["cathedral"]
+    },
+    {
+      "id": "yahargul",
+      "title": "Yahar'gul",
+      "band": "hunt",
+      "order": 5,
+      "branch": "great",
+      "blurb": "Signs of Queen Yharnam and her child Mergo lead to Yahar'gul, where the Hunter defeats the One Reborn.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["rom"]
+    },
+    {
+      "id": "mensis",
+      "title": "The Nightmare of Mensis",
+      "band": "hunt",
+      "order": 6,
+      "branch": "church",
+      "blurb": "In the Nightmare of Mensis the Hunter kills Micolash, the School's leader, and Mergo's Wet Nurse, and the nightmare ends.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["yahargul", "choir-mensis"]
+    },
+    {
+      "id": "endings",
+      "title": "Gehrman's offer",
+      "band": "hunt",
+      "order": 7,
+      "branch": "hunters",
+      "blurb": "Back in the Dream, Gehrman offers release. Accept and wake at sunrise; refuse and take his place for the Moon Presence; or, having eaten three umbilical cords, kill the Moon Presence and be reborn a Great One.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["mensis"]
+    },
+    {
+      "id": "hunters-nightmare",
+      "title": "The Hunter's Nightmare",
+      "band": "nightmare",
+      "order": 1,
+      "branch": "hunters",
+      "blurb": "The Hunter enters a nightmare that imprisons hunters lost to bloodlust, many of them turned to beasts.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["kos-hamlet"]
+    },
+    {
+      "id": "maria",
+      "title": "Lady Maria",
+      "band": "nightmare",
+      "order": 2,
+      "branch": "hunters",
+      "blurb": "A clock tower is guarded by Lady Maria, once Gehrman's pupil.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["hunters-nightmare"]
+    },
+    {
+      "id": "orphan",
+      "title": "The child of Kos",
+      "band": "nightmare",
+      "order": 3,
+      "branch": "great",
+      "blurb": "On the hamlet's shore lies the curse's source: the child of Kos, born after Kos died. Slain, its spirit leaves Kos' corpse and the curse of the Nightmare ends.",
+      "toldIn": [
+        {
+          "map": "fromsoftware",
+          "id": "bloodborne"
+        }
+      ],
+      "influences": ["maria", "kos-hamlet"]
+    }
+  ],
+  "trails": [
+    {
+      "id": "the-night",
+      "name": "One night in Yharnam",
+      "description": "The Hunter's night, from Paleblood to Gehrman's offer.",
+      "items": ["paleblood", "hunters-dream", "cathedral", "rom", "yahargul", "mensis", "endings"]
+    }
+  ],
+  "about": [
+    "An unofficial fan guide. Bloodborne and FromSoftware are trademarks of their owners; this map is not affiliated with or endorsed by them.",
+    "Events come from the Synopsis of Wikipedia's article on Bloodborne and the setting section of its article on Yharnam; blurbs are our own. The articles give no years: eras follow the game, and events within an era follow the order the articles tell them. The Fishing Hamlet's story is told in The Old Hunters, but it happened long before, so it sits before the Hunt.",
+    "The Old Hunters sits after the base game here; the article doesn't say when in the night it happens. It is part of Bloodborne on the FromSoftware map, so ticking Bloodborne also shows its events. Lines follow the order the articles tell events in; they don't always mean one event caused the next.",
+    "Bloodborne's world is its own: the sources we used name no link to Dark Souls or Elden Ring."
+  ],
+  "offMap": [
+    {
+      "title": "The comics and the card game",
+      "note": "they tell their own stories; not on this timeline without a source for where they fit"
+    },
+    {
+      "title": "Fan readings of item descriptions",
+      "note": "much of the lore comes from these; not on the map without a source"
+    }
+  ]
+}
